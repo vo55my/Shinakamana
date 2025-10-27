@@ -23,6 +23,8 @@ export const metadata = {
   icon: "/favicon.ico",
 };
 
+export const dynamic = "force-dynamic";
+
 export default function RootLayout({ children }) {
   const nonce = headers().get("x-nonce") || "";
 
