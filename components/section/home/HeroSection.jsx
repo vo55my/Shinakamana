@@ -16,10 +16,7 @@ export default function HeroSection({ onSearch }) {
         {/* Main heading */}
         <div className="mb-8">
           <div className="flex items-center justify-center mb-6">
-            <h1
-              id="brand"
-              className="text-4xl sm:text-5xl md:text-7xl font-black tracking-tight text-[#FF6363]"
-            >
+            <h1 className="bungee-font text-4xl sm:text-5xl md:text-7xl font-black tracking-tight text-[#FF6363]">
               SHINAKAMANA
             </h1>
           </div>

@@ -42,7 +42,7 @@ export default function Navbar() {
     return (
       <nav className="bg-[#0f0f1f] fixed top-0 left-0 w-full z-50 py-3 border-b border-[#543864]">
         <div className="w-full px-4 md:px-6 lg:px-8 flex items-center justify-between">
-          <span id="brand" className="text-xl font-bold text-white">
+          <span className="bungee-font text-xl font-bold text-white">
             SHINAKAMANA
           </span>
           <div className="hidden md:flex space-x-6 font-medium text-white/80">
@@ -70,10 +70,7 @@ export default function Navbar() {
       <div className="w-full px-4 md:px-6 lg:px-8 py-3 flex items-center justify-between">
         {/* Logo - Left */}
         <Link href="/" className="group flex items-center space-x-2">
-          <span
-            id="brand"
-            className="text-xl font-bold text-white tracking-wide group-hover:text-[#FFBD69] transition-colors duration-300"
-          >
+          <span className="bungee-font text-xl font-bold text-white tracking-wide group-hover:text-[#FFBD69] transition-colors duration-300">
             SHINAKAMANA
           </span>
         </Link>
@@ -142,10 +139,7 @@ export default function Navbar() {
             onClick={() => setIsOpen(false)}
             className="flex items-center space-x-2"
           >
-            <span
-              id="brand"
-              className="text-lg font-bold text-white tracking-wide"
-            >
+            <span className="bungee-font text-lg font-bold text-white tracking-wide">
               SHINAKAMANA
             </span>
           </Link>

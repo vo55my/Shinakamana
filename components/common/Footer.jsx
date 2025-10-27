@@ -44,10 +44,7 @@ export default function Footer() {
                   className="rounded-full border-2 border-[#FFBD69] group-hover:border-[#FF6363] transition-all duration-300"
                 />
               </div>
-              <span
-                id="brand"
-                className="text-xl font-bold text-white tracking-wide group-hover:text-[#FFBD69] transition-colors duration-300"
-              >
+              <span className="bungee-font text-xl font-bold text-white tracking-wide group-hover:text-[#FFBD69] transition-colors duration-300">
                 SHINAKAMANA
               </span>
             </Link>
@@ -96,7 +93,7 @@ export default function Footer() {
               © {year || "...."}{" "}
               <Link
                 href="/"
-                className="text-[#FFBD69] hover:text-[#FF6363] font-semibold transition-colors duration-300"
+                className="bungee-font text-[#FFBD69] hover:text-[#FF6363] font-semibold transition-colors duration-300"
               >
                 Shinakamana
               </Link>
