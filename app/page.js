@@ -12,6 +12,8 @@ import AiringSection from "@/components/section/home/AiringSection";
 import PopularSection from "@/components/section/home/PopularSection";
 import InfoSectionWithButtons from "@/components/section/home/InfoSectionWithButtons";
 
+export const dynamic = "force-dynamic";
+
 export default function Home() {
   const router = useRouter();
 
