@@ -49,7 +49,7 @@ export default function PopularPage() {
         setPagination(paginationSafe);
       } catch (err) {
         if (cancelled) return;
-        console.error("Gagal memuat data:", err);
+        // console.error("Gagal memuat data:", err);
         setError(err?.message || "Failed to load data");
       } finally {
         if (!cancelled) setLoading(false);

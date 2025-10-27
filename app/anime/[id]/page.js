@@ -137,7 +137,7 @@ export default function AnimeDetailPage() {
         if (!mountedRef.current) return;
         setRelations(Array.isArray(rels) ? rels : []);
       } catch (err) {
-        console.error("Failed to load relations:", err);
+        // console.error("Failed to load relations:", err);
       }
     }
     fetchRelations();
@@ -153,7 +153,7 @@ export default function AnimeDetailPage() {
         if (!mountedRef.current) return;
         setAllCharacters(Array.isArray(chars) ? chars : []);
       } catch (err) {
-        console.error("Failed to load characters:", err);
+        // console.error("Failed to load characters:", err);
       }
     }
     fetchCharacters();
@@ -189,7 +189,7 @@ export default function AnimeDetailPage() {
         setEpisodesPagination(pagination);
       } catch (err) {
         if (!cancelled) {
-          console.error("Failed to load episodes:", err);
+          // console.error("Failed to load episodes:", err);
           setEpisodes([]);
           setEpisodesPagination(null);
         }
@@ -237,7 +237,7 @@ export default function AnimeDetailPage() {
         }
       }
     } catch (error) {
-      console.error("Playlist operation failed:", error);
+      // console.error("Playlist operation failed:", error);
     } finally {
       setIsPlaylistLoading(false);
     }

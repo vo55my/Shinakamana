@@ -112,7 +112,7 @@ export default function SearchResultContent() {
         setData(safeData);
         setPagination(result?.pagination ?? null);
       } catch (err) {
-        console.error("Failed to load search results:", err);
+        // console.error("Failed to load search results:", err);
         setError(err.message || "Failed to load data");
       } finally {
         setLoading(false);

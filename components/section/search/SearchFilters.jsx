@@ -55,7 +55,7 @@ export default function SearchFilters({
 
         if (!cancelled) setGenres(combined);
       } catch (err) {
-        console.error("Failed to fetch genres:", err);
+        // console.error("Failed to fetch genres:", err);
         if (!cancelled) setGenres([]);
       }
     }

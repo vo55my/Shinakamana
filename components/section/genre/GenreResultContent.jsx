@@ -66,7 +66,7 @@ export default function GenreResultContent() {
           }
         }
       } catch (err) {
-        console.error("Failed to fetch genres:", err);
+        // console.error("Failed to fetch genres:", err);
       }
     }
 
@@ -107,7 +107,7 @@ export default function GenreResultContent() {
           }
         }
       } catch (err) {
-        console.error("Failed to load genre results:", err);
+        // console.error("Failed to load genre results:", err);
         setError(err.message || "Failed to load data");
       } finally {
         setLoading(false);

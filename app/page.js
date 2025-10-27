@@ -50,7 +50,7 @@ export default function Home() {
         if (cancelled) return;
         setAiringAnime(Array.isArray(result?.data) ? result.data : []);
       } catch (err) {
-        console.error("Error fetching airing anime:", err);
+        // console.error("Error fetching airing anime:", err);
         setAiringError("Gagal memuat anime yang sedang tayang");
       } finally {
         if (!cancelled) setAiringLoading(false);
@@ -78,7 +78,7 @@ export default function Home() {
         if (cancelled) return;
         setPopularAnime(Array.isArray(result?.data) ? result.data : []);
       } catch (err) {
-        console.error("Error fetching popular anime:", err);
+        // console.error("Error fetching popular anime:", err);
         setPopularError("Gagal memuat anime terpopuler");
       } finally {
         if (!cancelled) setPopularLoading(false);

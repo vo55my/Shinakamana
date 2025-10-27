@@ -68,7 +68,7 @@ export default function SeasonResultContent() {
         setPagination(safePagination);
       } catch (err) {
         if (!cancelled) {
-          console.error("getSeason error:", err);
+          // console.error("getSeason error:", err);
           setError(err?.message || "Failed to load data");
           setData([]);
           setPagination(null);

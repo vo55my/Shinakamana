@@ -31,7 +31,7 @@ export default function RankCard({
           const inPlaylist = await playlistHelpers.isInPlaylist(anime.mal_id);
           setIsInPlaylist(inPlaylist);
         } catch (error) {
-          console.error("Error checking playlist status:", error);
+          // console.error("Error checking playlist status:", error);
         }
       }
     };
@@ -54,24 +54,24 @@ export default function RankCard({
         const success = await playlistHelpers.removeFromPlaylist(anime.mal_id);
         if (success) {
           setIsInPlaylist(false);
-          console.log("Removed from playlist:", anime.title);
+          // console.log("Removed from playlist:", anime.title);
         } else {
-          console.warn("Failed to remove from playlist");
+          // console.warn("Failed to remove from playlist");
         }
       } else {
         // Add to playlist
         const success = await playlistHelpers.addToPlaylist(anime);
         if (success) {
           setIsInPlaylist(true);
-          console.log("Added to playlist:", anime.title);
+          // console.log("Added to playlist:", anime.title);
         } else {
-          console.warn(
-            "Failed to add to playlist - storage might be full or item already exists"
-          );
+          // console.warn(
+          //   "Failed to add to playlist - storage might be full or item already exists"
+          // );
         }
       }
     } catch (error) {
-      console.error("Playlist operation failed:", error);
+      // console.error("Playlist operation failed:", error);
     } finally {
       setIsPlaylistLoading(false);
     }

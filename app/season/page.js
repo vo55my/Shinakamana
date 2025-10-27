@@ -67,7 +67,7 @@ export default function SeasonContent() {
         setPagination(paginationSafe);
       } catch (err) {
         if (!cancelled) {
-          console.error("Failed to fetch season data:", err);
+          // console.error("Failed to fetch season data:", err);
           setError(err.message || "Failed to load data");
         }
       } finally {

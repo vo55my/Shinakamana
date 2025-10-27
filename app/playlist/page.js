@@ -31,7 +31,7 @@ export default function PlaylistPage() {
         const playlistData = await playlistHelpers.getPlaylist();
         setPlaylist(playlistData);
       } catch (error) {
-        console.error("Error loading playlist:", error);
+        // console.error("Error loading playlist:", error);
         setPlaylist([]);
       } finally {
         setLoading(false);

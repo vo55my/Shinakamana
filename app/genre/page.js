@@ -29,19 +29,14 @@ export default function GenrePage() {
 
     async function fetchGenres() {
       try {
-        console.log("Fetching genres from Jikan API...");
         const result = await getAnimeGenres();
-        console.log("Raw API Response:", result);
 
         // Ambil semua data tanpa filter
         const data = result?.data ?? [];
-        console.log("All genres data:", data);
-        console.log("Total genres:", data.length);
 
         // Tampilkan semua genre dalam satu array
         setAllGenres(data);
       } catch (err) {
-        console.error("Failed to fetch genres:", err);
         setError(err?.message || "Failed to load genres");
         setAllGenres([]);
       } finally {

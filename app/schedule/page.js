@@ -64,7 +64,7 @@ export default function SchedulePage() {
         setPage(pageNumber);
       } catch (err) {
         if (!cancelled) {
-          console.error("Failed to fetch schedule:", err);
+          // console.error("Failed to fetch schedule:", err);
           setError(err.message || "Failed to load schedule data.");
         }
       } finally {
