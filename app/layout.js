@@ -1,3 +1,4 @@
+import { headers } from "next/headers";
 import { Geologica, Bungee } from "next/font/google";
 import "@/styles/globals.css";
 
@@ -23,13 +24,15 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }) {
+  const nonce = headers().get("x-nonce") || "";
+
   return (
     <html
       lang="id"
       suppressHydrationWarning
       className={`${geologica.variable} ${bungee.variable}`}
     >
-      <head>
+      <head nonce={nonce}>
         <meta name="apple-mobile-web-app-title" content="Shinakamana" />
       </head>
       <body
