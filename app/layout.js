@@ -2,6 +2,8 @@ import { headers } from "next/headers";
 import { Geologica, Bungee } from "next/font/google";
 import "@/styles/globals.css";
 
+export const dynamic = "force-dynamic";
+
 const geologica = Geologica({
   subsets: ["latin"],
   display: "swap",
@@ -23,10 +25,8 @@ export const metadata = {
   icon: "/favicon.ico",
 };
 
-export const dynamic = "force-dynamic";
-
 export default function RootLayout({ children }) {
-  const nonce = headers().get("x-nonce") || "";
+  // const nonce = headers().get("x-nonce") || "";
 
   return (
     <html
@@ -34,7 +34,7 @@ export default function RootLayout({ children }) {
       suppressHydrationWarning
       className={`${geologica.variable} ${bungee.variable}`}
     >
-      <head nonce={nonce}>
+      <head>
         <meta name="apple-mobile-web-app-title" content="Shinakamana" />
       </head>
       <body
