@@ -8,7 +8,7 @@ export function middleware(request) {
   const cspHeader = `
     default-src 'self';
     img-src 'self' data: https://cdn.myanimelist.net;
-    script-src 'self' 'nonce-${nonce}';
+    script-src 'self' 'nonce-${nonce}' 'unsafe-eval';
     style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
     font-src 'self' https://fonts.gstatic.com;
     connect-src 'self' https://api.jikan.moe;
