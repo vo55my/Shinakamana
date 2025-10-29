@@ -49,6 +49,7 @@ export default function Navbar() {
             <span>Season</span>
             <span>Popular</span>
             <span>Schedule</span>
+            <span>Genre</span>
             <span>Search</span>
           </div>
         </div>
@@ -81,8 +82,8 @@ export default function Navbar() {
             { href: "/season", label: "SEASON", icon: FiStar },
             { href: "/popular", label: "POPULAR", icon: FiTrendingUp },
             { href: "/schedule", label: "SCHEDULE", icon: FiCalendar },
-            { href: "/search", label: "SEARCH", icon: FiSearch },
             { href: "/genre", label: "GENRE", icon: FiTag },
+            { href: "/search", label: "SEARCH", icon: FiSearch },
           ].map((item) => (
             <Link
               key={item.href}
@@ -174,16 +175,16 @@ export default function Navbar() {
               color: "from-[#FFBD69] to-[#543864]",
             },
             {
-              href: "/search",
-              label: "SEARCH",
-              icon: FiSearch,
-              color: "from-[#543864] to-[#FF6363]",
-            },
-            {
               href: "/genre",
               label: "GENRE",
               icon: FiTag,
               color: "from-[#FF6363] to-[#543864]",
+            },
+            {
+              href: "/search",
+              label: "SEARCH",
+              icon: FiSearch,
+              color: "from-[#543864] to-[#FF6363]",
             },
           ].map((item) => (
             <Link

@@ -17,8 +17,19 @@ export default function PopularControls({
   const startIndex = (activePage - 1) * perPage + 1;
   const endIndex = Math.min(startIndex + perPage - 1, totalItems);
 
-  const filterLabel =
-    activeFilter === "bypopularity" ? "popularity" : activeFilter;
+  // Tentukan label untuk filter
+  const getFilterLabel = (filter) => {
+    switch (filter) {
+      case "bypopularity":
+        return "popularity";
+      case "all":
+        return "all (no filter)";
+      default:
+        return filter;
+    }
+  };
+
+  const filterLabel = getFilterLabel(activeFilter);
 
   return (
     <section className="py-8 bg-[#0f0f1f]">
@@ -44,6 +55,7 @@ export default function PopularControls({
               <Dropdown
                 label="FILTER"
                 options={[
+                  { value: "all", label: "All" },
                   { value: "bypopularity", label: "Most Popular" },
                   { value: "airing", label: "Currently Airing" },
                   { value: "upcoming", label: "Upcoming" },

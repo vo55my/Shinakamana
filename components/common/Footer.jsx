@@ -10,6 +10,7 @@ import {
   FiCalendar,
   FiSearch,
   FiTag,
+  FiUser,
 } from "react-icons/fi";
 
 export default function Footer() {
@@ -65,8 +66,9 @@ export default function Footer() {
                 { href: "/season", label: "Season", icon: FiStar },
                 { href: "/popular", label: "Popular", icon: FiTrendingUp },
                 { href: "/schedule", label: "Schedule", icon: FiCalendar },
-                { href: "/search", label: "Search", icon: FiSearch },
                 { href: "/genre", label: "Genre", icon: FiTag },
+                { href: "/search", label: "Search", icon: FiSearch },
+                { href: "https://dhaifullahhilmy.vercel.app/", label: "Meet the Dev", icon: FiUser },
               ].map((item) => (
                 <Link
                   key={item.href}

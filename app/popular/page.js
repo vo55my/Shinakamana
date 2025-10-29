@@ -14,7 +14,7 @@ import { FiTrendingUp } from "react-icons/fi";
 
 export default function PopularPage() {
   const [activeTab, setActiveTab] = useState("tv");
-  const [activeFilter, setActiveFilter] = useState("bypopularity");
+  const [activeFilter, setActiveFilter] = useState("all");
   const [activePage, setActivePage] = useState(1);
   const [data, setData] = useState([]);
   const [pagination, setPagination] = useState(null);
@@ -37,9 +37,15 @@ export default function PopularPage() {
       setLoading(true);
       setError(null);
       try {
-        const res = await getTopAnime(
-          `filter=${activeFilter}&type=${activeTab}&limit=25&page=${activePage}`
-        );
+        // Bangun query parameters
+        let queryString = `type=${activeTab}&limit=25&page=${activePage}`;
+
+        // Hanya tambahkan filter jika bukan "all"
+        if (activeFilter !== "all") {
+          queryString += `&filter=${activeFilter}`;
+        }
+
+        const res = await getTopAnime(queryString);
         if (cancelled) return;
 
         const dataSafe = Array.isArray(res?.data) ? res.data : [];
@@ -98,7 +104,7 @@ export default function PopularPage() {
   // Handler untuk reset filter
   const handleResetFilters = () => {
     setActiveTab("tv");
-    setActiveFilter("bypopularity");
+    setActiveFilter("all");
     setActivePage(1);
   };
 
@@ -151,7 +157,7 @@ export default function PopularPage() {
             <FiTrendingUp className="text-[#FFBD69] text-3xl mx-auto mb-4" />
           }
           title="POPULARITY RANKINGS"
-          description="Rankings are based on user ratings, popularity scores, and community engagement. Discover new favorites and see what's trending in the anime community."
+          description="Rankings are based on user ratings, popularity scores, and community engagement. Discover new favorites and see what's trending in the anime community. Use 'All Anime' filter to see complete listings without specific popularity filters."
           note="Data updated regularly from Jikan API"
         />
       </main>
