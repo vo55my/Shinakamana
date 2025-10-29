@@ -68,11 +68,12 @@ export default function Footer() {
                 { href: "/schedule", label: "Schedule", icon: FiCalendar },
                 { href: "/genre", label: "Genre", icon: FiTag },
                 { href: "/search", label: "Search", icon: FiSearch },
-                { href: "https://dhaifullahhilmy.vercel.app/", label: "Meet the Dev", icon: FiUser },
+                { href: "https://dhaifullahhilmy.vercel.app/", label: "Meet the Dev", icon: FiUser, target: "_blank" },
               ].map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
+                  target={item.target}
                   className="flex items-center space-x-2 px-3 py-2 rounded-lg bg-[#1a1a2f] border border-[#543864] hover:border-[#FF6363] text-white/80 hover:text-white transition-all duration-300 group min-w-[100px] justify-center"
                   prefetch={false}
                 >
