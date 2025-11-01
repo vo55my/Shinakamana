@@ -12,7 +12,7 @@ export default function SeasonResultPage() {
       fallback={
         <ResultLoading
           title="SEASON RESULTS"
-          icon={<FiPlay className="text-[#FF6363] text-lg" />}
+          icon={<FiPlay className="text-[#FF6363] text-3xl sm:text-4xl md:text-5xl" />}
         />
       }
     >

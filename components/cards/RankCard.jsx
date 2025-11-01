@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useState, useEffect } from "react";
 import { FiStar, FiEye, FiClock, FiPlus, FiCheck } from "react-icons/fi";
 import { playlistHelpers } from "@/lib/playlistHelpers";
+import toast from "react-hot-toast";
 
 export default function RankCard({
   anime,
@@ -31,7 +32,7 @@ export default function RankCard({
           const inPlaylist = await playlistHelpers.isInPlaylist(anime.mal_id);
           setIsInPlaylist(inPlaylist);
         } catch (error) {
-          // console.error("Error checking playlist status:", error);
+          toast.error("Gagal memeriksa status playlist");
         }
       }
     };
@@ -54,24 +55,24 @@ export default function RankCard({
         const success = await playlistHelpers.removeFromPlaylist(anime.mal_id);
         if (success) {
           setIsInPlaylist(false);
-          // console.log("Removed from playlist:", anime.title);
+          toast.success(`"${anime.title}" removed from playlist`, {
+            duration: 2000,
+          });
         } else {
-          // console.warn("Failed to remove from playlist");
+          toast.error("Failed to remove from playlist");
         }
       } else {
         // Add to playlist
         const success = await playlistHelpers.addToPlaylist(anime);
         if (success) {
           setIsInPlaylist(true);
-          // console.log("Added to playlist:", anime.title);
+          toast.success(`"${anime.title}" added to playlist!`);
         } else {
-          // console.warn(
-          //   "Failed to add to playlist - storage might be full or item already exists"
-          // );
+          toast.error("Failed to add to playlist - storage might be full");
         }
       }
     } catch (error) {
-      // console.error("Playlist operation failed:", error);
+      toast.error("Playlist operation failed");
     } finally {
       setIsPlaylistLoading(false);
     }

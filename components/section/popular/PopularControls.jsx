@@ -23,7 +23,7 @@ export default function PopularControls({
       case "bypopularity":
         return "popularity";
       case "all":
-        return "all (no filter)";
+        return "all";
       default:
         return filter;
     }

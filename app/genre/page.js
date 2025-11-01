@@ -88,8 +88,7 @@ export default function GenrePage() {
         <PageHeader
           title="BROWSE GENRES"
           subtitle={`Discover ${allGenres.length} anime genres, themes, and demographics`}
-          icon={<FiTag className="text-[#FF6363] text-2xl" />}
-          color="#FF6363"
+          icon={<FiTag className="text-[#FF6363] text-3xl sm:text-4xl md:text-5xl" />}
         />
 
         {/* Content Section */}

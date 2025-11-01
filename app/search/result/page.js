@@ -14,7 +14,7 @@ export default function ResultPage() {
       fallback={
         <ResultLoading
           title="SEARCH RESULTS"
-          icon={<FiFilter className="text-[#FF6363] text-lg" />}
+          icon={<FiFilter className="text-[#FF6363] text-3xl sm:text-4xl md:text-5xl" />}
         />
       }
     >

@@ -2,6 +2,7 @@
 // import Script from "next/script";
 import { Geologica, Bungee } from "next/font/google";
 import "@/styles/globals.css";
+import ToastProvider from "@/components/common/ToastProvider";
 
 export const dynamic = "force-dynamic";
 
@@ -42,6 +43,7 @@ export default function RootLayout({ children }) {
         className={`${geologica.className} bg-[#202040] text-white antialiased`}
       >
         {children}
+        <ToastProvider />
         {/* <Script nonce={nonce}>{`console.log("Hello security!")`}</Script> */}
       </body>
     </html>

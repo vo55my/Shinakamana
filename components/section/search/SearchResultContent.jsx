@@ -168,7 +168,7 @@ export default function SearchResultContent() {
               ? `Search results for "${searchQuery.q}"`
               : "Filtered anime results"
           }
-          icon={<FiSearch className="text-[#FF6363] text-2xl" />}
+          icon={<FiSearch className="text-[#FF6363] text-3xl sm:text-4xl md:text-5xl" />}
           color="#FF6363"
         />
 

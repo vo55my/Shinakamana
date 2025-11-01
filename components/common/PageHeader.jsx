@@ -4,7 +4,6 @@ export default function PageHeader({
   title,
   subtitle,
   icon,
-  color = "#FF6363",
 }) {
   return (
     <section className="relative py-12 bg-gradient-to-r from-[#0f0f1f] to-[#1a1a2f] border-b border-[#543864]">

@@ -43,9 +43,15 @@ export default function PlaylistPage() {
 
   // Hapus anime dari playlist
   const removeFromPlaylist = async (malId) => {
+    const animeToRemove = playlist.find(anime => anime.mal_id === malId);
     const success = await playlistHelpers.removeFromPlaylist(malId);
     if (success) {
       setPlaylist((prev) => prev.filter((anime) => anime.mal_id !== malId));
+      toast(`"${animeToRemove?.title}" removed from playlist`, {
+        duration: 2000,
+      });
+    } else {
+      toast.error("Failed to remove anime from playlist");
     }
     setShowDeleteModal(false);
     setSelectedAnime(null);
@@ -53,9 +59,15 @@ export default function PlaylistPage() {
 
   // Hapus semua playlist
   const clearPlaylist = async () => {
+    const playlistCount = playlist.length;
     const success = await playlistHelpers.clearPlaylist();
     if (success) {
       setPlaylist([]);
+      toast.success(`Cleared ${playlistCount} anime from playlist!`, {
+        duration: 2000,
+      });
+    } else {
+      toast.error("Failed to clear playlist");
     }
     setShowClearAllModal(false);
     setSelectedAnime(null);
@@ -69,6 +81,10 @@ export default function PlaylistPage() {
 
   // Buka modal konfirmasi clear all
   const confirmClearAll = () => {
+    if (playlist.length === 0) {
+      toast.error("Playlist is already empty");
+      return;
+    }
     setShowClearAllModal(true);
   };
 
@@ -111,8 +127,9 @@ export default function PlaylistPage() {
         <PageHeader
           title="MY PLAYLIST"
           subtitle="Your personal collection of favorite anime"
-          icon={<FiFolder className="text-[#FF6363] text-2xl" />}
-          color="#FF6363"
+          icon={
+            <FiFolder className="text-[#FF6363] text-3xl sm:text-4xl md:text-5xl" />
+          }
         />
 
         {/* Stats Section */}

@@ -229,14 +229,29 @@ export default function AnimeDetailPage() {
         const success = await playlistHelpers.removeFromPlaylist(anime.mal_id);
         if (success) {
           setIsInPlaylist(false);
+          toast.success(`"${anime.title}" removed from playlist`, {
+            duration: 2000,
+          });
+          // console.log("Removed from playlist:", anime.title);
+        } else {
+          toast.error("Failed to remove from playlist");
+          // console.warn("Failed to remove from playlist");
         }
       } else {
         const success = await playlistHelpers.addToPlaylist(anime);
         if (success) {
           setIsInPlaylist(true);
+          toast.success(`"${anime.title}" added to playlist!`);
+          // console.log("Added to playlist:", anime.title);
+        } else {
+          toast.error("Failed to add to playlist - storage might be full");
+          // console.warn(
+          //   "Failed to add to playlist - storage might be full or item already exists"
+          // );
         }
       }
     } catch (error) {
+      toast.error("Playlist operation failed");
       // console.error("Playlist operation failed:", error);
     } finally {
       setIsPlaylistLoading(false);

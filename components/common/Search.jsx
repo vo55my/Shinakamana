@@ -46,7 +46,7 @@ export default function Search({ onSearch, initialValue = "" }) {
       {/* Input pencarian */}
       <input
         type="search"
-        placeholder="Search anime or use filters below..."
+        placeholder="Search anime..."
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         onFocus={() => setIsFocused(true)}

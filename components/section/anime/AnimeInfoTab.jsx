@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import InfoRow from "./InfoRow";
 import AnimeStatsGrid from "./AnimeStatsGrid";
 import { FiPlay, FiCalendar, FiCheck, FiPlus } from "react-icons/fi";
@@ -194,7 +195,7 @@ export default function AnimeInfoTab({
                 </h4>
                 <div className="flex flex-wrap gap-3">
                   {anime.streaming.map((s, i) => (
-                    <a
+                    <Link
                       key={s.url ?? i}
                       href={s.url}
                       target="_blank"
@@ -202,7 +203,7 @@ export default function AnimeInfoTab({
                       className="bg-gradient-to-r from-[#FF6363] to-[#FFBD69] text-[#0f0f1f] font-bold px-4 py-2 rounded-lg transition-all duration-300 hover:scale-105 border-2 border-transparent"
                     >
                       {s.name}
-                    </a>
+                    </Link>
                   ))}
                 </div>
               </div>

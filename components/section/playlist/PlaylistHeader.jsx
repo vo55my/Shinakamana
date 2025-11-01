@@ -1,8 +1,17 @@
 "use client";
 
 import { FiTrash2 } from "react-icons/fi";
+import toast from "react-hot-toast";
 
 export default function PlaylistHeader({ playlist, onClearAll }) {
+  const handleClearAll = () => {
+    if (playlist.length === 0) {
+      toast.error("Playlist is already empty");
+      return;
+    }
+    onClearAll();
+  };
+
   return (
     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-8 gap-4">
       <div>
@@ -19,7 +28,7 @@ export default function PlaylistHeader({ playlist, onClearAll }) {
       {playlist.length > 0 && (
         <div className="flex space-x-3">
           <button
-            onClick={onClearAll}
+            onClick={handleClearAll}
             className="flex items-center space-x-2 px-4 py-2 bg-[#FF6363] text-white rounded-lg hover:bg-[#ff5252] transition-colors duration-300"
           >
             <FiTrash2 className="text-sm" />

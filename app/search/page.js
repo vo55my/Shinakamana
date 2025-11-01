@@ -110,8 +110,7 @@ export default function SearchPage() {
         <PageHeader
           title="SEARCH ANIME"
           subtitle="Find your favorite anime with detailed filters and search options"
-          icon={<FiSearch className="text-[#FF6363] text-2xl" />}
-          color="#FF6363"
+          icon={<FiSearch className="text-[#FF6363] text-3xl sm:text-4xl md:text-5xl" />}
         />
 
         {/* Search Section */}

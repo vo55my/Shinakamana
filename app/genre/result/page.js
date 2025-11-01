@@ -12,7 +12,7 @@ export default function GenreResultPage() {
       fallback={
         <ResultLoading
           title="GENRES RESULTS"
-          icon={<FiTag className="text-[#FF6363] text-lg" />}
+          icon={<FiTag className="text-[#FF6363] text-3xl sm:text-4xl md:text-5xl" />}
         />
       }
     >

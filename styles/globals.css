@@ -21,3 +21,41 @@ body {
 .bungee-font {
   font-family: var(--font-bungee), cursive;
 }
+
+/* Custom smooth animations for toast */
+@keyframes smooth-enter {
+  from {
+    transform: translateX(calc(100% + 20px));
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes smooth-leave {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(calc(100% + 20px));
+    opacity: 0;
+  }
+}
+
+.animate-enter {
+  animation: smooth-enter 0.4s cubic-bezier(0.21, 1.02, 0.73, 1) forwards;
+}
+
+.animate-leave {
+  animation: smooth-leave 0.3s cubic-bezier(0.61, 1, 0.88, 1) forwards;
+}
+
+/* Hover effects for better interactivity */
+.toast-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3),
+    0 10px 10px -5px rgba(0, 0, 0, 0.2);
+}
