@@ -15,6 +15,7 @@ import PlaylistStats from "@/components/section/playlist/PlaylistStats";
 import PlaylistHeader from "@/components/section/playlist/PlaylistHeader";
 import PlaylistGrid from "@/components/section/playlist/PlaylistGrid";
 import { FiFolder } from "react-icons/fi";
+import toast from "react-hot-toast";
 
 export default function PlaylistPage() {
   const [playlist, setPlaylist] = useState([]);

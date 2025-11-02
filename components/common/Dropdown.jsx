@@ -44,7 +44,7 @@ export default function Dropdown({ label, options = [], value, onChange }) {
   }
 
   return (
-    <div ref={dropdownRef} className="relative w-full sm:w-64">
+    <div ref={dropdownRef} className="relative w-full sm:w-60">
       {/* Trigger Button */}
       <button
         onClick={() => setOpen((prev) => !prev)}

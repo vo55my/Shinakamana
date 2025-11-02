@@ -27,7 +27,7 @@ export default function InfoSectionWithButtons({ onSearch, onSchedule }) {
       title="EXPLORE ANIME UNIVERSE"
       description="Dive into the world of anime with detailed information, character profiles, episode guides, and much more."
       note={
-        <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center mt-6">
+        <div className="flex flex-row gap-3 sm:gap-4 justify-center mt-6">
           <InfoButtons onClick={onSearch} description="SEARCH ANIME" />
           <InfoButtons onClick={onSchedule} description="VIEW SCHEDULE" />
         </div>

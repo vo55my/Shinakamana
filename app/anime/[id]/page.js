@@ -21,6 +21,7 @@ import AnimeInfoTab from "@/components/section/anime/AnimeInfoTab";
 import AnimeCharactersTab from "@/components/section/anime/AnimeCharactersTab";
 import AnimeEpisodesTab from "@/components/section/anime/AnimeEpisodesTab";
 import { FiInfo } from "react-icons/fi";
+import toast from "react-hot-toast";
 
 export default function AnimeDetailPage() {
   const { id } = useParams();
