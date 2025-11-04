@@ -121,8 +121,9 @@ export default function SchedulePage() {
         <PageHeader
           title="ANIME SCHEDULE"
           subtitle="Track your favorite anime airing schedule and never miss an episode"
-          icon={<FiCalendar className="text-[#FF6363] text-2xl" />}
-          color="#FF6363"
+          icon={
+            <FiCalendar className="text-[#FF6363] text-3xl sm:text-4xl md:text-5xl" />
+          }
         />
 
         {/* Controls Section */}

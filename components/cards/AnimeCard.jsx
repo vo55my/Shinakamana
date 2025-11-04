@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useState, useEffect } from "react";
+import { motion } from "framer-motion";
 import { FiStar, FiEye, FiClock, FiPlus, FiCheck } from "react-icons/fi";
 import { playlistHelpers } from "@/lib/playlistHelpers";
 import toast from "react-hot-toast";
@@ -11,6 +12,59 @@ export default function AnimeCard({ anime, loading = false }) {
   const [imgError, setImgError] = useState(false);
   const [isInPlaylist, setIsInPlaylist] = useState(false);
   const [isPlaylistLoading, setIsPlaylistLoading] = useState(false);
+
+  // Animation variants
+  const cardVariants = {
+    hidden: {
+      opacity: 0,
+      y: 20,
+      scale: 0.95,
+    },
+    visible: {
+      opacity: 1,
+      y: 0,
+      scale: 1,
+      transition: {
+        type: "spring",
+        stiffness: 300,
+        damping: 25,
+        duration: 0.5,
+      },
+    },
+    hover: {
+      y: -5,
+      scale: 1.02,
+      transition: {
+        type: "spring",
+        stiffness: 400,
+        damping: 10,
+      },
+    },
+  };
+
+  const imageVariants = {
+    hover: {
+      scale: 1.1,
+      transition: {
+        duration: 0.4,
+        ease: "easeOut",
+      },
+    },
+  };
+
+  const buttonVariants = {
+    hover: {
+      scale: 1.1,
+      transition: {
+        type: "spring",
+        stiffness: 400,
+        damping: 10,
+      },
+    },
+    tap: {
+      scale: 0.9,
+    },
+  };
 
   // Check initial playlist state dengan async
   useEffect(() => {
@@ -71,7 +125,11 @@ export default function AnimeCard({ anime, loading = false }) {
   // Placeholder saat loading
   if (loading) {
     return (
-      <div className="group bg-[#1a1a2f] border border-[#543864] rounded-xl overflow-hidden animate-pulse">
+      <motion.div
+        className="group bg-[#1a1a2f] border border-[#543864] rounded-xl overflow-hidden animate-pulse"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+      >
         <div className="aspect-[3/4] bg-[#543864]/50 relative">
           <div className="absolute bottom-3 left-3 w-16 h-6 bg-[#543864]/70 rounded-full"></div>
           <div className="absolute top-3 right-3 w-12 h-6 bg-[#543864]/70 rounded-full"></div>
@@ -85,16 +143,20 @@ export default function AnimeCard({ anime, loading = false }) {
             <div className="h-4 bg-[#543864]/50 rounded w-12"></div>
           </div>
         </div>
-      </div>
+      </motion.div>
     );
   }
 
   // Validasi data anime
   if (!anime) {
     return (
-      <div className="bg-[#1a1a2f] border border-[#543864] rounded-xl p-6 text-center text-white/60 text-sm">
+      <motion.div
+        className="bg-[#1a1a2f] border border-[#543864] rounded-xl p-6 text-center text-white/60 text-sm"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+      >
         Data anime tidak tersedia
-      </div>
+      </motion.div>
     );
   }
 
@@ -116,133 +178,172 @@ export default function AnimeCard({ anime, loading = false }) {
       : "/no-image.jpg";
 
   return (
-    <Link
-      href={`/anime/${mal_id}`}
-      aria-label={`View details for ${title}`}
-      prefetch={false}
-      className="block group"
+    <motion.div
+      variants={cardVariants}
+      initial="hidden"
+      animate="visible"
+      whileHover="hover"
     >
-      <div className="bg-[#1a1a2f] border border-[#543864] rounded-xl overflow-hidden hover:border-[#FF6363] transition-all duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-[#FF6363]/20 relative">
-        {/* Image Container */}
-        <div className="relative aspect-[3/4] overflow-hidden">
-          <Image
-            src={imgSrc}
-            alt={title}
-            fill
-            sizes="(max-width: 768px) 160px, 240px"
-            className="object-cover group-hover:scale-110 transition-transform duration-500"
-            onError={() => setImgError(true)}
-            priority={false}
-          />
+      <Link
+        href={`/anime/${mal_id}`}
+        aria-label={`View details for ${title}`}
+        prefetch={false}
+        className="block group"
+      >
+        <div className="bg-[#1a1a2f] border border-[#543864] rounded-xl overflow-hidden hover:border-[#FF6363] transition-all duration-500 hover:shadow-2xl hover:shadow-[#FF6363]/20 relative">
+          {/* Image Container */}
+          <div className="relative aspect-[3/4] overflow-hidden">
+            <motion.div variants={imageVariants} whileHover="hover" className="relative w-full h-full">
+              <Image
+                src={imgSrc}
+                alt={title}
+                fill
+                sizes="(max-width: 768px) 160px, 240px"
+                className="object-cover"
+                onError={() => setImgError(true)}
+                priority={false}
+              />
+            </motion.div>
 
-          {/* Gradient Overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0f0f1f] via-transparent to-transparent opacity-70"></div>
+            {/* Gradient Overlay */}
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0f0f1f] via-transparent to-transparent opacity-70"></div>
 
-          {/* Score Badge - Responsive positioning */}
-          {score && (
-            <div className="absolute top-2 right-2 md:top-3 md:right-3 bg-[#FF6363] text-white text-xs font-bold px-2 py-1 rounded-full flex items-center space-x-1">
-              <FiStar className="text-[#FFBD69] text-xs md:text-sm" />
-              <span className="text-xs">{score}</span>
-            </div>
-          )}
+            {/* Score Badge - Responsive positioning */}
+            {score && (
+              <motion.div
+                className="absolute top-2 right-2 md:top-3 md:right-3 bg-[#FF6363] text-white text-xs font-bold px-2 py-1 rounded-full flex items-center space-x-1"
+                whileHover={{ scale: 1.1 }}
+                transition={{ type: "spring", stiffness: 400 }}
+              >
+                <FiStar className="text-[#FFBD69] text-xs md:text-sm" />
+                <span className="text-xs">{score}</span>
+              </motion.div>
+            )}
 
-          {/* Type Badge */}
-          <div className="absolute bottom-2 left-2 md:bottom-3 md:left-3 bg-[#543864]/90 backdrop-blur-sm text-white text-xs font-medium px-2 py-1 rounded">
-            {type}
+            {/* Type Badge */}
+            <motion.div
+              className="absolute bottom-2 left-2 md:bottom-3 md:left-3 bg-[#543864]/90 backdrop-blur-sm text-white text-xs font-medium px-2 py-1 rounded"
+              whileHover={{ scale: 1.05 }}
+            >
+              {type}
+            </motion.div>
+
+            {/* Add to Playlist Button - Responsive positioning */}
+            <motion.button
+              onClick={handleAddToPlaylist}
+              disabled={isPlaylistLoading}
+              className={`absolute top-2 left-2 md:top-3 md:left-3 p-1.5 md:p-2 rounded-full backdrop-blur-sm border transition-all duration-300 ${
+                isInPlaylist
+                  ? "bg-[#FF6363] border-[#FF6363] text-white"
+                  : "bg-[#1a1a2f]/80 border-[#543864] text-[#FFBD69] hover:bg-[#FF6363] hover:border-[#FF6363] hover:text-white"
+              } ${isPlaylistLoading ? "opacity-50 cursor-not-allowed" : ""}`}
+              aria-label={
+                isInPlaylist ? "Remove from playlist" : "Add to playlist"
+              }
+              variants={buttonVariants}
+              whileHover={!isPlaylistLoading ? "hover" : {}}
+              whileTap={!isPlaylistLoading ? "tap" : {}}
+            >
+              {isPlaylistLoading ? (
+                <div className="w-3 h-3 md:w-4 md:h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+              ) : isInPlaylist ? (
+                <FiCheck className="text-xs md:text-sm" />
+              ) : (
+                <FiPlus className="text-xs md:text-sm" />
+              )}
+            </motion.button>
+
+            {/* Playlist Status Indicator */}
+            {isInPlaylist && !isPlaylistLoading && (
+              <motion.div
+                className="absolute bottom-2 right-2 md:bottom-3 md:right-3"
+                initial={{ scale: 0 }}
+                animate={{ scale: 1 }}
+                transition={{ type: "spring", stiffness: 400 }}
+              >
+                <div className="bg-[#FF6363] text-white text-xs px-2 py-1 rounded-full flex items-center space-x-1">
+                  <FiCheck className="text-xs" />
+                  <span className="text-xs">In Playlist</span>
+                </div>
+              </motion.div>
+            )}
           </div>
 
-          {/* Add to Playlist Button - Responsive positioning */}
-          <button
-            onClick={handleAddToPlaylist}
-            disabled={isPlaylistLoading}
-            className={`absolute top-2 left-2 md:top-3 md:left-3 p-1.5 md:p-2 rounded-full backdrop-blur-sm border transition-all duration-300 ${
-              isInPlaylist
-                ? "bg-[#FF6363] border-[#FF6363] text-white"
-                : "bg-[#1a1a2f]/80 border-[#543864] text-[#FFBD69] hover:bg-[#FF6363] hover:border-[#FF6363] hover:text-white"
-            } ${
-              isPlaylistLoading
-                ? "opacity-50 cursor-not-allowed"
-                : "hover:scale-110"
-            }`}
-            aria-label={
-              isInPlaylist ? "Remove from playlist" : "Add to playlist"
-            }
-          >
-            {isPlaylistLoading ? (
-              <div className="w-3 h-3 md:w-4 md:h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-            ) : isInPlaylist ? (
-              <FiCheck className="text-xs md:text-sm" />
-            ) : (
-              <FiPlus className="text-xs md:text-sm" />
-            )}
-          </button>
+          {/* Content */}
+          <div className="p-3 md:p-4">
+            {/* Title */}
+            <motion.h3
+              className="text-white font-bold text-sm mb-2 md:mb-3 line-clamp-2 group-hover:text-[#FFBD69] transition-colors duration-300 leading-tight"
+              title={title}
+              whileHover={{ color: "#FFBD69" }}
+            >
+              {title}
+            </motion.h3>
 
-          {/* Playlist Status Indicator */}
-          {isInPlaylist && !isPlaylistLoading && (
-            <div className="absolute bottom-2 right-2 md:bottom-3 md:right-3">
-              <div className="bg-[#FF6363] text-white text-xs px-2 py-1 rounded-full flex items-center space-x-1">
-                <FiCheck className="text-xs" />
-                <span className="text-xs">In Playlist</span>
-              </div>
-            </div>
-          )}
-        </div>
-
-        {/* Content */}
-        <div className="p-3 md:p-4">
-          {/* Title */}
-          <h3
-            className="text-white font-bold text-sm mb-2 md:mb-3 line-clamp-2 group-hover:text-[#FFBD69] transition-colors duration-300 leading-tight"
-            title={title}
-          >
-            {title}
-          </h3>
-
-          {/* Info Stats */}
-          <div className="flex items-center justify-between text-white/60 text-xs">
-            {/* Episodes */}
-            <div className="flex items-center space-x-1">
-              <FiClock className="text-[#FF6363] text-xs" />
-              <span className="text-xs">{episodes ?? "?"} EP</span>
-            </div>
-
-            {/* Members */}
-            {members && (
+            {/* Info Stats */}
+            <div className="flex items-center justify-between text-white/60 text-xs">
+              {/* Episodes */}
               <div className="flex items-center space-x-1">
-                <FiEye className="text-[#FFBD69] text-xs" />
-                <span className="text-xs">{(members / 1000).toFixed(0)}K</span>
+                <FiClock className="text-[#FF6363] text-xs" />
+                <span className="text-xs">{episodes ?? "?"} EP</span>
               </div>
-            )}
-          </div>
 
-          {/* Genres */}
-          {Array.isArray(genres) && genres.length > 0 && (
-            <div className="mt-2 md:mt-3 flex flex-wrap gap-1">
-              {genres.slice(0, 2).map((genre) => (
-                <span
-                  key={genre.mal_id}
-                  className="px-1.5 py-0.5 md:px-2 md:py-1 bg-[#543864]/50 border border-[#543864] rounded text-white/70 text-xs"
-                >
-                  {genre.name}
-                </span>
-              ))}
-              {genres.length > 2 && (
-                <span className="px-1.5 py-0.5 md:px-2 md:py-1 bg-[#543864]/30 border border-[#543864] rounded text-white/50 text-xs">
-                  +{genres.length - 2}
-                </span>
+              {/* Members */}
+              {members && (
+                <div className="flex items-center space-x-1">
+                  <FiEye className="text-[#FFBD69] text-xs" />
+                  <span className="text-xs">
+                    {(members / 1000).toFixed(0)}K
+                  </span>
+                </div>
               )}
             </div>
-          )}
-        </div>
 
-        {/* Progress Bar (Optional - for ongoing series) */}
-        <div className="absolute bottom-0 left-0 w-full h-0.5 md:h-1 bg-[#543864]">
-          <div
-            className="h-full bg-gradient-to-r from-[#FF6363] to-[#FFBD69] transition-all duration-500"
-            style={{ width: episodes ? "100%" : "0%" }}
-          ></div>
+            {/* Genres */}
+            {Array.isArray(genres) && genres.length > 0 && (
+              <motion.div
+                className="mt-2 md:mt-3 flex flex-wrap gap-1"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.2 }}
+              >
+                {genres.slice(0, 2).map((genre, index) => (
+                  <motion.span
+                    key={genre.mal_id}
+                    className="px-1.5 py-0.5 md:px-2 md:py-1 bg-[#543864]/50 border border-[#543864] rounded text-white/70 text-xs"
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ delay: 0.3 + index * 0.1 }}
+                    whileHover={{ scale: 1.05 }}
+                  >
+                    {genre.name}
+                  </motion.span>
+                ))}
+                {genres.length > 2 && (
+                  <motion.span
+                    className="px-1.5 py-0.5 md:px-2 md:py-1 bg-[#543864]/30 border border-[#543864] rounded text-white/50 text-xs"
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ delay: 0.5 }}
+                  >
+                    +{genres.length - 2}
+                  </motion.span>
+                )}
+              </motion.div>
+            )}
+          </div>
+
+          {/* Progress Bar (Optional - for ongoing series) */}
+          <div className="absolute bottom-0 left-0 w-full h-0.5 md:h-1 bg-[#543864]">
+            <motion.div
+              className="h-full bg-gradient-to-r from-[#FF6363] to-[#FFBD69]"
+              initial={{ width: 0 }}
+              animate={{ width: episodes ? "100%" : "0%" }}
+              transition={{ duration: 0.8, ease: "easeOut" }}
+            ></motion.div>
+          </div>
         </div>
-      </div>
-    </Link>
+      </Link>
+    </motion.div>
   );
 }

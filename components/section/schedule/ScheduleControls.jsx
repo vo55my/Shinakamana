@@ -3,6 +3,7 @@
 import Dropdown from "@/components/common/Dropdown";
 import ResultInfo from "@/components/info/ResultInfo";
 import { FiTv } from "react-icons/fi";
+import { motion } from "framer-motion";
 
 // Day mapping untuk display
 const dayMap = {
@@ -15,11 +16,53 @@ const dayMap = {
   sunday: "Sunday",
 };
 
+// Variants untuk animasi
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      duration: 0.6,
+      staggerChildren: 0.1,
+    },
+  },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.5,
+      ease: "easeOut",
+    },
+  },
+};
+
+const iconVariants = {
+  hidden: { opacity: 0, scale: 0, rotate: -180 },
+  visible: {
+    opacity: 1,
+    scale: 1,
+    rotate: 0,
+    transition: {
+      duration: 0.5,
+      ease: "backOut",
+    },
+  },
+  hover: {
+    scale: 1.2,
+    rotate: 5,
+    transition: { duration: 0.2 },
+  },
+};
+
 export default function ScheduleControls({
-  selectedDay,
-  page,
-  totalItems,
-  dataLength,
+  selectedDay = "monday",
+  page = 1,
+  totalItems = 0,
+  dataLength = 0,
   onDayChange,
 }) {
   // Info jumlah data
@@ -28,13 +71,26 @@ export default function ScheduleControls({
   const endIndex = startIndex + dataLength - 1;
 
   return (
-    <section className="py-8 bg-[#0f0f1f]">
+    <motion.section
+      className="py-8 bg-[#0f0f1f]"
+      initial="hidden"
+      animate="visible"
+      variants={containerVariants}
+    >
       <div className="container mx-auto px-4 sm:px-6">
-        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+        <motion.div
+          className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6"
+          variants={itemVariants}
+        >
           {/* Day Selector */}
           <div className="flex flex-col sm:flex-row items-center gap-4">
-            <div className="flex items-center space-x-3">
-              <FiTv className="text-[#FF6363] text-lg" />
+            <motion.div
+              className="flex items-center space-x-3"
+              variants={itemVariants}
+            >
+              <motion.div variants={iconVariants} whileHover="hover">
+                <FiTv className="text-[#FF6363] text-lg" />
+              </motion.div>
               <Dropdown
                 label="SELECT DAY"
                 options={[
@@ -49,18 +105,20 @@ export default function ScheduleControls({
                 value={selectedDay}
                 onChange={onDayChange}
               />
-            </div>
+            </motion.div>
           </div>
 
           {/* Results Info */}
-          <ResultInfo
-            startIndex={startIndex}
-            endIndex={endIndex}
-            totalItems={totalItems}
-            extra={`Airing on ${dayMap[selectedDay]}`}
-          />
-        </div>
+          <motion.div variants={itemVariants} transition={{ delay: 0.2 }}>
+            <ResultInfo
+              startIndex={startIndex}
+              endIndex={endIndex}
+              totalItems={totalItems}
+              extra={`Airing on ${dayMap[selectedDay]}`}
+            />
+          </motion.div>
+        </motion.div>
       </div>
-    </section>
+    </motion.section>
   );
 }

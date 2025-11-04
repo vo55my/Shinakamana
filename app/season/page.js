@@ -213,8 +213,9 @@ export default function SeasonContent() {
         <PageHeader
           title="ANIME SEASON"
           subtitle="Discover currently airing and upcoming anime seasons"
-          icon={<FiStar className="text-[#FF6363] text-2xl" />}
-          color="#FF6363"
+          icon={
+            <FiStar className="text-[#FF6363] text-3xl sm:text-4xl md:text-5xl" />
+          }
         />
 
         {/* Controls Section */}

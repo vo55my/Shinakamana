@@ -1,4 +1,3 @@
-// components/CustomToaster.jsx
 "use client";
 
 import { Toaster, toast } from "react-hot-toast";

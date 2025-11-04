@@ -177,8 +177,9 @@ export default function GenreResultContent() {
           subtitle={
             genreName ? `Anime in ${genreName} genre` : "Browse anime by genre"
           }
-          icon={<FiTag className="text-[#FF6363] text-3xl sm:text-4xl md:text-5xl" />}
-          color="#FF6363"
+          icon={
+            <FiTag className="text-[#FF6363] text-3xl sm:text-4xl md:text-5xl" />
+          }
         />
 
         {/* Controls Section */}

@@ -44,7 +44,7 @@ export default function PlaylistPage() {
 
   // Hapus anime dari playlist
   const removeFromPlaylist = async (malId) => {
-    const animeToRemove = playlist.find(anime => anime.mal_id === malId);
+    const animeToRemove = playlist.find((anime) => anime.mal_id === malId);
     const success = await playlistHelpers.removeFromPlaylist(malId);
     if (success) {
       setPlaylist((prev) => prev.filter((anime) => anime.mal_id !== malId));

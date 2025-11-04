@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   FiChevronLeft,
   FiChevronRight,
@@ -15,13 +16,68 @@ export default function Pagination({
 }) {
   const [isClient, setIsClient] = useState(false);
 
-  // Hindari hydration mismatch antara SSR & CSR
   useEffect(() => {
     setIsClient(true);
   }, []);
 
+  // Animation variants
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.05,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: {
+      opacity: 0,
+      scale: 0.8,
+    },
+    visible: {
+      opacity: 1,
+      scale: 1,
+      transition: {
+        type: "spring",
+        stiffness: 400,
+        damping: 25,
+      },
+    },
+  };
+
+  const buttonVariants = {
+    hover: {
+      scale: 1.1,
+      y: -2,
+      transition: {
+        type: "spring",
+        stiffness: 400,
+        damping: 10,
+      },
+    },
+    tap: {
+      scale: 0.9,
+    },
+  };
+
+  const activeButtonVariants = {
+    hover: {
+      scale: 1.15,
+      y: -2,
+      transition: {
+        type: "spring",
+        stiffness: 500,
+        damping: 10,
+      },
+    },
+    tap: {
+      scale: 0.95,
+    },
+  };
+
   if (!isClient) {
-    // Fallback sederhana untuk SSR
     return (
       <nav className="mt-8 flex justify-center">
         <div className="flex space-x-2">
@@ -38,7 +94,6 @@ export default function Pagination({
 
   if (totalPages <= 1) return null;
 
-  // Fungsi pembentuk daftar halaman (dengan titik-titik)
   const getVisiblePages = () => {
     if (totalPages <= 7) {
       return Array.from({ length: totalPages }, (_, i) => i + 1);
@@ -65,7 +120,6 @@ export default function Pagination({
 
   const visiblePages = getVisiblePages();
 
-  // Skeleton Loading State
   if (loading) {
     return (
       <nav className="mt-8 flex justify-center">
@@ -82,92 +136,123 @@ export default function Pagination({
   }
 
   return (
-    <nav
+    <motion.nav
       className="mt-8 select-none"
       role="navigation"
       aria-label="Pagination Navigation"
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5 }}
     >
-      {/* Pagination Controls */}
       <div className="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-4">
         {/* Page Info */}
-        <div className="text-white/70 text-sm font-medium">
+        <motion.div
+          className="text-white/70 text-sm font-medium"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.1 }}
+        >
           Page <span className="text-[#FFBD69] font-bold">{currentPage}</span>{" "}
           of <span className="text-[#FF6363] font-bold">{totalPages}</span>
-        </div>
+        </motion.div>
 
         {/* Pagination Buttons */}
-        <ul className="flex items-center space-x-1 sm:space-x-2 flex-wrap justify-center">
+        <motion.ul
+          className="flex items-center space-x-1 sm:space-x-2 flex-wrap justify-center"
+          variants={containerVariants}
+          initial="hidden"
+          animate="visible"
+        >
           {/* Previous Button */}
-          <li>
-            <button
+          <motion.li variants={itemVariants}>
+            <motion.button
               onClick={() => currentPage > 1 && onPageChange(currentPage - 1)}
               className={`flex items-center justify-center w-10 h-10 rounded-lg border transition-all duration-300 ${
                 currentPage === 1
                   ? "cursor-not-allowed border-[#543864] text-white/30 bg-[#1a1a2f]"
-                  : "border-[#543864] text-[#FFBD69] hover:bg-[#FF6363] hover:border-[#FF6363] hover:text-white hover:scale-105"
+                  : "border-[#543864] text-[#FFBD69] hover:bg-[#FF6363] hover:border-[#FF6363] hover:text-white"
               }`}
               disabled={currentPage === 1 || loading}
               aria-label="Previous Page"
+              variants={buttonVariants}
+              whileHover={currentPage !== 1 ? "hover" : {}}
+              whileTap={currentPage !== 1 ? "tap" : {}}
             >
               <FiChevronLeft size={18} />
-            </button>
-          </li>
+            </motion.button>
+          </motion.li>
 
           {/* Page Numbers */}
           {visiblePages.map((pageNum, index) =>
             pageNum === "..." ? (
-              <li
+              <motion.li
                 key={`dots-${index}`}
                 className="flex items-center justify-center w-10 h-10 text-[#FFBD69]/60"
                 aria-hidden="true"
+                variants={itemVariants}
               >
                 <FiMoreHorizontal size={18} />
-              </li>
+              </motion.li>
             ) : (
-              <li key={pageNum}>
-                <button
+              <motion.li key={pageNum} variants={itemVariants}>
+                <motion.button
                   onClick={() => onPageChange(pageNum)}
                   className={`flex items-center justify-center w-10 h-10 rounded-lg border font-medium transition-all duration-300 ${
                     pageNum === currentPage
-                      ? "bg-gradient-to-br from-[#FF6363] to-[#FFBD69] border-transparent text-white shadow-lg shadow-[#FF6363]/25 scale-105"
-                      : "border-[#543864] text-white/80 hover:bg-[#543864] hover:border-[#543864] hover:text-white hover:scale-105"
+                      ? "bg-gradient-to-br from-[#FF6363] to-[#FFBD69] border-transparent text-white shadow-lg shadow-[#FF6363]/25"
+                      : "border-[#543864] text-white/80 hover:bg-[#543864] hover:border-[#543864] hover:text-white"
                   }`}
                   aria-label={`Page ${pageNum}`}
                   aria-current={pageNum === currentPage ? "page" : undefined}
                   disabled={loading}
+                  variants={
+                    pageNum === currentPage
+                      ? activeButtonVariants
+                      : buttonVariants
+                  }
+                  whileHover={pageNum === currentPage ? "hover" : "hover"}
+                  whileTap={pageNum === currentPage ? "tap" : "tap"}
                 >
                   {pageNum}
-                </button>
-              </li>
+                </motion.button>
+              </motion.li>
             )
           )}
 
           {/* Next Button */}
-          <li>
-            <button
+          <motion.li variants={itemVariants}>
+            <motion.button
               onClick={() =>
                 currentPage < totalPages && onPageChange(currentPage + 1)
               }
               className={`flex items-center justify-center w-10 h-10 rounded-lg border transition-all duration-300 ${
                 currentPage === totalPages
                   ? "cursor-not-allowed border-[#543864] text-white/30 bg-[#1a1a2f]"
-                  : "border-[#543864] text-[#FFBD69] hover:bg-[#FF6363] hover:border-[#FF6363] hover:text-white hover:scale-105"
+                  : "border-[#543864] text-[#FFBD69] hover:bg-[#FF6363] hover:border-[#FF6363] hover:text-white"
               }`}
               disabled={currentPage === totalPages || loading}
               aria-label="Next Page"
+              variants={buttonVariants}
+              whileHover={currentPage !== totalPages ? "hover" : {}}
+              whileTap={currentPage !== totalPages ? "tap" : {}}
             >
               <FiChevronRight size={18} />
-            </button>
-          </li>
-        </ul>
+            </motion.button>
+          </motion.li>
+        </motion.ul>
       </div>
 
       {/* Quick Navigation Info */}
-      <div className="text-center mt-4">
+      <motion.div
+        className="text-center mt-4"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.3 }}
+      >
         <span className="text-white/40 text-xs">
           {totalPages > 1 ? `${totalPages} pages available` : "Single page"}
         </span>
-      </div>
-    </nav>
+      </motion.div>
+    </motion.nav>
   );
 }

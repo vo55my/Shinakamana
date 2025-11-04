@@ -14,6 +14,34 @@ import InfoSection from "@/components/info/InfoSection";
 import SeasonResultControls from "./SeasonResultControls";
 import SeasonResultStates from "./SeasonResultStates";
 import { FiCalendar } from "react-icons/fi";
+import { motion, AnimatePresence } from "framer-motion";
+
+const pageVariants = {
+  initial: { opacity: 0 },
+  in: {
+    opacity: 1,
+    transition: {
+      duration: 0.6,
+      staggerChildren: 0.1,
+    },
+  },
+  out: {
+    opacity: 0,
+    transition: { duration: 0.4 },
+  },
+};
+
+const contentVariants = {
+  hidden: { opacity: 0, y: 30 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.6,
+      ease: "easeOut",
+    },
+  },
+};
 
 export default function SeasonResultContent() {
   const searchParams = useSearchParams();
@@ -127,70 +155,116 @@ export default function SeasonResultContent() {
 
   if (!params.year || !params.season) {
     return (
-      <div className="flex flex-col min-h-screen bg-gradient-to-br from-[#0f0f1f] to-[#1a1a2f]">
+      <motion.div
+        className="flex flex-col min-h-screen bg-gradient-to-br from-[#0f0f1f] to-[#1a1a2f]"
+        initial="initial"
+        animate="in"
+        exit="out"
+        variants={pageVariants}
+      >
         <Navbar />
         <main className="flex-1 container mx-auto px-6 py-24">
-          <h1 className="text-2xl sm:text-3xl font-bold text-center mb-10 text-white">
+          <motion.h1
+            className="text-2xl sm:text-3xl font-bold text-center mb-10 text-white"
+            variants={contentVariants}
+          >
             Season Results
-          </h1>
-          <p className="text-center text-white/60">
+          </motion.h1>
+          <motion.p
+            className="text-center text-white/60"
+            variants={contentVariants}
+            transition={{ delay: 0.1 }}
+          >
             <b>Year</b> and <b>season</b> parameters are required.
-          </p>
+          </motion.p>
         </main>
         <Footer />
-      </div>
+      </motion.div>
     );
   }
 
   return (
-    <div className="flex flex-col min-h-screen bg-gradient-to-br from-[#0f0f1f] to-[#1a1a2f]">
+    <motion.div
+      className="flex flex-col min-h-screen bg-gradient-to-br from-[#0f0f1f] to-[#1a1a2f]"
+      initial="initial"
+      animate="in"
+      exit="out"
+      variants={pageVariants}
+    >
       <Navbar />
 
       <main className="flex-1 py-20">
         {/* Header Section */}
-        <PageHeader
-          title="SEASON RESULTS"
-          subtitle={`${params.season} ${params.year} Anime Season`}
-          icon={<FiCalendar className="text-[#FF6363] text-2xl" />}
-          color="#FF6363"
-        />
+        <motion.div variants={contentVariants}>
+          <PageHeader
+            title="SEASON RESULTS"
+            subtitle={`${params.season} ${params.year} Anime Season`}
+            icon={
+              <FiCalendar className="text-[#FF6363] text-3xl sm:text-4xl md:text-5xl" />
+            }
+          />
+        </motion.div>
 
         {/* Controls Section */}
-        <SeasonResultControls
-          params={params}
-          onFilterChange={handleFilterChange}
-          startIndex={startIndex}
-          endIndex={endIndex}
-          totalItems={totalItems}
-        />
+        <motion.div variants={contentVariants} transition={{ delay: 0.1 }}>
+          <SeasonResultControls
+            params={params}
+            onFilterChange={handleFilterChange}
+            startIndex={startIndex}
+            endIndex={endIndex}
+            totalItems={totalItems}
+          />
+        </motion.div>
 
         {/* Content Section */}
-        <section className="py-8 bg-[#1a1a2f]">
+        <motion.section
+          className="py-8 bg-[#1a1a2f]"
+          variants={contentVariants}
+          transition={{ delay: 0.2 }}
+        >
           <div className="container mx-auto px-4 sm:px-6">
-            <SeasonResultStates
-              loading={loading}
-              error={error}
-              filteredData={filtered}
-              params={params}
-              pagination={pagination}
-              page={page}
-              onPageChange={setPage}
-            />
+            <AnimatePresence mode="wait">
+              <SeasonResultStates
+                key={`${params.season}-${params.year}-${params.filter}-${page}`}
+                loading={loading}
+                error={error}
+                filteredData={filtered}
+                params={params}
+                pagination={pagination}
+                page={page}
+                onPageChange={setPage}
+              />
+            </AnimatePresence>
           </div>
-        </section>
+        </motion.section>
 
-        <InfoSection
-          icon={<FiCalendar className="text-[#FFBD69] text-3xl mx-auto mb-4" />}
-          title="SEASONAL ANIME"
-          description="Anime seasons are typically divided into four quarters: Winter (January-March), Spring (April-June), Summer (July-September), and Fall (October-December). Stay updated with the latest seasonal releases."
-          note="Seasonal data provided by Jikan API • Updated regularly"
-        />
+        <motion.div variants={contentVariants} transition={{ delay: 0.3 }}>
+          <InfoSection
+            icon={
+              <FiCalendar className="text-[#FFBD69] text-3xl mx-auto mb-4" />
+            }
+            title="SEASONAL ANIME"
+            description="Anime seasons are typically divided into four quarters: Winter (January-March), Spring (April-June), Summer (July-September), and Fall (October-December). Stay updated with the latest seasonal releases."
+            note="Seasonal data provided by Jikan API • Updated regularly"
+          />
+        </motion.div>
       </main>
 
       {/* Scroll to top */}
-      <ScrollToTopButton show={showScroll} onClick={scrollToTop} />
+      <AnimatePresence>
+        {showScroll && (
+          <motion.div
+            initial={{ opacity: 0, scale: 0.6 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.6 }}
+            transition={{ duration: 0.3 }}
+          >
+            <ScrollToTopButton show={showScroll} onClick={scrollToTop} />
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <Footer />
-    </div>
+    </motion.div>
   );
 }

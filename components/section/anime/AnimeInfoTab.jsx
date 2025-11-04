@@ -5,6 +5,95 @@ import Link from "next/link";
 import InfoRow from "./InfoRow";
 import AnimeStatsGrid from "./AnimeStatsGrid";
 import { FiPlay, FiCalendar, FiCheck, FiPlus } from "react-icons/fi";
+import { motion, AnimatePresence } from "framer-motion";
+
+// Variants untuk animasi
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      duration: 0.8,
+      staggerChildren: 0.2,
+    },
+  },
+};
+
+const sectionVariants = {
+  hidden: { opacity: 0, y: 30 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.6,
+      ease: "easeOut",
+    },
+  },
+};
+
+const imageVariants = {
+  hidden: { opacity: 0, scale: 0.8, x: -50 },
+  visible: {
+    opacity: 1,
+    scale: 1,
+    x: 0,
+    transition: {
+      duration: 0.7,
+      ease: "easeOut",
+    },
+  },
+  hover: {
+    scale: 1.02,
+    transition: { duration: 0.3 },
+  },
+};
+
+const contentVariants = {
+  hidden: { opacity: 0, x: 50 },
+  visible: {
+    opacity: 1,
+    x: 0,
+    transition: {
+      duration: 0.7,
+      ease: "easeOut",
+    },
+  },
+};
+
+const buttonVariants = {
+  initial: { scale: 1 },
+  hover: {
+    scale: 1.05,
+    transition: { duration: 0.2 },
+  },
+  tap: { scale: 0.95 },
+};
+
+const cardVariants = {
+  hidden: { opacity: 0, scale: 0.9 },
+  visible: {
+    opacity: 1,
+    scale: 1,
+    transition: {
+      duration: 0.6,
+      ease: "easeOut",
+    },
+  },
+  hover: {
+    scale: 1.02,
+    borderColor: "#FF6363",
+    transition: { duration: 0.3 },
+  },
+};
+
+const streamingButtonVariants = {
+  initial: { scale: 1 },
+  hover: {
+    scale: 1.1,
+    transition: { duration: 0.2 },
+  },
+  tap: { scale: 0.95 },
+};
 
 export default function AnimeInfoTab({
   anime,
@@ -14,15 +103,29 @@ export default function AnimeInfoTab({
   onAddToPlaylist,
 }) {
   return (
-    <section className="py-12">
+    <motion.section
+      className="py-12"
+      initial="hidden"
+      animate="visible"
+      variants={sectionVariants}
+    >
       <div className="container mx-auto px-4 sm:px-6">
-        <div className="bg-[#1a1a2f] border border-[#543864] rounded-2xl overflow-hidden">
+        <motion.div
+          className="bg-[#1a1a2f] border border-[#543864] rounded-2xl overflow-hidden"
+          variants={containerVariants}
+        >
           {/* Hero Section */}
           <div className="flex flex-col lg:flex-row gap-8 p-6 md:p-8">
             {/* Left: Image & Trailer */}
-            <div className="flex-shrink-0 w-full lg:w-80 space-y-6">
+            <motion.div
+              className="flex-shrink-0 w-full lg:w-80 space-y-6"
+              variants={imageVariants}
+            >
               {/* Main Image */}
-              <div className="relative w-full h-96 lg:h-[420px] rounded-xl overflow-hidden border-2 border-[#543864]">
+              <motion.div
+                className="relative w-full h-96 lg:h-[420px] rounded-xl overflow-hidden border-2 border-[#543864]"
+                whileHover="hover"
+              >
                 {anime.images?.jpg?.large_image_url ? (
                   <Image
                     src={anime.images.jpg.large_image_url}
@@ -37,23 +140,27 @@ export default function AnimeInfoTab({
                     No Image
                   </div>
                 )}
-              </div>
+              </motion.div>
 
               {/* Trailer */}
               {anime.trailer?.embed_url && (
-                <div className="aspect-video w-full rounded-xl overflow-hidden border border-[#543864]">
+                <motion.div
+                  className="aspect-video w-full rounded-xl overflow-hidden border border-[#543864]"
+                  whileHover={{ scale: 1.02 }}
+                  transition={{ duration: 0.3 }}
+                >
                   <iframe
                     src={anime.trailer.embed_url}
                     title={`${anime.title} - Trailer`}
                     className="w-full h-full"
                     allowFullScreen
                   />
-                </div>
+                </motion.div>
               )}
 
               {/* Add to Playlist Button */}
               <div className="flex justify-center mt-4">
-                <button
+                <motion.button
                   onClick={onAddToPlaylist}
                   disabled={isPlaylistLoading}
                   className={`flex items-center space-x-2 px-6 py-3 rounded-xl font-bold transition-all duration-300 ${
@@ -65,47 +172,93 @@ export default function AnimeInfoTab({
                       ? "opacity-50 cursor-not-allowed"
                       : "hover:scale-105"
                   }`}
+                  variants={buttonVariants}
+                  whileHover={!isPlaylistLoading ? "hover" : {}}
+                  whileTap={!isPlaylistLoading ? "tap" : {}}
                 >
-                  {isPlaylistLoading ? (
-                    <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-                  ) : isInPlaylist ? (
-                    <>
-                      <FiCheck className="text-lg" />
-                      <span>In Playlist</span>
-                    </>
-                  ) : (
-                    <>
-                      <FiPlus className="text-lg" />
-                      <span>Add to Playlist</span>
-                    </>
-                  )}
-                </button>
+                  <AnimatePresence mode="wait">
+                    {isPlaylistLoading ? (
+                      <motion.div
+                        key="loading"
+                        initial={{ opacity: 0, scale: 0 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0, scale: 0 }}
+                        className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"
+                      />
+                    ) : isInPlaylist ? (
+                      <motion.div
+                        key="checked"
+                        initial={{ opacity: 0, scale: 0 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0, scale: 0 }}
+                        className="flex items-center space-x-2"
+                      >
+                        <FiCheck className="text-lg" />
+                        <span>In Playlist</span>
+                      </motion.div>
+                    ) : (
+                      <motion.div
+                        key="plus"
+                        initial={{ opacity: 0, scale: 0 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0, scale: 0 }}
+                        className="flex items-center space-x-2"
+                      >
+                        <FiPlus className="text-lg" />
+                        <span>Add to Playlist</span>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </motion.button>
               </div>
-            </div>
+            </motion.div>
 
             {/* Right: Details */}
-            <div className="flex-1 space-y-6">
+            <motion.div className="flex-1 space-y-6" variants={contentVariants}>
               {/* Title & Basic Info */}
-              <div>
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.4 }}
+              >
                 <h2 className="text-3xl md:text-4xl font-black text-white mb-2 leading-tight">
                   {anime.title}
                 </h2>
                 <div className="flex flex-wrap items-center gap-4 text-white/60 mb-4">
                   {anime.title_english && (
-                    <span className="text-lg">{anime.title_english}</span>
+                    <motion.span
+                      className="text-lg"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      transition={{ delay: 0.5 }}
+                    >
+                      {anime.title_english}
+                    </motion.span>
                   )}
                   {anime.title_japanese && (
-                    <span className="text-sm">({anime.title_japanese})</span>
+                    <motion.span
+                      className="text-sm"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      transition={{ delay: 0.6 }}
+                    >
+                      ({anime.title_japanese})
+                    </motion.span>
                   )}
                   {anime.year && (
-                    <span className="text-[#FFBD69] font-semibold">
+                    <motion.span
+                      className="text-[#FFBD69] font-semibold"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      transition={{ delay: 0.7 }}
+                    >
                       ({anime.year})
-                    </span>
+                    </motion.span>
                   )}
                 </div>
 
                 <AnimeStatsGrid anime={anime} />
-              </div>
+              </motion.div>
 
               {/* Synopsis */}
               {anime.synopsis && (
@@ -114,9 +267,14 @@ export default function AnimeInfoTab({
                     <FiPlay className="text-[#FF6363] mr-2" />
                     SYNOPSIS
                   </h3>
-                  <p className="text-white/80 leading-relaxed">
+                  <motion.p
+                    className="text-white/80 leading-relaxed"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: 0.8 }}
+                  >
                     {anime.synopsis}
-                  </p>
+                  </motion.p>
                 </div>
               )}
 
@@ -126,102 +284,158 @@ export default function AnimeInfoTab({
                   <h3 className="text-xl font-black text-white mb-4">
                     BACKGROUND
                   </h3>
-                  <p className="text-white/80 leading-relaxed">
+                  <motion.p
+                    className="text-white/80 leading-relaxed"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: 0.9 }}
+                  >
                     {anime.background}
-                  </p>
+                  </motion.p>
                 </div>
               )}
-            </div>
+            </motion.div>
           </div>
 
           {/* Additional Information */}
-          <div className="border-t border-[#543864] p-6 md:p-8">
-            <h3 className="text-2xl font-black text-white mb-6 flex items-center">
+          <motion.div
+            className="border-t border-[#543864] p-6 md:p-8"
+            variants={sectionVariants}
+            transition={{ delay: 0.3 }}
+          >
+            <motion.h3
+              className="text-2xl font-black text-white mb-6 flex items-center"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.4 }}
+            >
               <FiCalendar className="text-[#FFBD69] mr-2" />
               ADDITIONAL INFORMATION
-            </h3>
+            </motion.h3>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <motion.div
+              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+              variants={containerVariants}
+            >
               {/* Basic Info */}
-              <div className="space-y-3">
+              <motion.div className="space-y-3" variants={cardVariants}>
                 <h4 className="text-[#FFBD69] font-bold text-lg">BASIC INFO</h4>
-                <InfoRow label="Type" value={anime.type} />
-                <InfoRow label="Source" value={anime.source} />
-                <InfoRow label="Status" value={anime.status} />
-                <InfoRow label="Duration" value={anime.duration} />
-                <InfoRow label="Rating" value={anime.rating} />
-              </div>
+                <InfoRow label="Type" value={anime.type} index={0} />
+                <InfoRow label="Source" value={anime.source} index={1} />
+                <InfoRow label="Status" value={anime.status} index={2} />
+                <InfoRow label="Duration" value={anime.duration} index={3} />
+                <InfoRow label="Rating" value={anime.rating} index={4} />
+              </motion.div>
 
               {/* Broadcast Info */}
-              <div className="space-y-3">
+              <motion.div
+                className="space-y-3"
+                variants={cardVariants}
+                transition={{ delay: 0.1 }}
+              >
                 <h4 className="text-[#FFBD69] font-bold text-lg">BROADCAST</h4>
-                <InfoRow label="Aired" value={anime.aired?.string} />
-                <InfoRow label="Broadcast" value={anime.broadcast?.string} />
-                <InfoRow label="Season" value={anime.season} />
-                <InfoRow label="Year" value={anime.year} />
-              </div>
+                <InfoRow label="Aired" value={anime.aired?.string} index={5} />
+                <InfoRow
+                  label="Broadcast"
+                  value={anime.broadcast?.string}
+                  index={6}
+                />
+                <InfoRow label="Season" value={anime.season} index={7} />
+                <InfoRow label="Year" value={anime.year} index={8} />
+              </motion.div>
 
               {/* Production */}
-              <div className="space-y-3">
+              <motion.div
+                className="space-y-3"
+                variants={cardVariants}
+                transition={{ delay: 0.2 }}
+              >
                 <h4 className="text-[#FFBD69] font-bold text-lg">PRODUCTION</h4>
                 <InfoRow
                   label="Studios"
                   value={anime.studios?.map((s) => s.name).join(", ")}
+                  index={9}
                 />
                 <InfoRow
                   label="Producers"
                   value={anime.producers?.map((p) => p.name).join(", ")}
+                  index={10}
                 />
                 <InfoRow
                   label="Licensors"
                   value={anime.licensors?.map((l) => l.name).join(", ")}
+                  index={11}
                 />
                 <InfoRow
                   label="Genres"
                   value={anime.genres?.map((g) => g.name).join(", ")}
+                  index={12}
                 />
                 <InfoRow
                   label="Themes"
                   value={anime.themes?.map((t) => t.name).join(", ")}
+                  index={13}
                 />
-              </div>
-            </div>
+              </motion.div>
+            </motion.div>
 
             {/* Streaming Platforms */}
             {anime.streaming?.length > 0 && (
-              <div className="mt-8">
+              <motion.div
+                className="mt-8"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.6 }}
+              >
                 <h4 className="text-[#FFBD69] font-bold text-lg mb-4">
                   STREAMING PLATFORMS
                 </h4>
                 <div className="flex flex-wrap gap-3">
                   {anime.streaming.map((s, i) => (
-                    <Link
+                    <motion.div
                       key={s.url ?? i}
-                      href={s.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="bg-gradient-to-r from-[#FF6363] to-[#FFBD69] text-[#0f0f1f] font-bold px-4 py-2 rounded-lg transition-all duration-300 hover:scale-105 border-2 border-transparent"
+                      whileHover="hover"
+                      whileTap="tap"
+                      variants={streamingButtonVariants}
                     >
-                      {s.name}
-                    </Link>
+                      <Link
+                        href={s.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="bg-gradient-to-r from-[#FF6363] to-[#FFBD69] text-[#0f0f1f] font-bold px-4 py-2 rounded-lg transition-all duration-300 border-2 border-transparent block"
+                      >
+                        {s.name}
+                      </Link>
+                    </motion.div>
                   ))}
                 </div>
-              </div>
+              </motion.div>
             )}
 
             {/* Theme Songs */}
             {anime.theme && (
-              <div className="mt-8 grid md:grid-cols-2 gap-6">
+              <motion.div
+                className="mt-8 grid md:grid-cols-2 gap-6"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.7 }}
+              >
                 {anime.theme.openings?.length > 0 && (
                   <div>
-                    <h4 className="text-[#FF6363] font-bold text-lg mb-3">
+                    <h4 className="text-[#FFBD69] font-bold text-lg mb-3">
                       OPENING THEMES
                     </h4>
                     <ul className="space-y-2">
                       {anime.theme.openings.map((op, i) => (
-                        <li key={i} className="text-white/80 text-sm">
+                        <motion.li
+                          key={i}
+                          className="text-white/80 text-sm"
+                          initial={{ opacity: 0, x: -10 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ delay: 0.8 + i * 0.1 }}
+                        >
                           🎵 {op}
-                        </li>
+                        </motion.li>
                       ))}
                     </ul>
                   </div>
@@ -233,27 +447,45 @@ export default function AnimeInfoTab({
                     </h4>
                     <ul className="space-y-2">
                       {anime.theme.endings.map((ed, i) => (
-                        <li key={i} className="text-white/80 text-sm">
+                        <motion.li
+                          key={i}
+                          className="text-white/80 text-sm"
+                          initial={{ opacity: 0, x: -10 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ delay: 0.9 + i * 0.1 }}
+                        >
                           🎵 {ed}
-                        </li>
+                        </motion.li>
                       ))}
                     </ul>
                   </div>
                 )}
-              </div>
+              </motion.div>
             )}
 
             {/* Relations */}
             {relations.length > 0 && (
-              <div className="mt-8">
+              <motion.div
+                className="mt-8"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 1.0 }}
+              >
                 <h4 className="text-[#FFBD69] font-bold text-lg mb-4">
                   RELATIONS
                 </h4>
                 <div className="space-y-3">
                   {relations.map((rel, i) => (
-                    <div
+                    <motion.div
                       key={i}
                       className="bg-[#0f0f1f] rounded-lg p-4 border border-[#543864]"
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 1.1 + i * 0.1 }}
+                      whileHover={{
+                        borderColor: "#FF6363",
+                        transition: { duration: 0.2 },
+                      }}
                     >
                       <span className="text-[#FF6363] font-semibold">
                         {rel.relation}:
@@ -261,14 +493,14 @@ export default function AnimeInfoTab({
                       <span className="text-white/80 ml-2">
                         {(rel.entry || []).map((e) => e.name).join(", ")}
                       </span>
-                    </div>
+                    </motion.div>
                   ))}
                 </div>
-              </div>
+              </motion.div>
             )}
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       </div>
-    </section>
+    </motion.section>
   );
 }

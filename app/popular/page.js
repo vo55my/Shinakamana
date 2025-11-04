@@ -121,8 +121,9 @@ export default function PopularPage() {
         <PageHeader
           title="POPULAR ANIME"
           subtitle="Discover the most popular anime based on ratings and community favorites"
-          icon={<FiTrendingUp className="text-[#FF6363] text-2xl" />}
-          color="#FF6363"
+          icon={
+            <FiTrendingUp className="text-[#FF6363] text-3xl sm:text-4xl md:text-5xl" />
+          }
         />
 
         {/* Controls Section */}

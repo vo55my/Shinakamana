@@ -7,6 +7,7 @@ export function middleware(request) {
 
   const cspHeader = `
     default-src 'self';
+    frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com;
     img-src 'self' data: https://cdn.myanimelist.net;
     script-src 'self' 'nonce-${nonce}';
     style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
