@@ -106,21 +106,6 @@ export default function MobileMenu({ isOpen, setIsOpen }) {
     },
   };
 
-  const buttonVariants = {
-    hover: {
-      scale: 1.05,
-      y: -2,
-      transition: {
-        type: "spring",
-        stiffness: 400,
-        damping: 10,
-      },
-    },
-    tap: {
-      scale: 0.95,
-    },
-  };
-
   return (
     <>
       {/* Mobile Menu */}
@@ -134,112 +119,65 @@ export default function MobileMenu({ isOpen, setIsOpen }) {
             exit="closed"
           >
             {/* Mobile Header */}
-            <motion.div
-              className="flex justify-between items-center px-4 py-4 border-b border-[#543864] bg-[#0f0f1f]"
-              variants={itemVariants}
-            >
+            <div className="flex justify-between items-center px-4 py-4 border-b border-[#543864] bg-[#0f0f1f]">
               <Link
                 href="/"
                 onClick={handleLinkClick}
                 className="flex items-center space-x-2"
               >
-                <motion.span
-                  className="bungee-font text-lg font-bold text-white tracking-wide"
-                  whileHover={{ scale: 1.05 }}
-                >
+                <span className="bungee-font text-lg font-bold text-white tracking-wide">
                   SHINAKAMANA
-                </motion.span>
+                </span>
               </Link>
-              <motion.button
+              <button
                 onClick={() => setIsOpen(false)}
                 className="p-2 rounded-lg bg-[#1a1a2f] border border-[#543864] hover:border-[#FF6363] transition-colors duration-300"
                 aria-label="Close menu"
-                variants={buttonVariants}
-                whileHover="hover"
-                whileTap="tap"
               >
-                <motion.div
-                  whileHover={{ rotate: 90 }}
-                  transition={{ duration: 0.3 }}
-                >
-                  <FiX className="text-[#FFBD69] hover:text-[#FF6363] transition-colors duration-300" />
-                </motion.div>
-              </motion.button>
-            </motion.div>
+                <FiX className="text-[#FFBD69] hover:text-[#FF6363] transition-colors duration-300" />
+              </button>
+            </div>
 
             {/* Mobile Menu Items */}
-            <motion.div className="p-6 space-y-2" variants={itemVariants}>
+            <div className="p-6 space-y-2" variants={itemVariants}>
               {menuItems.map((item, index) => (
-                <motion.div
-                  key={item.href}
-                  variants={itemVariants}
-                  initial="closed"
-                  animate="open"
-                  transition={{ delay: index * 0.1 }}
-                >
+                <div key={item.href}>
                   <Link
                     href={item.href}
                     prefetch={false}
                     onClick={handleLinkClick}
                     className="group flex items-center space-x-4 p-4 rounded-xl bg-[#1a1a2f] border border-[#543864] hover:border-[#FF6363] transition-all duration-300"
                   >
-                    <motion.div
+                    <div
                       className={`p-3 rounded-lg bg-gradient-to-r ${item.color} shadow-lg`}
-                      whileHover={{
-                        scale: 1.1,
-                        rotate: 5,
-                        transition: { type: "spring", stiffness: 400 },
-                      }}
                     >
                       <item.icon className="text-white text-lg" />
-                    </motion.div>
+                    </div>
                     <div>
-                      <motion.div
-                        className="text-white font-bold text-md tracking-wide group-hover:text-[#FFBD69] transition-colors duration-300"
-                        whileHover={{ x: 5 }}
-                      >
+                      <div className="text-white font-bold text-md tracking-wide group-hover:text-[#FFBD69] transition-colors duration-300">
                         {item.label}
-                      </motion.div>
+                      </div>
                       <div className="text-white/60 text-xs tracking-wide">
                         Explore {item.label.toLowerCase()} anime
                       </div>
                     </div>
                   </Link>
-                </motion.div>
+                </div>
               ))}
 
               {/* Mobile Playlist Button */}
-              <motion.div
-                className="pt-4"
-                variants={itemVariants}
-                initial="closed"
-                animate="open"
-                transition={{ delay: 0.6 }}
-              >
-                <motion.div
-                  variants={buttonVariants}
-                  whileHover="hover"
-                  whileTap="tap"
+              <div className="pt-4">
+                <Link
+                  href="/playlist"
+                  prefetch={false}
+                  onClick={handleLinkClick}
+                  className="group flex items-center justify-center space-x-2 p-3 rounded-lg bg-[#FF6363] hover:bg-[#FF6363]/90 text-white font-semibold transition-all duration-300 border-2 border-[#FFBD69]"
                 >
-                  <Link
-                    href="/playlist"
-                    prefetch={false}
-                    onClick={handleLinkClick}
-                    className="group flex items-center justify-center space-x-2 p-3 rounded-lg bg-[#FF6363] hover:bg-[#FF6363]/90 text-white font-semibold transition-all duration-300 border-2 border-[#FFBD69]"
-                  >
-                    <motion.div
-                      animate={{
-                        rotate: [0, 10, 0],
-                        transition: { duration: 2, repeat: Infinity },
-                      }}
-                    >
-                      <FiPlay className="text-sm" />
-                    </motion.div>
-                    <span className="text-sm">My Playlist</span>
-                  </Link>
-                </motion.div>
-              </motion.div>
-            </motion.div>
+                  <FiPlay className="text-sm" />
+                  <span className="text-sm">My Playlist</span>
+                </Link>
+              </div>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

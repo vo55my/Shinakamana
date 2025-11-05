@@ -52,12 +52,7 @@ export default function PlaylistEmptyState() {
               href="/genre"
               className="inline-flex items-center space-x-2 px-6 py-3 bg-[#FF6363] text-white rounded-lg hover:bg-[#ff5252] transition-colors duration-300"
             >
-              <motion.div
-                whileHover={{ rotate: 90 }}
-                transition={{ type: "spring", stiffness: 400 }}
-              >
-                <FiPlay className="text-sm" />
-              </motion.div>
+              <FiPlay className="text-sm" />
               <span>Browse Genres</span>
             </Link>
           </motion.div>
@@ -73,19 +68,7 @@ export default function PlaylistEmptyState() {
               href="/season"
               className="inline-flex items-center space-x-2 px-6 py-3 bg-[#543864] text-white rounded-lg hover:bg-[#4a3157] transition-colors duration-300"
             >
-              <motion.div
-                animate={{
-                  scale: [1, 1.2, 1],
-                  rotate: [0, 10, 0],
-                }}
-                transition={{
-                  duration: 2,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
-              >
-                <FiStar className="text-sm" />
-              </motion.div>
+              <FiStar className="text-sm" />
               <span>Explore Anime</span>
             </Link>
           </motion.div>

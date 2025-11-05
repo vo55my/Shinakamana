@@ -24,12 +24,7 @@ export default function GenreButton({ name, count, onClick }) {
         damping: 20,
       }}
     >
-      <motion.div
-        whileHover={{ scale: 1.1 }}
-        transition={{ type: "spring", stiffness: 400 }}
-      >
-        <FiTag className="text-[#FFBD69] text-lg mx-auto mb-2" />
-      </motion.div>
+      <FiTag className="text-[#FFBD69] text-lg mx-auto mb-2" />
       <div className="font-semibold text-sm md:text-base">{name}</div>
       <div className="text-white/60 text-xs mt-1">{count || 0} anime</div>
     </motion.button>

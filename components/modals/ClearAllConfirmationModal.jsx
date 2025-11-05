@@ -82,12 +82,7 @@ export default function ClearAllConfirmationModal({
             exit="exit"
           >
             <div className="flex items-center justify-between mb-4">
-              <motion.h3
-                className="text-xl font-bold text-white flex items-center gap-2"
-                initial={{ opacity: 0, x: -10 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.1 }}
-              >
+              <h3 className="text-xl font-bold text-white flex items-center gap-2">
                 <motion.div
                   animate={{ rotate: [0, -5, 0] }}
                   transition={{ duration: 0.5, delay: 0.3 }}
@@ -95,7 +90,7 @@ export default function ClearAllConfirmationModal({
                   <FiAlertTriangle className="text-[#FFBD69]" />
                 </motion.div>
                 Clear Entire Playlist
-              </motion.h3>
+              </h3>
               <motion.button
                 onClick={onCancel}
                 className="text-white/60 hover:text-white transition-colors"
@@ -107,46 +102,22 @@ export default function ClearAllConfirmationModal({
               </motion.button>
             </div>
 
-            <motion.div
-              className="mb-6"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-            >
+            <div className="mb-6">
               <p className="text-white/70 mb-3">
                 Are you sure you want to clear your entire playlist? This action
                 will remove all{" "}
-                <motion.strong
-                  className="text-[#FFBD69]"
-                  initial={{ scale: 0.8 }}
-                  animate={{ scale: 1 }}
-                  transition={{
-                    type: "spring",
-                    stiffness: 500,
-                    delay: 0.4,
-                  }}
-                >
+                <strong className="text-[#FFBD69]">
                   {playlistCount} anime
-                </motion.strong>{" "}
+                </strong>{" "}
                 from your collection.
               </p>
-              <motion.p
-                className="text-white/50 text-sm"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.3 }}
-              >
+              <p className="text-white/50 text-sm">
                 This action cannot be undone. All your saved anime will be
                 permanently deleted.
-              </motion.p>
-            </motion.div>
+              </p>
+            </div>
 
-            <motion.div
-              className="flex space-x-3"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 }}
-            >
+            <div className="flex space-x-3">
               <motion.button
                 onClick={onConfirm}
                 className="flex-1 py-2 bg-[#FF6363] text-white rounded-lg hover:bg-[#ff5252] transition-colors duration-300 font-medium"
@@ -165,7 +136,7 @@ export default function ClearAllConfirmationModal({
               >
                 Cancel
               </motion.button>
-            </motion.div>
+            </div>
           </motion.div>
         </motion.div>
       )}

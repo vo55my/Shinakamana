@@ -82,12 +82,7 @@ export default function DeleteConfirmationModal({
             exit="exit"
           >
             <div className="flex items-center justify-between mb-4">
-              <motion.h3
-                className="text-xl font-bold text-white flex items-center gap-2"
-                initial={{ opacity: 0, x: -10 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.1 }}
-              >
+              <h3 className="text-xl font-bold text-white flex items-center gap-2">
                 <motion.div
                   animate={{ rotate: [0, -5, 0] }}
                   transition={{ duration: 0.5, delay: 0.3 }}
@@ -95,7 +90,7 @@ export default function DeleteConfirmationModal({
                   <FiAlertTriangle className="text-[#FFBD69]" />
                 </motion.div>
                 Remove from Playlist
-              </motion.h3>
+              </h3>
               <motion.button
                 onClick={onCancel}
                 className="text-white/60 hover:text-white transition-colors"
@@ -107,34 +102,13 @@ export default function DeleteConfirmationModal({
               </motion.button>
             </div>
 
-            <motion.p
-              className="text-white/70 mb-6"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-            >
+            <p className="text-white/70 mb-6">
               Are you sure you want to remove{" "}
-              <motion.strong
-                className="text-[#FFBD69]"
-                initial={{ scale: 0.8 }}
-                animate={{ scale: 1 }}
-                transition={{
-                  type: "spring",
-                  stiffness: 500,
-                  delay: 0.3,
-                }}
-              >
-                {anime.title}
-              </motion.strong>{" "}
-              from your playlist?
-            </motion.p>
+              <strong className="text-[#FFBD69]">{anime.title}</strong> from
+              your playlist?
+            </p>
 
-            <motion.div
-              className="flex space-x-3"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-            >
+            <div className="flex space-x-3">
               <motion.button
                 onClick={() => onConfirm(anime.mal_id)}
                 className="flex-1 py-2 bg-[#FF6363] text-white rounded-lg hover:bg-[#ff5252] transition-colors duration-300"
@@ -153,7 +127,7 @@ export default function DeleteConfirmationModal({
               >
                 Cancel
               </motion.button>
-            </motion.div>
+            </div>
           </motion.div>
         </motion.div>
       )}

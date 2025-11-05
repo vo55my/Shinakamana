@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import MobileMenu from "./MobileMenu";
 import {
   FiMenu,
@@ -39,18 +39,6 @@ export default function Navbar() {
   }, []);
 
   // Animation variants
-  const accentLineVariants = {
-    hidden: { scaleX: 0 },
-    visible: {
-      scaleX: 1,
-      transition: {
-        duration: 0.8,
-        ease: "easeOut",
-        delay: 0.1,
-      },
-    },
-  };
-
   const logoVariants = {
     hidden: { opacity: 0, x: -20 },
     visible: {
@@ -115,27 +103,6 @@ export default function Navbar() {
     },
   };
 
-  const mobileButtonVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        delay: 0.4,
-      },
-    },
-    hover: {
-      scale: 1.1,
-      transition: {
-        type: "spring",
-        stiffness: 400,
-        damping: 10,
-      },
-    },
-    tap: {
-      scale: 0.9,
-    },
-  };
-
   const playlistButtonVariants = {
     hover: {
       scale: 1.05,
@@ -169,7 +136,7 @@ export default function Navbar() {
             SHINAKAMANA
           </div>
           <div className="hidden md:flex space-x-1 absolute left-1/2 transform -translate-x-1/2 opacity-0">
-            {menuItems.map((item, index) => (
+            {menuItems.map((item) => (
               <div key={item.href} className="px-4 py-2">
                 <div className="w-16 h-4 bg-transparent"></div>
               </div>
@@ -197,10 +164,7 @@ export default function Navbar() {
       }`}
     >
       {/* Top Accent Line */}
-      <motion.div
-        className="h-0.5 bg-gradient-to-r from-[#FF6363] via-[#FFBD69] to-[#543864]"
-        variants={accentLineVariants}
-      />
+      <div className="h-0.5 bg-gradient-to-r from-[#FF6363] via-[#FFBD69] to-[#543864]"></div>
 
       <div className="w-full px-4 md:px-6 lg:px-8 py-3 flex items-center justify-between">
         {/* Logo - Left */}
@@ -221,7 +185,7 @@ export default function Navbar() {
           className="hidden md:flex items-center space-x-1 absolute left-1/2 transform -translate-x-1/2"
           variants={navItemsVariants}
         >
-          {menuItems.map((item, index) => (
+          {menuItems.map((item) => (
             <motion.div
               key={item.href}
               variants={navItemVariants}
@@ -283,14 +247,11 @@ export default function Navbar() {
         </motion.div>
 
         {/* Mobile Menu Button */}
-        <motion.button
+        <button
           className="md:hidden group p-2 rounded-lg bg-[#1a1a2f] border border-[#543864] hover:border-[#FF6363] transition-colors duration-300"
           onClick={() => setIsOpen(!isOpen)}
           aria-label="Toggle navigation menu"
           aria-expanded={isOpen}
-          variants={mobileButtonVariants}
-          whileHover="hover"
-          whileTap="tap"
         >
           <motion.div
             animate={{ rotate: isOpen ? 90 : 0 }}
@@ -298,7 +259,7 @@ export default function Navbar() {
           >
             <FiMenu className="text-[#FFBD69] text-lg group-hover:text-[#FF6363] transition-colors duration-300" />
           </motion.div>
-        </motion.button>
+        </button>
       </div>
 
       {/* Mobile Menu Component */}

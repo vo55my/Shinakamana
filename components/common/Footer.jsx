@@ -27,16 +27,6 @@ export default function Footer() {
   };
 
   // Animation variants
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-      },
-    },
-  };
-
   const itemVariants = {
     hidden: {
       opacity: 0,
@@ -53,58 +43,59 @@ export default function Footer() {
     },
   };
 
+  // Menu items data
+  const menuItems = [
+    { href: "/season", label: "Season", icon: FiStar },
+    { href: "/popular", label: "Popular", icon: FiTrendingUp },
+    { href: "/schedule", label: "Schedule", icon: FiCalendar },
+    { href: "/genre", label: "Genre", icon: FiTag },
+    { href: "/search", label: "Search", icon: FiSearch },
+    {
+      href: "https://dhaifullahhilmy.vercel.app/",
+      label: "Meet the Dev",
+      icon: FiUser,
+      target: "_blank",
+    },
+  ];
+
   return (
     <footer className="bg-[#0f0f1f] border-t border-[#543864]">
       {/* Top Accent Line */}
-      <motion.div
-        className="h-0.5 bg-gradient-to-r from-[#FF6363] via-[#FFBD69] to-[#543864]"
-        variants={itemVariants}
-      />
+      <div className="h-0.5 bg-gradient-to-r from-[#FF6363] via-[#FFBD69] to-[#543864]" />
 
       <div className="w-full max-w-screen-xl mx-auto p-6 md:py-6">
         {/* Main Content */}
         <div className="md:flex md:items-center md:justify-between md:space-x-6">
           {/* Logo & Brand Section */}
-          <motion.div
-            className="flex flex-col items-center md:items-start mb-8 md:mb-0"
-            variants={itemVariants}
-          >
-            <Link href="/" className="group flex items-center space-x-3 mb-4">
-              <motion.div
-                className="relative"
-                whileHover={{ scale: 1.1 }}
-                transition={{ type: "spring", stiffness: 400 }}
-              >
-                <Image
-                  src="/Shinakamana.png"
-                  alt="Shinakamana Logo"
-                  width={40}
-                  height={40}
-                  className="rounded-full border-2 border-[#FFBD69] group-hover:border-[#FF6363] transition-all duration-300"
-                />
-              </motion.div>
-              <motion.span
-                className="bungee-font text-xl font-bold text-white tracking-wide group-hover:text-[#FFBD69] transition-colors duration-300"
-                whileHover={{ scale: 1.05 }}
-              >
-                SHINAKAMANA
-              </motion.span>
-            </Link>
-
-            <motion.p
-              className="text-white/60 text-sm text-center md:text-left max-w-xs"
-              variants={itemVariants}
+          <div className="flex flex-col items-center md:items-start mb-8 md:mb-0">
+            <motion.div
+              whileHover={{ scale: 1.05 }}
+              transition={{ type: "spring", stiffness: 400 }}
             >
+              <Link href="/" className="group flex items-center space-x-3 mb-4">
+                <div className="relative">
+                  <Image
+                    src="/Shinakamana.png"
+                    alt="Shinakamana Logo"
+                    width={40}
+                    height={40}
+                    className="rounded-full border-2 border-[#FFBD69] group-hover:border-[#FF6363] transition-all duration-300"
+                  />
+                </div>
+                <span className="bungee-font text-xl font-bold text-white tracking-wide group-hover:text-[#FFBD69] transition-colors duration-300">
+                  SHINAKAMANA
+                </span>
+              </Link>
+            </motion.div>
+
+            <p className="text-white/60 text-sm text-center md:text-left max-w-xs">
               Discover and explore your favorite anime series with detailed
               information and updates.
-            </motion.p>
-          </motion.div>
+            </p>
+          </div>
 
           {/* Quick Navigation */}
-          <motion.div
-            className="flex flex-col items-center md:items-end space-y-4"
-            variants={itemVariants}
-          >
+          <div className="flex flex-col items-center md:items-end space-y-4">
             <motion.h3
               className="text-white font-bold text-sm tracking-wider uppercase"
               variants={itemVariants}
@@ -112,26 +103,8 @@ export default function Footer() {
               EXPLORE
             </motion.h3>
             <div className="grid grid-cols-2 md:flex md:flex-wrap justify-center md:justify-end gap-3">
-              {[
-                { href: "/season", label: "Season", icon: FiStar },
-                { href: "/popular", label: "Popular", icon: FiTrendingUp },
-                { href: "/schedule", label: "Schedule", icon: FiCalendar },
-                { href: "/genre", label: "Genre", icon: FiTag },
-                { href: "/search", label: "Search", icon: FiSearch },
-                {
-                  href: "https://dhaifullahhilmy.vercel.app/",
-                  label: "Meet the Dev",
-                  icon: FiUser,
-                  target: "_blank",
-                },
-              ].map((item, index) => (
-                <motion.div
-                  key={item.href}
-                  variants={itemVariants}
-                  initial="hidden"
-                  animate="visible"
-                  transition={{ delay: index * 0.1 }}
-                >
+              {menuItems.map((item) => (
+                <div key={item.href}>
                   <Link
                     href={item.href}
                     target={item.target}
@@ -151,29 +124,20 @@ export default function Footer() {
                       {item.label}
                     </motion.span>
                   </Link>
-                </motion.div>
+                </div>
               ))}
             </div>
-          </motion.div>
+          </div>
         </div>
 
         {/* Separator */}
-        <motion.div
-          className="my-6 h-px bg-gradient-to-r from-transparent via-[#543864] to-transparent"
-          variants={itemVariants}
-        />
+        <div className="my-6 h-px bg-gradient-to-r from-transparent via-[#543864] to-transparent" />
 
         {/* Bottom Section */}
-        <motion.div
-          className="flex flex-col sm:flex-row sm:items-center sm:justify-between space-y-4 sm:space-y-0"
-          variants={itemVariants}
-        >
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between space-y-4 sm:space-y-0">
           {/* Copyright */}
           <div className="text-center sm:text-left">
-            <motion.span
-              className="block text-white/60 text-sm"
-              variants={itemVariants}
-            >
+            <span className="block text-white/60 text-sm">
               © {year || "...."}{" "}
               <Link
                 href="/"
@@ -182,13 +146,10 @@ export default function Footer() {
                 Shinakamana
               </Link>
               .
-            </motion.span>
-            <motion.span
-              className="text-white/40 text-xs mt-1 block"
-              variants={itemVariants}
-            >
+            </span>
+            <span className="text-white/40 text-xs mt-1 block">
               Powered by Jikan API
-            </motion.span>
+            </span>
           </div>
 
           {/* Made with Love */}
@@ -210,14 +171,11 @@ export default function Footer() {
               for anime fans
             </span>
           </div>
-        </motion.div>
+        </div>
       </div>
 
       {/* Bottom Accent Line */}
-      <motion.div
-        className="h-0.5 bg-gradient-to-r from-[#543864] via-[#FF6363] to-[#FFBD69] opacity-40"
-        variants={itemVariants}
-      />
+      <div className="h-0.5 bg-gradient-to-r from-[#543864] via-[#FF6363] to-[#FFBD69] opacity-40" />
     </footer>
   );
 }

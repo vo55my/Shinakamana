@@ -42,16 +42,6 @@ export default function AnimeCard({ anime, loading = false }) {
     },
   };
 
-  const imageVariants = {
-    hover: {
-      scale: 1.1,
-      transition: {
-        duration: 0.4,
-        ease: "easeOut",
-      },
-    },
-  };
-
   const buttonVariants = {
     hover: {
       scale: 1.1,
@@ -193,7 +183,7 @@ export default function AnimeCard({ anime, loading = false }) {
         <div className="bg-[#1a1a2f] border border-[#543864] rounded-xl overflow-hidden hover:border-[#FF6363] transition-all duration-500 hover:shadow-2xl hover:shadow-[#FF6363]/20 relative">
           {/* Image Container */}
           <div className="relative aspect-[3/4] overflow-hidden">
-            <motion.div variants={imageVariants} whileHover="hover" className="relative w-full h-full">
+            <div className="relative w-full h-full">
               <Image
                 src={imgSrc}
                 alt={title}
@@ -203,30 +193,23 @@ export default function AnimeCard({ anime, loading = false }) {
                 onError={() => setImgError(true)}
                 priority={false}
               />
-            </motion.div>
+            </div>
 
             {/* Gradient Overlay */}
             <div className="absolute inset-0 bg-gradient-to-t from-[#0f0f1f] via-transparent to-transparent opacity-70"></div>
 
             {/* Score Badge - Responsive positioning */}
             {score && (
-              <motion.div
-                className="absolute top-2 right-2 md:top-3 md:right-3 bg-[#FF6363] text-white text-xs font-bold px-2 py-1 rounded-full flex items-center space-x-1"
-                whileHover={{ scale: 1.1 }}
-                transition={{ type: "spring", stiffness: 400 }}
-              >
+              <div className="absolute top-2 right-2 md:top-3 md:right-3 bg-[#FF6363] text-white text-xs font-bold px-2 py-1 rounded-full flex items-center space-x-1">
                 <FiStar className="text-[#FFBD69] text-xs md:text-sm" />
                 <span className="text-xs">{score}</span>
-              </motion.div>
+              </div>
             )}
 
             {/* Type Badge */}
-            <motion.div
-              className="absolute bottom-2 left-2 md:bottom-3 md:left-3 bg-[#543864]/90 backdrop-blur-sm text-white text-xs font-medium px-2 py-1 rounded"
-              whileHover={{ scale: 1.05 }}
-            >
+            <div className="absolute bottom-2 left-2 md:bottom-3 md:left-3 bg-[#543864]/90 backdrop-blur-sm text-white text-xs font-medium px-2 py-1 rounded">
               {type}
-            </motion.div>
+            </div>
 
             {/* Add to Playlist Button - Responsive positioning */}
             <motion.button
@@ -272,13 +255,12 @@ export default function AnimeCard({ anime, loading = false }) {
           {/* Content */}
           <div className="p-3 md:p-4">
             {/* Title */}
-            <motion.h3
+            <h3
               className="text-white font-bold text-sm mb-2 md:mb-3 line-clamp-2 group-hover:text-[#FFBD69] transition-colors duration-300 leading-tight"
               title={title}
-              whileHover={{ color: "#FFBD69" }}
             >
               {title}
-            </motion.h3>
+            </h3>
 
             {/* Info Stats */}
             <div className="flex items-center justify-between text-white/60 text-xs">
@@ -301,35 +283,21 @@ export default function AnimeCard({ anime, loading = false }) {
 
             {/* Genres */}
             {Array.isArray(genres) && genres.length > 0 && (
-              <motion.div
-                className="mt-2 md:mt-3 flex flex-wrap gap-1"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.2 }}
-              >
-                {genres.slice(0, 2).map((genre, index) => (
-                  <motion.span
+              <div className="mt-2 md:mt-3 flex flex-wrap gap-1">
+                {genres.slice(0, 2).map((genre) => (
+                  <span
                     key={genre.mal_id}
                     className="px-1.5 py-0.5 md:px-2 md:py-1 bg-[#543864]/50 border border-[#543864] rounded text-white/70 text-xs"
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ delay: 0.3 + index * 0.1 }}
-                    whileHover={{ scale: 1.05 }}
                   >
                     {genre.name}
-                  </motion.span>
+                  </span>
                 ))}
                 {genres.length > 2 && (
-                  <motion.span
-                    className="px-1.5 py-0.5 md:px-2 md:py-1 bg-[#543864]/30 border border-[#543864] rounded text-white/50 text-xs"
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ delay: 0.5 }}
-                  >
+                  <span className="px-1.5 py-0.5 md:px-2 md:py-1 bg-[#543864]/30 border border-[#543864] rounded text-white/50 text-xs">
                     +{genres.length - 2}
-                  </motion.span>
+                  </span>
                 )}
-              </motion.div>
+              </div>
             )}
           </div>
 

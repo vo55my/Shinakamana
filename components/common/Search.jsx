@@ -21,26 +21,7 @@ export default function Search({ onSearch, initialValue = "" }) {
     if (onSearch) onSearch(trimmed);
   };
 
-  const handleClear = () => {
-    setQuery("");
-    if (onSearch) onSearch("");
-  };
-
   // Animation variants
-  const containerVariants = {
-    hidden: { opacity: 0, y: -10 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        type: "spring",
-        stiffness: 300,
-        damping: 25,
-        duration: 0.5,
-      },
-    },
-  };
-
   const buttonVariants = {
     hover: {
       scale: 1.1,
@@ -58,30 +39,20 @@ export default function Search({ onSearch, initialValue = "" }) {
   // SSR-safe fallback
   if (!isClient) {
     return (
-      <motion.div
-        className="flex items-center w-full max-w-lg mx-auto animate-pulse"
-        variants={containerVariants}
-        initial="hidden"
-        animate="visible"
-      >
+      <div className="flex items-center w-full max-w-lg mx-auto animate-pulse">
         <div className="w-full h-12 bg-[#543864]/50 rounded-xl"></div>
-      </motion.div>
+      </div>
     );
   }
 
   return (
-    <motion.form
+    <form
       onSubmit={handleSubmit}
       role="search"
       className="flex items-center w-full max-w-lg mx-auto relative group"
-      variants={containerVariants}
-      initial="hidden"
-      animate="visible"
-      whileHover={{ scale: 1.02 }}
-      transition={{ type: "spring", stiffness: 300 }}
     >
       {/* Input pencarian */}
-      <motion.input
+      <input
         type="search"
         placeholder="Search anime..."
         value={query}
@@ -90,11 +61,6 @@ export default function Search({ onSearch, initialValue = "" }) {
         onBlur={() => setIsFocused(false)}
         className="w-full pl-4 pr-12 py-4 bg-[#1a1a2f] border border-[#543864] text-white placeholder-white/60 rounded-xl focus:outline-none focus:border-[#FF6363] focus:ring-2 focus:ring-[#FF6363]/20 transition-all duration-300 group-hover:border-[#FFBD69]"
         aria-label="Search anime"
-        whileFocus={{
-          scale: 1.05,
-          borderColor: "#FF6363",
-          transition: { duration: 0.2 },
-        }}
       />
 
       {/* Search Button - Right */}
@@ -119,6 +85,6 @@ export default function Search({ onSearch, initialValue = "" }) {
         }}
         transition={{ duration: 0.3 }}
       />
-    </motion.form>
+    </form>
   );
 }

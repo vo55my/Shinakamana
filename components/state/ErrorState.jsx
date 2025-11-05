@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { IoIosWarning } from "react-icons/io";
 
 export default function ErrorState({ error }) {
   const containerVariants = {
@@ -29,32 +30,6 @@ export default function ErrorState({ error }) {
     },
   };
 
-  const errorIconVariants = {
-    hidden: {
-      scale: 0,
-      rotate: -180,
-    },
-    visible: {
-      scale: 1,
-      rotate: 0,
-      transition: {
-        type: "spring",
-        stiffness: 200,
-        damping: 15,
-        duration: 0.6,
-      },
-    },
-    hover: {
-      scale: 1.1,
-      rotate: 10,
-      transition: {
-        type: "spring",
-        stiffness: 400,
-        damping: 10,
-      },
-    },
-  };
-
   return (
     <motion.section
       className="py-12"
@@ -71,13 +46,9 @@ export default function ErrorState({ error }) {
             transition: { duration: 0.3 },
           }}
         >
-          <motion.div
-            className="text-4xl mb-4"
-            variants={errorIconVariants}
-            whileHover="hover"
-          >
-            ⚠️
-          </motion.div>
+          <div className="flex justify-center items-center text-4xl mb-4">
+            <IoIosWarning />
+          </div>
 
           <motion.div
             className="text-[#FF6363] text-lg font-semibold mb-2"

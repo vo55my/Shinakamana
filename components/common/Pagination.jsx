@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   FiChevronLeft,
   FiChevronRight,
@@ -136,13 +136,10 @@ export default function Pagination({
   }
 
   return (
-    <motion.nav
+    <nav
       className="mt-8 select-none"
       role="navigation"
       aria-label="Pagination Navigation"
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
     >
       <div className="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-4">
         {/* Page Info */}
@@ -253,6 +250,6 @@ export default function Pagination({
           {totalPages > 1 ? `${totalPages} pages available` : "Single page"}
         </span>
       </motion.div>
-    </motion.nav>
+    </nav>
   );
 }

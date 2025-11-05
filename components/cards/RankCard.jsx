@@ -49,17 +49,6 @@ export default function RankCard({
     },
   };
 
-  const rankVariants = {
-    hover: {
-      scale: 1.1,
-      transition: {
-        type: "spring",
-        stiffness: 500,
-        damping: 10,
-      },
-    },
-  };
-
   const buttonVariants = {
     hover: {
       scale: 1.1,
@@ -193,17 +182,15 @@ export default function RankCard({
       >
         <div className="flex items-center bg-[#1a1a2f] border border-[#543864] rounded-xl hover:border-[#FF6363] transition-all duration-500 hover:shadow-xl hover:shadow-[#FF6363]/10 overflow-hidden h-28 sm:h-32 relative">
           {/* Rank Number */}
-          <motion.div
+          <div
             className={`flex items-center justify-center w-16 h-full font-bold text-lg sm:text-xl transition-colors duration-300 ${
               rank <= 3
                 ? "bg-gradient-to-b from-[#FF6363] to-[#FFBD69] text-[#0f0f1f]"
                 : "bg-[#543864] text-white"
             }`}
-            variants={rankVariants}
-            whileHover="hover"
           >
             #{rank}
-          </motion.div>
+          </div>
 
           {/* Image Container */}
           <div className="relative w-20 sm:w-24 h-full flex-shrink-0">
@@ -264,46 +251,34 @@ export default function RankCard({
           {/* Content */}
           <div className="flex-1 p-3 sm:p-4 overflow-hidden">
             {/* Title */}
-            <motion.h3
-              className="text-white font-bold text-sm sm:text-base mb-1 line-clamp-1 group-hover:text-[#FFBD69] transition-colors duration-300"
-              whileHover={{ color: "#FFBD69" }}
-            >
+            <h3 className="text-white font-bold text-sm sm:text-base mb-1 line-clamp-1 group-hover:text-[#FFBD69] transition-colors duration-300">
               {title}
-            </motion.h3>
+            </h3>
 
             {/* Info Stats */}
             <div className="flex items-center space-x-4 mb-2">
               {/* Score */}
               {score && (
-                <motion.div
-                  className="flex items-center space-x-1 text-white/80"
-                  whileHover={{ scale: 1.05 }}
-                >
+                <div className="flex items-center space-x-1 text-white/80">
                   <FiStar className="text-[#FFBD69] text-xs" />
                   <span className="text-xs">{score}</span>
-                </motion.div>
+                </div>
               )}
 
               {/* Episodes */}
-              <motion.div
-                className="flex items-center space-x-1 text-white/80"
-                whileHover={{ scale: 1.05 }}
-              >
+              <div className="flex items-center space-x-1 text-white/80">
                 <FiClock className="text-[#FF6363] text-xs" />
                 <span className="text-xs">{episodes ?? "?"} EP</span>
-              </motion.div>
+              </div>
 
               {/* Members */}
               {members && (
-                <motion.div
-                  className="flex items-center space-x-1 text-white/80"
-                  whileHover={{ scale: 1.05 }}
-                >
+                <div className="flex items-center space-x-1 text-white/80">
                   <FiEye className="text-[#543864] text-xs" />
                   <span className="text-xs">
                     {(members / 1000).toFixed(0)}K
                   </span>
-                </motion.div>
+                </div>
               )}
             </div>
 
@@ -311,45 +286,22 @@ export default function RankCard({
             <div className="flex items-center space-x-2">
               {/* Type Badge */}
               {type && (
-                <motion.span
-                  className="px-2 py-1 bg-[#543864] border border-[#543864] rounded text-white/70 text-xs"
-                  whileHover={{ scale: 1.05 }}
-                >
+                <span className="px-2 py-1 bg-[#543864] border border-[#543864] rounded text-white/70 text-xs">
                   {type}
-                </motion.span>
+                </span>
               )}
 
               {/* Genres */}
               {genres?.length > 0 && (
-                <motion.span
-                  className="text-white/60 text-xs truncate"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ delay: 0.2 }}
-                >
+                <span className="text-white/60 text-xs truncate">
                   {genres
                     .slice(0, 2)
                     .map((g) => g.name)
                     .join(", ")}
                   {genres.length > 2 && ` +${genres.length - 2}`}
-                </motion.span>
+                </span>
               )}
             </div>
-
-            {/* Playlist Status Text (for mobile) */}
-            {isInPlaylist && (
-              <motion.div
-                className="mt-2"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.3 }}
-              >
-                <span className="text-[#FF6363] text-xs font-semibold flex items-center">
-                  <FiCheck className="mr-1" />
-                  In Your Playlist
-                </span>
-              </motion.div>
-            )}
           </div>
 
           {/* Progress Bar (Optional) */}
