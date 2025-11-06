@@ -46,13 +46,6 @@ const itemVariants = {
   },
 };
 
-const imageVariants = {
-  hover: {
-    scale: 1.1,
-    transition: { duration: 0.3 },
-  },
-};
-
 export default function CharacterAnimeSection({ animeography }) {
   if (!animeography || animeography.length === 0) {
     return null;
@@ -94,11 +87,7 @@ export default function CharacterAnimeSection({ animeography }) {
                   <div className="bg-[#0f0f1f] border border-[#543864] rounded-xl p-4 hover:border-[#FF6363] transition-all duration-300 group h-full">
                     <div className="flex items-start space-x-4">
                       {/* Anime Image */}
-                      <motion.div
-                        className="relative w-16 h-20 flex-shrink-0 rounded overflow-hidden"
-                        whileHover="hover"
-                        variants={imageVariants}
-                      >
+                      <div className="relative w-16 h-20 flex-shrink-0 rounded overflow-hidden">
                         {anime.anime.images?.jpg?.image_url ? (
                           <Image
                             src={anime.anime.images.jpg.image_url}
@@ -112,16 +101,13 @@ export default function CharacterAnimeSection({ animeography }) {
                             No Image
                           </div>
                         )}
-                      </motion.div>
+                      </div>
 
                       {/* Anime Info */}
                       <div className="flex-1 min-w-0">
-                        <motion.h4
-                          className="text-white font-bold text-sm leading-tight group-hover:text-[#FFBD69] transition-colors line-clamp-2"
-                          whileHover={{ color: "#FFBD69" }}
-                        >
+                        <h4 className="text-white font-bold text-sm leading-tight group-hover:text-[#FFBD69] transition-colors line-clamp-2">
                           {anime.anime.title}
-                        </motion.h4>
+                        </h4>
                         <p className="text-[#FF6363] text-xs font-medium mt-1">
                           {anime.role}
                         </p>

@@ -28,23 +28,6 @@ const itemVariants = {
   },
 };
 
-const iconVariants = {
-  hidden: { opacity: 0, scale: 0 },
-  visible: {
-    opacity: 1,
-    scale: 1,
-    transition: {
-      duration: 0.4,
-      ease: "backOut",
-    },
-  },
-  hover: {
-    scale: 1.2,
-    rotate: 5,
-    transition: { duration: 0.2 },
-  },
-};
-
 export default function PopularControls({
   activeTab = "tv",
   activeFilter = "bypopularity",
@@ -90,9 +73,7 @@ export default function PopularControls({
               className="flex items-center space-x-3"
               variants={itemVariants}
             >
-              <motion.div variants={iconVariants} whileHover="hover">
-                <FiPlay className="text-[#FFBD69] text-lg" />
-              </motion.div>
+              <FiPlay className="text-[#FFBD69] text-lg" />
               <Dropdown
                 label="TYPE"
                 options={[
@@ -109,9 +90,7 @@ export default function PopularControls({
               variants={itemVariants}
               transition={{ delay: 0.1 }}
             >
-              <motion.div variants={iconVariants} whileHover="hover">
-                <FiFilter className="text-[#FF6363] text-lg" />
-              </motion.div>
+              <FiFilter className="text-[#FF6363] text-lg" />
               <Dropdown
                 label="FILTER"
                 options={[
@@ -128,14 +107,12 @@ export default function PopularControls({
           </div>
 
           {/* Results Info */}
-          <motion.div variants={itemVariants} transition={{ delay: 0.2 }}>
-            <ResultInfo
-              startIndex={startIndex}
-              endIndex={endIndex}
-              totalItems={totalItems}
-              extra={`Sorted by ${filterLabel}`}
-            />
-          </motion.div>
+          <ResultInfo
+            startIndex={startIndex}
+            endIndex={endIndex}
+            totalItems={totalItems}
+            extra={`Sorted by ${filterLabel}`}
+          />
         </motion.div>
       </div>
     </motion.section>

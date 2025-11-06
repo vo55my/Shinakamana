@@ -1,6 +1,6 @@
 import Dropdown from "@/components/common/Dropdown";
 import ResultInfo from "@/components/info/ResultInfo";
-import { FiPlay, FiFilter } from "react-icons/fi";
+import { FiPlay } from "react-icons/fi";
 import { motion } from "framer-motion";
 
 const containerVariants = {
@@ -23,23 +23,6 @@ const itemVariants = {
       duration: 0.5,
       ease: "easeOut",
     },
-  },
-};
-
-const seasonBadgeVariants = {
-  hidden: { opacity: 0, scale: 0.8 },
-  visible: {
-    opacity: 1,
-    scale: 1,
-    transition: {
-      duration: 0.4,
-      ease: "backOut",
-    },
-  },
-  hover: {
-    scale: 1.05,
-    backgroundColor: "rgba(84, 56, 100, 0.3)",
-    transition: { duration: 0.2 },
   },
 };
 
@@ -66,10 +49,7 @@ export default function SeasonResultControls({
         >
           {/* Main Filters */}
           <div className="flex flex-wrap sm:flex-row gap-4 justify-center lg:justify-start">
-            <motion.div
-              className="flex items-center space-x-3"
-              variants={itemVariants}
-            >
+            <div className="flex items-center space-x-3">
               <FiPlay className="text-[#FFBD69] text-lg" />
               <Dropdown
                 label="TYPE"
@@ -80,37 +60,16 @@ export default function SeasonResultControls({
                 value={filter}
                 onChange={onFilterChange || (() => {})}
               />
-            </motion.div>
-
-            <motion.div
-              className="flex items-center space-x-3"
-              variants={itemVariants}
-              transition={{ delay: 0.1 }}
-            >
-              <FiFilter className="text-[#FF6363] text-lg" />
-              <motion.div
-                className="px-4 py-3 bg-[#1a1a2f] border border-[#543864] text-white rounded-xl min-w-[140px]"
-                variants={seasonBadgeVariants}
-                initial="hidden"
-                animate="visible" // Ganti dari whileInView ke animate
-                whileHover="hover"
-              >
-                <div className="capitalize font-semibold">
-                  {season} {year}
-                </div>
-              </motion.div>
-            </motion.div>
+            </div>
           </div>
 
           {/* Results Info */}
-          <motion.div variants={itemVariants} transition={{ delay: 0.2 }}>
-            <ResultInfo
-              startIndex={startIndex}
-              endIndex={endIndex}
-              totalItems={totalItems}
-              extra={`${season} ${year} • ${filter.toUpperCase()} Series`}
-            />
-          </motion.div>
+          <ResultInfo
+            startIndex={startIndex}
+            endIndex={endIndex}
+            totalItems={totalItems}
+            extra={`${season} ${year} • ${filter} Series`}
+          />
         </motion.div>
       </div>
     </motion.section>

@@ -40,24 +40,6 @@ const itemVariants = {
   },
 };
 
-const iconVariants = {
-  hidden: { opacity: 0, scale: 0, rotate: -180 },
-  visible: {
-    opacity: 1,
-    scale: 1,
-    rotate: 0,
-    transition: {
-      duration: 0.5,
-      ease: "backOut",
-    },
-  },
-  hover: {
-    scale: 1.2,
-    rotate: 5,
-    transition: { duration: 0.2 },
-  },
-};
-
 export default function ScheduleControls({
   selectedDay = "monday",
   page = 1,
@@ -84,13 +66,8 @@ export default function ScheduleControls({
         >
           {/* Day Selector */}
           <div className="flex flex-col sm:flex-row items-center gap-4">
-            <motion.div
-              className="flex items-center space-x-3"
-              variants={itemVariants}
-            >
-              <motion.div variants={iconVariants} whileHover="hover">
-                <FiTv className="text-[#FF6363] text-lg" />
-              </motion.div>
+            <div className="flex items-center space-x-3">
+              <FiTv className="text-[#FF6363] text-lg" />
               <Dropdown
                 label="SELECT DAY"
                 options={[
@@ -105,18 +82,16 @@ export default function ScheduleControls({
                 value={selectedDay}
                 onChange={onDayChange}
               />
-            </motion.div>
+            </div>
           </div>
 
           {/* Results Info */}
-          <motion.div variants={itemVariants} transition={{ delay: 0.2 }}>
-            <ResultInfo
-              startIndex={startIndex}
-              endIndex={endIndex}
-              totalItems={totalItems}
-              extra={`Airing on ${dayMap[selectedDay]}`}
-            />
-          </motion.div>
+          <ResultInfo
+            startIndex={startIndex}
+            endIndex={endIndex}
+            totalItems={totalItems}
+            extra={`Airing on ${dayMap[selectedDay]}`}
+          />
         </motion.div>
       </div>
     </motion.section>

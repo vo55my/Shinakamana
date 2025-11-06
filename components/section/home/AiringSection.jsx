@@ -71,14 +71,9 @@ export default function AiringSection({
       viewport={{ once: true, margin: "-50px" }}
       variants={containerVariants}
     >
-      {/* Background pattern */}
-      <div className="absolute inset-0 bg-[#0f0f1f]"></div>
       <div className="container mx-auto px-4 sm:px-6 relative z-10">
         {/* Section header dengan aksi */}
-        <motion.div
-          className="flex flex-col md:flex-row md:items-center md:justify-between mb-8 sm:mb-12"
-          variants={itemVariants}
-        >
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-8 sm:mb-12">
           <SectionHeader
             icon={<FiCalendar className="text-[#FFBD69] text-lg sm:text-xl" />}
             title="CURRENTLY AIRING"
@@ -86,7 +81,7 @@ export default function AiringSection({
             color="#FF6363"
           />
           <ButtonSection onClick={onViewAll} />
-        </motion.div>
+        </div>
 
         {/* Anime cards grid */}
         <motion.div
@@ -96,25 +91,21 @@ export default function AiringSection({
           {airingLoading ? (
             <LoadingSkeleton count={5} type="card" />
           ) : airingError ? (
-            <motion.div variants={itemVariants}>
-              <EmptyState
-                icon={
-                  <FiCalendar className="text-[#FF6363] text-4xl mx-auto mb-4" />
-                }
-                title={airingError}
-                description="Please try refreshing the page"
-              />
-            </motion.div>
+            <EmptyState
+              icon={
+                <FiCalendar className="text-[#FF6363] text-4xl mx-auto mb-4" />
+              }
+              title={airingError}
+              description="Please try refreshing the page"
+            />
           ) : airingAnime.length === 0 ? (
-            <motion.div variants={itemVariants}>
-              <EmptyState
-                icon={
-                  <FiCalendar className="text-[#FFBD69] text-4xl mx-auto mb-4" />
-                }
-                title="No currently airing anime found."
-                description=""
-              />
-            </motion.div>
+            <EmptyState
+              icon={
+                <FiCalendar className="text-[#FFBD69] text-4xl mx-auto mb-4" />
+              }
+              title="No currently airing anime found."
+              description=""
+            />
           ) : (
             airingAnime.slice(0, 5).map((anime, index) => (
               <motion.div

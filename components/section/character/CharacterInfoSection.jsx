@@ -45,36 +45,6 @@ const contentVariants = {
   },
 };
 
-const textVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.5,
-      ease: "easeOut",
-    },
-  },
-};
-
-const iconVariants = {
-  hidden: { opacity: 0, scale: 0, rotate: -180 },
-  visible: {
-    opacity: 1,
-    scale: 1,
-    rotate: 0,
-    transition: {
-      duration: 0.6,
-      ease: "backOut",
-    },
-  },
-  hover: {
-    scale: 1.2,
-    rotate: 5,
-    transition: { duration: 0.2 },
-  },
-};
-
 export default function CharacterInfoSection({ character }) {
   return (
     <motion.section
@@ -92,10 +62,7 @@ export default function CharacterInfoSection({ character }) {
               className="flex-shrink-0 w-full lg:w-80 space-y-6"
               variants={imageVariants}
             >
-              <motion.div
-                className="relative w-full h-96 lg:h-[500px] rounded-xl overflow-hidden border-2 border-[#FFBD69] shadow-2xl"
-                whileHover="hover"
-              >
+              <div className="relative w-full h-96 lg:h-[500px] rounded-xl overflow-hidden border-2 border-[#FFBD69] shadow-2xl">
                 {character.images?.jpg?.image_url ? (
                   <Image
                     src={character.images.jpg.image_url}
@@ -110,66 +77,38 @@ export default function CharacterInfoSection({ character }) {
                     No Image
                   </div>
                 )}
-              </motion.div>
+              </div>
             </motion.div>
 
             {/* Right: Character Details */}
             <motion.div className="flex-1 space-y-6" variants={contentVariants}>
               {/* Name & Basic Info */}
-              <motion.div variants={textVariants}>
-                <motion.h2
-                  className="text-3xl md:text-4xl font-black text-white mb-2"
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.4 }}
-                >
-                  {character.name}
-                </motion.h2>
-                {character.name_kanji && (
-                  <motion.p
-                    className="text-lg text-white/60 mb-6 font-japanese"
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.5 }}
-                  >
-                    {character.name_kanji}
-                  </motion.p>
-                )}
-              </motion.div>
+              <h2 className="text-3xl md:text-4xl font-black text-white mb-2">
+                {character.name}
+              </h2>
+              {character.name_kanji && (
+                <p className="text-lg text-white/60 mb-6 font-japanese">
+                  {character.name_kanji}
+                </p>
+              )}
 
               {/* About Section */}
               {character.about && (
                 <div className="bg-[#0f0f1f] rounded-xl p-6 border border-[#543864]">
-                  <motion.h3
-                    className="text-xl font-black text-white mb-4 flex items-center"
-                    variants={textVariants}
-                  >
-                    <motion.span variants={iconVariants} whileHover="hover">
-                      <FiUser className="text-[#FF6363] mr-2" />
-                    </motion.span>
+                  <h3 className="text-xl font-black text-white mb-4 flex items-center">
+                    <FiUser className="text-[#FF6363] mr-2" />
                     ABOUT
-                  </motion.h3>
-                  <motion.div
-                    className="text-white/80 leading-relaxed"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: 0.6 }}
-                  >
+                  </h3>
+                  <div className="text-white/80 leading-relaxed">
                     {character.about.split("\n").map(
                       (paragraph, index) =>
                         paragraph.trim() && (
-                          <motion.p
-                            key={index}
-                            className="mb-4 last:mb-0"
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0.7 + index * 0.1 }}
-                          >
+                          <p key={index} className="mb-4 last:mb-0">
                             {paragraph}
-                          </motion.p>
+                          </p>
                         )
                     )}
-                  </motion.div>
+                  </div>
                 </div>
               )}
             </motion.div>

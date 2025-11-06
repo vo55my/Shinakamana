@@ -30,7 +30,7 @@ export default function EmptyState({ icon, title, description, actions }) {
 
   return (
     <motion.div
-      className="text-center"
+      className="text-center h-screen"
       variants={containerVariants}
       initial="hidden"
       animate="visible"

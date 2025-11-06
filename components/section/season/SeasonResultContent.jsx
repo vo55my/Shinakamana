@@ -193,76 +193,53 @@ export default function SeasonResultContent() {
     >
       <Navbar />
 
-      <main className="flex-1 py-20">
+      <main className="flex-1 pt-15">
         {/* Header Section */}
-        <motion.div variants={contentVariants}>
-          <PageHeader
-            title="SEASON RESULTS"
-            subtitle={`${params.season} ${params.year} Anime Season`}
-            icon={
-              <FiCalendar className="text-[#FF6363] text-3xl sm:text-4xl md:text-5xl" />
-            }
-          />
-        </motion.div>
+        <PageHeader
+          title="SEASON RESULTS"
+          subtitle={`${params.season} ${params.year} Anime Season`}
+          icon={
+            <FiCalendar className="text-[#FF6363] text-3xl sm:text-4xl md:text-5xl" />
+          }
+        />
 
         {/* Controls Section */}
-        <motion.div variants={contentVariants} transition={{ delay: 0.1 }}>
-          <SeasonResultControls
-            params={params}
-            onFilterChange={handleFilterChange}
-            startIndex={startIndex}
-            endIndex={endIndex}
-            totalItems={totalItems}
-          />
-        </motion.div>
+        <SeasonResultControls
+          params={params}
+          onFilterChange={handleFilterChange}
+          startIndex={startIndex}
+          endIndex={endIndex}
+          totalItems={totalItems}
+        />
 
         {/* Content Section */}
-        <motion.section
-          className="py-8 bg-[#1a1a2f]"
-          variants={contentVariants}
-          transition={{ delay: 0.2 }}
-        >
+        <section className="py-8 bg-[#1a1a2f]">
           <div className="container mx-auto px-4 sm:px-6">
-            <AnimatePresence mode="wait">
-              <SeasonResultStates
-                key={`${params.season}-${params.year}-${params.filter}-${page}`}
-                loading={loading}
-                error={error}
-                filteredData={filtered}
-                params={params}
-                pagination={pagination}
-                page={page}
-                onPageChange={setPage}
-              />
-            </AnimatePresence>
+            <SeasonResultStates
+              key={`${params.season}-${params.year}-${params.filter}-${page}`}
+              loading={loading}
+              error={error}
+              filteredData={filtered}
+              params={params}
+              pagination={pagination}
+              page={page}
+              onPageChange={setPage}
+            />
           </div>
-        </motion.section>
+        </section>
 
-        <motion.div variants={contentVariants} transition={{ delay: 0.3 }}>
-          <InfoSection
-            icon={
-              <FiCalendar className="text-[#FFBD69] text-3xl mx-auto mb-4" />
-            }
-            title="SEASONAL ANIME"
-            description="Anime seasons are typically divided into four quarters: Winter (January-March), Spring (April-June), Summer (July-September), and Fall (October-December). Stay updated with the latest seasonal releases."
-            note="Seasonal data provided by Jikan API • Updated regularly"
-          />
-        </motion.div>
+        <InfoSection
+          icon={<FiCalendar className="text-[#FFBD69] text-3xl mx-auto mb-4" />}
+          title="SEASONAL ANIME"
+          description="Anime seasons are typically divided into four quarters: Winter (January-March), Spring (April-June), Summer (July-September), and Fall (October-December). Stay updated with the latest seasonal releases."
+          note="Seasonal data provided by Jikan API • Updated regularly"
+        />
       </main>
 
       {/* Scroll to top */}
-      <AnimatePresence>
-        {showScroll && (
-          <motion.div
-            initial={{ opacity: 0, scale: 0.6 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.6 }}
-            transition={{ duration: 0.3 }}
-          >
-            <ScrollToTopButton show={showScroll} onClick={scrollToTop} />
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {showScroll && (
+        <ScrollToTopButton show={showScroll} onClick={scrollToTop} />
+      )}
 
       <Footer />
     </motion.div>

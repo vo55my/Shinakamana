@@ -26,15 +26,6 @@ const itemVariants = {
   },
 };
 
-const buttonVariants = {
-  initial: { scale: 1 },
-  hover: {
-    scale: 1.05,
-    transition: { duration: 0.2 },
-  },
-  tap: { scale: 0.95 },
-};
-
 const cardVariants = {
   hidden: { opacity: 0, scale: 0.9 },
   visible: {
@@ -65,7 +56,7 @@ export default function SeasonControls({
     <motion.section
       className="py-8 bg-[#0f0f1f]"
       initial="hidden"
-      animate="visible" // Ganti dari whileInView ke animate
+      animate="visible"
       variants={containerVariants}
     >
       <div className="container mx-auto px-4 sm:px-6">
@@ -75,10 +66,7 @@ export default function SeasonControls({
         >
           {/* Main Filters */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-            <motion.div
-              className="flex items-center space-x-3"
-              variants={itemVariants}
-            >
+            <div className="flex items-center space-x-3">
               <FiPlay className="text-[#FFBD69] text-lg" />
               <Dropdown
                 label="TYPE"
@@ -89,13 +77,9 @@ export default function SeasonControls({
                 value={activeType}
                 onChange={onTypeChange || (() => {})}
               />
-            </motion.div>
+            </div>
 
-            <motion.div
-              className="flex items-center space-x-3"
-              variants={itemVariants}
-              transition={{ delay: 0.1 }}
-            >
+            <div className="flex items-center space-x-3">
               <FiFilter className="text-[#FF6363] text-lg" />
               <Dropdown
                 label="SEASON"
@@ -106,11 +90,11 @@ export default function SeasonControls({
                 value={activeSeason}
                 onChange={onSeasonChange || (() => {})}
               />
-            </motion.div>
+            </div>
           </div>
 
           {/* Results Info */}
-          <motion.div variants={itemVariants} transition={{ delay: 0.2 }}>
+          <div>
             <ResultInfo
               startIndex={startIndex}
               endIndex={endIndex}
@@ -119,7 +103,7 @@ export default function SeasonControls({
                 activeSeason === "now" ? "Currently Airing" : "Upcoming"
               } ${activeType.toUpperCase()} Series`}
             />
-          </motion.div>
+          </div>
         </motion.div>
 
         {/* Manual Season Search */}
@@ -138,14 +122,8 @@ export default function SeasonControls({
               </h3>
             </motion.div>
 
-            <motion.div
-              className="flex flex-wrap sm:flex-row gap-3"
-              variants={containerVariants}
-            >
-              <motion.div
-                className="flex items-center space-x-3"
-                variants={itemVariants}
-              >
+            <div className="flex flex-wrap sm:flex-row gap-3">
+              <div className="flex items-center space-x-3">
                 <Dropdown
                   label="SEASON"
                   options={[
@@ -157,14 +135,14 @@ export default function SeasonControls({
                   value={season}
                   onChange={onSeasonSelect || (() => {})}
                 />
-              </motion.div>
+              </div>
 
               <motion.div
                 className="flex items-center space-x-3"
                 variants={itemVariants}
                 transition={{ delay: 0.1 }}
               >
-                <motion.input
+                <input
                   type="number"
                   min="1917"
                   max={new Date().getFullYear() + 1}
@@ -174,26 +152,17 @@ export default function SeasonControls({
                   }
                   className="px-4 py-3 bg-[#1a1a2f] border border-[#543864] text-white rounded-xl focus:outline-none focus:border-[#FF6363] placeholder-white/40 w-32"
                   placeholder="Year"
-                  whileFocus={{
-                    scale: 1.02,
-                    borderColor: "#FF6363",
-                    transition: { duration: 0.2 },
-                  }}
                 />
               </motion.div>
 
-              <motion.button
+              <button
                 onClick={onSearchSeason || (() => {})}
                 className="flex items-center space-x-2 px-6 py-3 bg-gradient-to-r from-[#FF6363] to-[#FFBD69] text-[#0f0f1f] font-bold rounded-xl transition-all duration-300 hover:scale-105 border-2 border-transparent"
-                variants={buttonVariants}
-                initial="initial"
-                whileHover="hover"
-                whileTap="tap"
               >
                 <FiSearch size={18} />
                 <span>SEARCH</span>
-              </motion.button>
-            </motion.div>
+              </button>
+            </div>
           </div>
         </motion.div>
       </div>

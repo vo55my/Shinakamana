@@ -87,32 +87,13 @@ export default function MobileMenu({ isOpen, setIsOpen }) {
     },
   };
 
-  const itemVariants = {
-    closed: {
-      opacity: 0,
-      x: -20,
-      transition: {
-        duration: 0.2,
-      },
-    },
-    open: {
-      opacity: 1,
-      x: 0,
-      transition: {
-        type: "spring",
-        stiffness: 300,
-        damping: 24,
-      },
-    },
-  };
-
   return (
     <>
       {/* Mobile Menu */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            className="fixed top-0 left-0 h-full w-64 bg-[#0f0f1f] border-r border-[#FF6363]/30 z-40 md:hidden"
+            className="fixed top-0 left-0 h-full w-64 bg-[#0f0f1f] border-r border-[#FF6363]/30 z-60 md:hidden"
             variants={menuVariants}
             initial="closed"
             animate="open"
@@ -139,8 +120,8 @@ export default function MobileMenu({ isOpen, setIsOpen }) {
             </div>
 
             {/* Mobile Menu Items */}
-            <div className="p-6 space-y-2" variants={itemVariants}>
-              {menuItems.map((item, index) => (
+            <div className="p-6 space-y-2">
+              {menuItems.map((item) => (
                 <div key={item.href}>
                   <Link
                     href={item.href}
@@ -186,7 +167,7 @@ export default function MobileMenu({ isOpen, setIsOpen }) {
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            className="fixed inset-0 bg-black/50 z-30 md:hidden"
+            className="fixed inset-0 bg-black/50 z-55 md:hidden"
             onClick={() => setIsOpen(false)}
             aria-hidden="true"
             variants={overlayVariants}

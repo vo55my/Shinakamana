@@ -156,114 +156,113 @@ export default function Navbar() {
   }
 
   return (
-    <nav
-      className={`fixed top-0 left-0 w-full z-50 ${
-        isScrolled
-          ? "bg-[#0f0f1f]/95 border-b border-[#FF6363]/30 shadow-lg backdrop-blur-sm"
-          : "bg-[#0f0f1f] border-b border-[#543864]"
-      }`}
-    >
-      {/* Top Accent Line */}
-      <div className="h-0.5 bg-gradient-to-r from-[#FF6363] via-[#FFBD69] to-[#543864]"></div>
+    <>
+      <nav
+        className={`fixed top-0 left-0 w-full z-50 ${
+          isScrolled
+            ? "bg-[#0f0f1f]/95 border-b border-[#FF6363]/30 shadow-lg backdrop-blur-sm"
+            : "bg-[#0f0f1f] border-b border-[#543864]"
+        }`}
+      >
+        {/* Top Accent Line */}
+        <div className="h-0.5 bg-gradient-to-r from-[#FF6363] via-[#FFBD69] to-[#543864]"></div>
 
-      <div className="w-full px-4 md:px-6 lg:px-8 py-3 flex items-center justify-between">
-        {/* Logo - Left */}
-        <motion.div variants={logoVariants}>
-          <Link href="/" className="group flex items-center space-x-2">
-            <motion.span
-              className="bungee-font text-xl font-bold text-white tracking-wide group-hover:text-[#FFBD69] transition-colors duration-300"
-              whileHover={{ scale: 1.05 }}
-              transition={{ type: "spring", stiffness: 400 }}
-            >
-              SHINAKAMANA
-            </motion.span>
-          </Link>
-        </motion.div>
+        <div className="w-full px-4 md:px-6 lg:px-8 py-3 flex items-center justify-between">
+          {/* Logo - Left */}
+          <motion.div variants={logoVariants}>
+            <Link href="/" className="group flex items-center space-x-2">
+              <motion.span
+                className="bungee-font text-xl font-bold text-white tracking-wide group-hover:text-[#FFBD69] transition-colors duration-300"
+                whileHover={{ scale: 1.05 }}
+                transition={{ type: "spring", stiffness: 400 }}
+              >
+                SHINAKAMANA
+              </motion.span>
+            </Link>
+          </motion.div>
 
-        {/* Center Navigation - Desktop */}
-        <motion.div
-          className="hidden md:flex items-center space-x-1 absolute left-1/2 transform -translate-x-1/2"
-          variants={navItemsVariants}
-        >
-          {menuItems.map((item) => (
+          {/* Center Navigation - Desktop */}
+          <motion.div
+            className="hidden md:flex items-center space-x-1 absolute left-1/2 transform -translate-x-1/2"
+            variants={navItemsVariants}
+          >
+            {menuItems.map((item) => (
+              <motion.div
+                key={item.href}
+                variants={navItemVariants}
+                whileHover="hover"
+              >
+                <Link
+                  href={item.href}
+                  prefetch={false}
+                  className="group flex items-center space-x-2 px-4 py-2 rounded-lg transition-all duration-300 hover:bg-[#1a1a2f] text-white/80 hover:text-white border border-transparent hover:border-[#FF6363]/20"
+                >
+                  <motion.div
+                    whileHover={{ rotate: 360 }}
+                    transition={{ duration: 0.5 }}
+                  >
+                    <item.icon className="text-[#FFBD69] text-sm group-hover:text-[#FF6363] transition-colors duration-300" />
+                  </motion.div>
+                  <motion.span
+                    className="font-medium text-sm tracking-wide"
+                    whileHover={{ scale: 1.1 }}
+                  >
+                    {item.label}
+                  </motion.span>
+                </Link>
+              </motion.div>
+            ))}
+          </motion.div>
+
+          {/* Right Side - Desktop */}
+          <motion.div
+            className="hidden md:flex items-center space-x-3"
+            variants={rightSectionVariants}
+          >
+            {/* Playlist Button */}
             <motion.div
-              key={item.href}
-              variants={navItemVariants}
+              variants={playlistButtonVariants}
               whileHover="hover"
+              whileTap="tap"
             >
               <Link
-                href={item.href}
+                href="/playlist"
                 prefetch={false}
-                className="group flex items-center space-x-2 px-4 py-2 rounded-lg transition-all duration-300 hover:bg-[#1a1a2f] text-white/80 hover:text-white border border-transparent hover:border-[#FF6363]/20"
+                className="group relative"
               >
                 <motion.div
-                  whileHover={{ rotate: 360 }}
-                  transition={{ duration: 0.5 }}
-                >
-                  <item.icon className="text-[#FFBD69] text-sm group-hover:text-[#FF6363] transition-colors duration-300" />
-                </motion.div>
-                <motion.span
-                  className="font-medium text-sm tracking-wide"
-                  whileHover={{ scale: 1.1 }}
-                >
-                  {item.label}
-                </motion.span>
-              </Link>
-            </motion.div>
-          ))}
-        </motion.div>
-
-        {/* Right Side - Desktop */}
-        <motion.div
-          className="hidden md:flex items-center space-x-3"
-          variants={rightSectionVariants}
-        >
-          {/* Playlist Button */}
-          <motion.div
-            variants={playlistButtonVariants}
-            whileHover="hover"
-            whileTap="tap"
-          >
-            <Link href="/playlist" prefetch={false} className="group relative">
-              <motion.div
-                className="bg-[#FF6363] hover:bg-[#FF6363]/90 text-white px-4 py-2 rounded-lg font-semibold transition-all duration-300 border-2 border-[#FFBD69] shadow-lg hover:shadow-[#FF6363]/25 flex items-center space-x-2"
-                whileHover={{
-                  scale: 1.05,
-                  transition: { type: "spring", stiffness: 400 },
-                }}
-              >
-                <motion.div
-                  animate={{
-                    rotate: [0, 10, 0],
-                    transition: { duration: 2, repeat: Infinity },
+                  className="bg-[#FF6363] hover:bg-[#FF6363]/90 text-white px-4 py-2 rounded-lg font-semibold transition-all duration-300 border-2 border-[#FFBD69] shadow-lg hover:shadow-[#FF6363]/25 flex items-center space-x-2"
+                  whileHover={{
+                    scale: 1.05,
+                    transition: { type: "spring", stiffness: 400 },
                   }}
                 >
                   <FiPlay className="text-xs" />
+                  <span className="text-sm tracking-wide">MY PLAYLIST</span>
                 </motion.div>
-                <span className="text-sm tracking-wide">MY PLAYLIST</span>
-              </motion.div>
-            </Link>
+              </Link>
+            </motion.div>
           </motion.div>
-        </motion.div>
 
-        {/* Mobile Menu Button */}
-        <button
-          className="md:hidden group p-2 rounded-lg bg-[#1a1a2f] border border-[#543864] hover:border-[#FF6363] transition-colors duration-300"
-          onClick={() => setIsOpen(!isOpen)}
-          aria-label="Toggle navigation menu"
-          aria-expanded={isOpen}
-        >
-          <motion.div
-            animate={{ rotate: isOpen ? 90 : 0 }}
-            transition={{ duration: 0.3, type: "spring" }}
+          {/* Mobile Menu Button */}
+          <button
+            className="md:hidden group p-2 rounded-lg bg-[#1a1a2f] border border-[#543864] hover:border-[#FF6363] transition-colors duration-300"
+            onClick={() => setIsOpen(!isOpen)}
+            aria-label="Toggle navigation menu"
+            aria-expanded={isOpen}
           >
-            <FiMenu className="text-[#FFBD69] text-lg group-hover:text-[#FF6363] transition-colors duration-300" />
-          </motion.div>
-        </button>
-      </div>
+            <motion.div
+              animate={{ rotate: isOpen ? 90 : 0 }}
+              transition={{ duration: 0.3, type: "spring" }}
+            >
+              <FiMenu className="text-[#FFBD69] text-lg group-hover:text-[#FF6363] transition-colors duration-300" />
+            </motion.div>
+          </button>
+        </div>
+      </nav>
 
       {/* Mobile Menu Component */}
       <MobileMenu isOpen={isOpen} setIsOpen={setIsOpen} />
-    </nav>
+    </>
   );
 }

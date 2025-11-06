@@ -39,55 +39,6 @@ const containerVariants = {
   },
 };
 
-const itemVariants = {
-  hidden: { opacity: 0, y: 30, scale: 0.9 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    transition: {
-      duration: 0.5,
-      ease: "easeOut",
-    },
-  },
-};
-
-const skeletonVariants = {
-  hidden: { opacity: 0.6 },
-  visible: {
-    opacity: [0.6, 1, 0.6],
-    transition: {
-      duration: 1.5,
-      repeat: Infinity,
-      ease: "easeInOut",
-    },
-  },
-};
-
-const emptyStateVariants = {
-  hidden: { opacity: 0, scale: 0.9 },
-  visible: {
-    opacity: 1,
-    scale: 1,
-    transition: {
-      duration: 0.5,
-      ease: "easeOut",
-    },
-  },
-};
-
-const paginationVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.4,
-      ease: "easeOut",
-    },
-  },
-};
-
 export default function ScheduleContent({
   data,
   pagination,
@@ -109,15 +60,7 @@ export default function ScheduleContent({
         animate="visible"
       >
         {Array.from({ length: 10 }).map((_, i) => (
-          <motion.div
-            key={i}
-            variants={skeletonVariants}
-            initial="hidden"
-            animate="visible"
-            transition={{ delay: i * 0.1 }}
-          >
-            <AnimeCard loading />
-          </motion.div>
+          <AnimeCard key={i} loading />
         ))}
       </motion.div>
     );
@@ -125,33 +68,21 @@ export default function ScheduleContent({
 
   if (error) {
     return (
-      <motion.div
-        variants={emptyStateVariants}
-        initial="hidden"
-        animate="visible"
-      >
-        <EmptyState
-          icon={<FiClock className="text-[#FF6363] text-4xl mx-auto mb-4" />}
-          title={error}
-          description="Please try refreshing the page or select a different day"
-        />
-      </motion.div>
+      <EmptyState
+        icon={<FiClock className="text-[#FF6363] text-4xl mx-auto mb-4" />}
+        title={error}
+        description="Please try refreshing the page or select a different day"
+      />
     );
   }
 
   if (processedData.length === 0) {
     return (
-      <motion.div
-        variants={emptyStateVariants}
-        initial="hidden"
-        animate="visible"
-      >
-        <EmptyState
-          icon={<FiClock className="text-[#FFBD69] text-4xl mx-auto mb-4" />}
-          title={`No anime scheduled for ${dayMap[selectedDay]}.`}
-          description="Try selecting a different day or check back later for updates."
-        />
-      </motion.div>
+      <EmptyState
+        icon={<FiClock className="text-[#FFBD69] text-4xl mx-auto mb-4" />}
+        title={`No anime scheduled for ${dayMap[selectedDay]}.`}
+        description="Try selecting a different day or check back later for updates."
+      />
     );
   }
 
@@ -170,46 +101,20 @@ export default function ScheduleContent({
           variants={containerVariants}
         >
           <AnimatePresence mode="popLayout">
-            {processedData.map((anime, index) => (
-              <motion.div
-                key={anime.mal_id}
-                variants={itemVariants}
-                layout
-                initial="hidden"
-                animate="visible"
-                exit="hidden"
-                transition={{
-                  duration: 0.4,
-                  delay: index * 0.05,
-                  layout: { duration: 0.3 },
-                }}
-                whileHover={{
-                  y: -5,
-                  scale: 1.02,
-                  transition: { duration: 0.2 },
-                }}
-              >
-                <AnimeCard anime={anime} />
-              </motion.div>
+            {processedData.map((anime) => (
+              <AnimeCard key={anime.mal_id} anime={anime} />
             ))}
           </AnimatePresence>
         </motion.div>
 
         {/* Pagination */}
         {pagination && pagination.last_visible_page > 1 && (
-          <motion.div
-            className="flex justify-center mt-12"
-            variants={paginationVariants}
-            initial="hidden"
-            animate="visible"
-          >
-            <Pagination
-              currentPage={page}
-              totalPages={pagination.last_visible_page}
-              onPageChange={onPageChange}
-              loading={loading}
-            />
-          </motion.div>
+          <Pagination
+            currentPage={page}
+            totalPages={pagination.last_visible_page}
+            onPageChange={onPageChange}
+            loading={loading}
+          />
         )}
       </motion.div>
     </AnimatePresence>

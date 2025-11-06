@@ -14,22 +14,6 @@ export default function InfoSection({ icon, title, description, note }) {
     },
   };
 
-  const itemVariants = {
-    hidden: {
-      opacity: 0,
-      y: 20,
-    },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        type: "spring",
-        stiffness: 300,
-        damping: 24,
-      },
-    },
-  };
-
   return (
     <motion.section
       className="py-12 bg-gradient-to-r from-[#543864] to-[#1a1a2f]"
@@ -40,32 +24,18 @@ export default function InfoSection({ icon, title, description, note }) {
     >
       <div className="container mx-auto px-4 sm:px-6 text-center">
         <div className="max-w-2xl mx-auto">
-          <motion.div variants={itemVariants}>
+          <div>
             {icon &&
               React.cloneElement(icon, {
                 className: `${icon.props.className || ""} mx-auto mb-4`,
               })}
-          </motion.div>
+          </div>
 
-          <motion.h3
-            className="text-2xl font-black text-white mb-4"
-            variants={itemVariants}
-          >
-            {title}
-          </motion.h3>
+          <h3 className="text-2xl font-black text-white mb-4">{title}</h3>
 
-          <motion.p className="text-white/70 mb-6" variants={itemVariants}>
-            {description}
-          </motion.p>
+          <p className="text-white/70 mb-6">{description}</p>
 
-          {note && (
-            <motion.div
-              className="text-white/40 text-sm"
-              variants={itemVariants}
-            >
-              {note}
-            </motion.div>
-          )}
+          {note && <div className="text-white/40 text-sm">{note}</div>}
         </div>
       </div>
     </motion.section>

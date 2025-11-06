@@ -14,33 +14,6 @@ const containerVariants = {
   },
 };
 
-const itemVariants = {
-  hidden: { opacity: 0, y: 30, scale: 0.8 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    transition: {
-      duration: 0.5,
-      ease: "easeOut",
-    },
-  },
-  hover: {
-    y: -5,
-    scale: 1.05,
-    borderColor: "#FFBD69",
-    transition: { duration: 0.2 },
-  },
-};
-
-const iconVariants = {
-  hover: {
-    scale: 1.2,
-    rotate: 5,
-    transition: { duration: 0.2 },
-  },
-};
-
 export default function AnimeStatsGrid({ anime }) {
   const stats = [
     {
@@ -81,19 +54,16 @@ export default function AnimeStatsGrid({ anime }) {
       animate="visible"
     >
       {stats.map(
-        (stat, index) =>
+        (stat) =>
           stat.show && (
-            <motion.div
+            <div
               key={stat.key}
               className="bg-[#543864] rounded-xl p-4 text-center border border-[#543864] hover:border-[#FFBD69] transition-colors duration-300"
-              variants={itemVariants}
-              whileHover="hover"
-              transition={{ delay: index * 0.1 }}
             >
               {stat.icon}
               <div className="text-white font-bold text-lg">{stat.value}</div>
               <div className="text-white/60 text-sm">{stat.label}</div>
-            </motion.div>
+            </div>
           )
       )}
     </motion.div>

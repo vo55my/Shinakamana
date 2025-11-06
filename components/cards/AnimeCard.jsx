@@ -191,7 +191,7 @@ export default function AnimeCard({ anime, loading = false }) {
                 sizes="(max-width: 768px) 160px, 240px"
                 className="object-cover"
                 onError={() => setImgError(true)}
-                priority={false}
+                priority
               />
             </div>
 

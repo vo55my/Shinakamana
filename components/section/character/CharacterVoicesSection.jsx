@@ -26,25 +26,6 @@ const sectionVariants = {
   },
 };
 
-const itemVariants = {
-  hidden: { opacity: 0, x: -20, scale: 0.9 },
-  visible: {
-    opacity: 1,
-    x: 0,
-    scale: 1,
-    transition: {
-      duration: 0.5,
-      ease: "easeOut",
-    },
-  },
-  hover: {
-    x: 5,
-    scale: 1.02,
-    borderColor: "#FF6363",
-    transition: { duration: 0.2 },
-  },
-};
-
 const imageVariants = {
   hidden: { opacity: 0, scale: 0 },
   visible: {
@@ -89,16 +70,10 @@ export default function CharacterVoicesSection({ voices }) {
             className="grid grid-cols-1 md:grid-cols-2 gap-4"
             variants={containerVariants}
           >
-            {voices.map((voice, index) => (
-              <motion.div
+            {voices.map((voice) => (
+              <div
                 key={voice.person.mal_id}
                 className="bg-[#0f0f1f] border border-[#543864] rounded-xl p-4 hover:border-[#FF6363] transition-all duration-300"
-                variants={itemVariants}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                whileHover="hover"
-                transition={{ delay: index * 0.1 }}
               >
                 <div className="flex items-center space-x-4">
                   {/* Voice Actor Image */}
@@ -124,18 +99,15 @@ export default function CharacterVoicesSection({ voices }) {
 
                   {/* Voice Actor Info */}
                   <div className="flex-1">
-                    <motion.h4
-                      className="text-white font-bold text-lg"
-                      whileHover={{ color: "#FFBD69" }}
-                    >
+                    <h4 className="text-white font-bold text-lg">
                       {voice.person.name}
-                    </motion.h4>
+                    </h4>
                     <p className="text-[#FFBD69] text-sm font-medium">
                       {voice.language}
                     </p>
                   </div>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </motion.div>
         </motion.div>

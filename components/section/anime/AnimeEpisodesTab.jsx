@@ -41,30 +41,6 @@ const itemVariants = {
   },
 };
 
-const skeletonVariants = {
-  hidden: { opacity: 0.6 },
-  visible: {
-    opacity: [0.6, 1, 0.6],
-    transition: {
-      duration: 1.5,
-      repeat: Infinity,
-      ease: "easeInOut",
-    },
-  },
-};
-
-const paginationVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.4,
-      ease: "easeOut",
-    },
-  },
-};
-
 export default function AnimeEpisodesTab({
   episodes,
   episodesLoading,
@@ -85,13 +61,7 @@ export default function AnimeEpisodesTab({
           className="bg-[#1a1a2f] border border-[#543864] rounded-2xl p-6 md:p-8"
           variants={containerVariants}
         >
-          <motion.h3
-            className="text-2xl font-black text-white mb-6"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-          >
-            EPISODES
-          </motion.h3>
+          <h3 className="text-2xl font-black text-white mb-6">EPISODES</h3>
 
           {episodesLoading ? (
             <motion.div
@@ -99,14 +69,7 @@ export default function AnimeEpisodesTab({
               variants={containerVariants}
             >
               {Array.from({ length: 12 }).map((_, i) => (
-                <motion.div
-                  key={i}
-                  className="h-28 bg-[#543864]/40 rounded-xl"
-                  variants={skeletonVariants}
-                  initial="hidden"
-                  animate="visible"
-                  transition={{ delay: i * 0.05 }}
-                />
+                <div key={i} className="h-28 bg-[#543864]/40 rounded-xl" />
               ))}
             </motion.div>
           ) : (
@@ -147,17 +110,12 @@ export default function AnimeEpisodesTab({
 
           {episodesPagination &&
             (episodesPagination.last_visible_page ?? 0) > 1 && (
-              <motion.div
-                className="flex justify-center"
-                variants={paginationVariants}
-              >
-                <Pagination
-                  currentPage={episodesPagination.current_page ?? episodesPage}
-                  totalPages={episodesPagination.last_visible_page}
-                  onPageChange={onPageChange}
-                  loading={episodesLoading}
-                />
-              </motion.div>
+              <Pagination
+                currentPage={episodesPagination.current_page ?? episodesPage}
+                totalPages={episodesPagination.last_visible_page}
+                onPageChange={onPageChange}
+                loading={episodesLoading}
+              />
             )}
         </motion.div>
       </div>

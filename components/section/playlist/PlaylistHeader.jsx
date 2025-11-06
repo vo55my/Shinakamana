@@ -17,18 +17,6 @@ const containerVariants = {
   },
 };
 
-const textVariants = {
-  hidden: { opacity: 0, x: -20 },
-  visible: {
-    opacity: 1,
-    x: 0,
-    transition: {
-      duration: 0.5,
-      ease: "easeOut",
-    },
-  },
-};
-
 const buttonVariants = {
   initial: { scale: 1, opacity: 0 },
   visible: {
@@ -47,13 +35,6 @@ const buttonVariants = {
   tap: { scale: 0.95 },
 };
 
-const iconVariants = {
-  hover: {
-    rotate: 10,
-    transition: { duration: 0.2 },
-  },
-};
-
 export default function PlaylistHeader({ playlist, onClearAll }) {
   const handleClearAll = () => {
     if (playlist.length === 0) {
@@ -70,36 +51,20 @@ export default function PlaylistHeader({ playlist, onClearAll }) {
       initial="hidden"
       animate="visible"
     >
-      <motion.div variants={textVariants}>
-        <motion.h2
-          className="text-2xl font-black text-white mb-2"
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
-        >
+      <div>
+        <h2 className="text-2xl font-black text-white mb-2">
           Your Anime Collection
-        </motion.h2>
-        <motion.p
-          className="text-white/60"
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-        >
+        </h2>
+        <p className="text-white/60">
           {playlist.length === 0
             ? "Start building your anime playlist by adding shows you love"
             : `You have ${playlist.length} anime in your playlist`}
-        </motion.p>
-      </motion.div>
+        </p>
+      </div>
 
       <AnimatePresence>
         {playlist.length > 0 && (
-          <motion.div
-            className="flex space-x-3"
-            variants={textVariants}
-            initial="initial"
-            animate="visible"
-            exit={{ opacity: 0, scale: 0.8 }}
-          >
+          <div className="flex space-x-3">
             <motion.button
               onClick={handleClearAll}
               className="flex items-center space-x-2 px-4 py-2 bg-[#FF6363] text-white rounded-lg hover:bg-[#ff5252] transition-colors duration-300"
@@ -107,12 +72,10 @@ export default function PlaylistHeader({ playlist, onClearAll }) {
               whileHover="hover"
               whileTap="tap"
             >
-              <motion.span variants={iconVariants} whileHover="hover">
-                <FiTrash2 className="text-sm" />
-              </motion.span>
+              <FiTrash2 className="text-sm" />
               <span>Clear All</span>
             </motion.button>
-          </motion.div>
+          </div>
         )}
       </AnimatePresence>
     </motion.div>

@@ -17,36 +17,6 @@ const containerVariants = {
   },
 };
 
-const buttonVariants = {
-  initial: { scale: 1, x: -20 },
-  visible: {
-    scale: 1,
-    x: 0,
-    transition: {
-      duration: 0.5,
-      ease: "easeOut",
-    },
-  },
-  hover: {
-    scale: 1.05,
-    borderColor: "#FF6363",
-    transition: { duration: 0.2 },
-  },
-  tap: { scale: 0.95 },
-};
-
-const titleVariants = {
-  hidden: { opacity: 0, x: 20 },
-  visible: {
-    opacity: 1,
-    x: 0,
-    transition: {
-      duration: 0.6,
-      ease: "easeOut",
-    },
-  },
-};
-
 export default function CharacterDetailHeader({ character }) {
   const router = useRouter();
 
@@ -59,31 +29,19 @@ export default function CharacterDetailHeader({ character }) {
     >
       <div className="container mx-auto px-4 sm:px-6">
         <div className="flex items-center space-x-4 truncate">
-          <motion.button
+          <button
             onClick={() => router.back()}
             className="flex items-center space-x-2 px-4 py-2 bg-[#1a1a2f] border border-[#543864] hover:border-[#FF6363] text-white rounded-xl transition-all duration-300"
-            variants={buttonVariants}
-            initial="initial"
-            animate="visible"
-            whileHover="hover"
-            whileTap="tap"
           >
-            <motion.span whileHover={{ x: -2 }} transition={{ duration: 0.2 }}>
-              <FiArrowLeft size={18} />
-            </motion.span>
+            <FiArrowLeft size={18} />
             <span className="font-semibold">BACK</span>
-          </motion.button>
+          </button>
 
-          <motion.div className="flex-1" variants={titleVariants}>
-            <motion.h1
-              className="text-md sm:text-3xl font-black text-white"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.3 }}
-            >
+          <div className="flex-1">
+            <h1 className="text-md sm:text-3xl font-black text-white">
               {character?.name ?? "CHARACTER DETAILS"}
-            </motion.h1>
-          </motion.div>
+            </h1>
+          </div>
         </div>
       </div>
     </motion.section>

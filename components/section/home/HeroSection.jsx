@@ -26,21 +26,6 @@ const textVariants = {
   },
 };
 
-const backgroundVariants = {
-  hidden: {
-    scale: 0.8,
-    opacity: 0,
-  },
-  visible: {
-    scale: 1,
-    opacity: 1,
-    transition: {
-      duration: 1.5,
-      ease: "easeOut",
-    },
-  },
-};
-
 const scrollIndicatorVariants = {
   initial: { y: 0 },
   animate: {
@@ -61,51 +46,19 @@ export default function HeroSection({ onSearch }) {
       animate="visible"
       variants={heroVariants}
     >
-      {/* Animated background elements */}
-      <div className="absolute inset-0 overflow-hidden">
-        <motion.div
-          className="absolute -top-40 -right-40 w-80 h-80 bg-[#FF6363]/10 rounded-full blur-3xl"
-          variants={backgroundVariants}
-        ></motion.div>
-        <motion.div
-          className="absolute -bottom-40 -left-40 w-80 h-80 bg-[#FFBD69]/10 rounded-full blur-3xl"
-          variants={backgroundVariants}
-          transition={{ delay: 0.3 }}
-        ></motion.div>
-        <motion.div
-          className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-[#543864]/20 rounded-full blur-3xl"
-          variants={backgroundVariants}
-          transition={{ delay: 0.6 }}
-        ></motion.div>
-      </div>
-
       <div className="relative text-center w-full max-w-4xl z-10 px-4 sm:px-6">
         {/* Main heading */}
         <motion.div className="mb-8" variants={textVariants}>
           <div className="flex items-center justify-center mb-6">
-            <motion.h1
-              className="bungee-font text-4xl sm:text-5xl md:text-7xl font-black tracking-tight text-[#FF6363]"
-              initial={{ opacity: 0, scale: 0.5 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{
-                duration: 0.8,
-                ease: "easeOut",
-                type: "spring",
-                stiffness: 100,
-              }}
-            >
+            <h1 className="bungee-font text-4xl sm:text-5xl md:text-7xl font-black tracking-tight text-[#FF6363]">
               SHINAKAMANA
-            </motion.h1>
+            </h1>
           </div>
-          <motion.p
-            className="text-lg sm:text-xl md:text-2xl mb-8 opacity-90 font-light px-2"
-            variants={textVariants}
-            transition={{ delay: 0.2 }}
-          >
+          <p className="text-lg sm:text-xl md:text-2xl mb-8 opacity-90 font-light px-2">
             Discover and explore{" "}
             <span className="text-[#FFBD69] font-semibold">anime</span> with
             comprehensive information
-          </motion.p>
+          </p>
         </motion.div>
 
         {/* Search bar */}

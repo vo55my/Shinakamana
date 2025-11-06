@@ -11,7 +11,7 @@ export default function ResultLoading({
   return (
     <div className="flex flex-col min-h-screen bg-gradient-to-br from-[#0f0f1f] to-[#1a1a2f]">
       <Navbar />
-      <main className="flex-1 py-20">
+      <main className="flex-1 pt-15">
         {/* Header Loading */}
         <section className="relative py-12 bg-gradient-to-r from-[#0f0f1f] to-[#1a1a2f] border-b border-[#543864]">
           <div className="container mx-auto px-4 sm:px-6">

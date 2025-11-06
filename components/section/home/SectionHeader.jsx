@@ -25,12 +25,7 @@ const lineVariants = {
   },
 };
 
-export default function SectionHeader({
-  icon,
-  title,
-  subtitle,
-  color = "#FF6363",
-}) {
+export default function SectionHeader({ icon, title, subtitle, color }) {
   return (
     <motion.div
       className="flex items-center space-x-3 sm:space-x-4 mb-4 md:mb-0"

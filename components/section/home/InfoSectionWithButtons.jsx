@@ -28,67 +28,22 @@ export function InfoButtons({ onClick, description }) {
   );
 }
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      duration: 0.6,
-      staggerChildren: 0.1,
-    },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.5,
-      ease: "easeOut",
-    },
-  },
-};
-
 export default function InfoSectionWithButtons({ onSearch, onSchedule }) {
   return (
-    <motion.div
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, margin: "-50px" }}
-      variants={containerVariants}
-    >
-      <InfoSection
-        icon={
-          <motion.div
-            className="inline-flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20 bg-gradient-to-br from-[#FF6363] to-[#FFBD69] rounded-xl sm:rounded-2xl mb-4 sm:mb-6 shadow-2xl"
-            variants={itemVariants}
-            whileHover={{
-              scale: 1.1,
-              rotate: 5,
-              transition: { duration: 0.3 },
-            }}
-          >
-            <FiInfo className="text-white text-xl sm:text-2xl" />
-          </motion.div>
-        }
-        title="EXPLORE ANIME UNIVERSE"
-        description="Dive into the world of anime with detailed information, character profiles, episode guides, and much more."
-        note={
-          <motion.div
-            className="flex flex-row gap-3 sm:gap-4 justify-center mt-6"
-            variants={containerVariants}
-          >
-            <motion.div variants={itemVariants}>
-              <InfoButtons onClick={onSearch} description="SEARCH ANIME" />
-            </motion.div>
-            <motion.div variants={itemVariants}>
-              <InfoButtons onClick={onSchedule} description="VIEW SCHEDULE" />
-            </motion.div>
-          </motion.div>
-        }
-      />
-    </motion.div>
+    <InfoSection
+      icon={
+        <div className="inline-flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20 bg-gradient-to-br from-[#FF6363] to-[#FFBD69] rounded-xl sm:rounded-2xl mb-4 sm:mb-6 shadow-2xl">
+          <FiInfo className="text-white text-xl sm:text-2xl" />
+        </div>
+      }
+      title="EXPLORE ANIME UNIVERSE"
+      description="Dive into the world of anime with detailed information, character profiles, episode guides, and much more."
+      note={
+        <div className="flex flex-row gap-3 sm:gap-4 justify-center mt-6">
+          <InfoButtons onClick={onSearch} description="SEARCH ANIME" />
+          <InfoButtons onClick={onSchedule} description="VIEW SCHEDULE" />
+        </div>
+      }
+    />
   );
 }

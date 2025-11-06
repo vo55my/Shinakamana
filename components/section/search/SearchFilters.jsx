@@ -6,10 +6,9 @@ import Dropdown from "@/components/common/Dropdown";
 import { FiFilter, FiPlay, FiCalendar, FiStar, FiTag } from "react-icons/fi";
 
 export default function SearchFilters({
-  keyword,
   type,
   status,
-  rating, 
+  rating,
   startDate,
   endDate,
   genreInclude,

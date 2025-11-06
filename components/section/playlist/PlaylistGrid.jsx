@@ -16,28 +16,6 @@ const containerVariants = {
   },
 };
 
-const itemVariants = {
-  hidden: { opacity: 0, y: 30, scale: 0.9 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    transition: {
-      duration: 0.5,
-      ease: "easeOut",
-    },
-  },
-  exit: {
-    opacity: 0,
-    scale: 0.8,
-    x: -100,
-    transition: {
-      duration: 0.4,
-      ease: "easeIn",
-    },
-  },
-};
-
 const deleteButtonVariants = {
   hidden: { opacity: 0, scale: 0 },
   visible: {
@@ -68,27 +46,9 @@ export default function PlaylistGrid({ playlist, onDeleteAnime }) {
       layout
     >
       <AnimatePresence mode="popLayout">
-        {playlist.map((anime, index) => (
-          <motion.div
-            key={anime.mal_id}
-            variants={itemVariants}
-            layout
-            initial="hidden"
-            animate="visible"
-            exit="exit"
-            transition={{
-              duration: 0.4,
-              delay: index * 0.05,
-              layout: { duration: 0.3 },
-            }}
-            whileHover={{
-              y: -5,
-              scale: 1.02,
-              transition: { duration: 0.2 },
-            }}
-            className="relative group"
-          >
-            <AnimeCard anime={anime} />
+        {playlist.map((anime) => (
+          <div className="relative group">
+            <AnimeCard key={anime.mal_id} anime={anime} />
 
             {/* Delete Button Overlay */}
             <motion.button
@@ -101,7 +61,7 @@ export default function PlaylistGrid({ playlist, onDeleteAnime }) {
             >
               <FiTrash2 className="text-sm" />
             </motion.button>
-          </motion.div>
+          </div>
         ))}
       </AnimatePresence>
     </motion.div>
