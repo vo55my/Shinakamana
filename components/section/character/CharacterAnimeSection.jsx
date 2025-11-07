@@ -88,13 +88,14 @@ export default function CharacterAnimeSection({ animeography }) {
                     <div className="flex items-start space-x-4">
                       {/* Anime Image */}
                       <div className="relative w-16 h-20 flex-shrink-0 rounded overflow-hidden">
-                        {anime.anime.images?.jpg?.image_url ? (
+                        {anime.anime.images?.webp?.image_url ? (
                           <Image
-                            src={anime.anime.images.jpg.image_url}
+                            src={anime.anime.images.webp.image_url}
                             alt={anime.anime.title}
                             width={64}
                             height={80}
                             className="object-cover group-hover:scale-110 transition-transform duration-300"
+                            priority={true}
                           />
                         ) : (
                           <div className="w-16 h-20 flex items-center justify-center bg-[#543864] text-white/40 text-xs">

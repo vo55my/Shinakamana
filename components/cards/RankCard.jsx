@@ -163,8 +163,8 @@ export default function RankCard({
   const { mal_id, images, title, type, episodes, score, genres, members } =
     anime || {};
   const imgSrc =
-    !imgError && images?.jpg?.image_url
-      ? images.jpg.image_url
+    !imgError && images?.webp?.image_url
+      ? images.webp.image_url
       : "/no-image.jpg";
 
   return (
@@ -201,7 +201,7 @@ export default function RankCard({
               sizes="96px"
               className="object-cover"
               onError={() => setImgError(true)}
-              loading="lazy"
+              priority={true}
             />
 
             {/* Gradient Overlay */}

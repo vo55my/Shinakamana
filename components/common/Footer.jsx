@@ -80,6 +80,7 @@ export default function Footer() {
                     width={40}
                     height={40}
                     className="rounded-full border-2 border-[#FFBD69] group-hover:border-[#FF6363] transition-all duration-300"
+                    loading="lazy"
                   />
                 </div>
                 <span className="bungee-font text-xl font-bold text-white tracking-wide group-hover:text-[#FFBD69] transition-colors duration-300">
@@ -147,7 +148,7 @@ export default function Footer() {
               </Link>
               .
             </span>
-            <span className="text-white/40 text-xs mt-1 block">
+            <span className="text-white/60 text-xs mt-1 block">
               Powered by Jikan API
             </span>
           </div>

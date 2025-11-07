@@ -163,8 +163,8 @@ export default function AnimeCard({ anime, loading = false }) {
 
   // Pastikan image aman (fallback local image)
   const imgSrc =
-    !imgError && images?.jpg?.image_url
-      ? images.jpg.image_url
+    !imgError && images?.webp?.image_url
+      ? images.webp.image_url
       : "/no-image.jpg";
 
   return (
@@ -191,7 +191,7 @@ export default function AnimeCard({ anime, loading = false }) {
                 sizes="(max-width: 768px) 160px, 240px"
                 className="object-cover"
                 onError={() => setImgError(true)}
-                priority
+                priority={true}
               />
             </div>
 

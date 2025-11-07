@@ -89,6 +89,7 @@ export default function CharacterVoicesSection({ voices }) {
                         width={64}
                         height={64}
                         className="object-cover"
+                        priority={true}
                       />
                     ) : (
                       <div className="w-16 h-16 flex items-center justify-center bg-[#543864] text-white/40 text-xs">

@@ -63,14 +63,14 @@ export default function CharacterInfoSection({ character }) {
               variants={imageVariants}
             >
               <div className="relative w-full h-96 lg:h-[500px] rounded-xl overflow-hidden border-2 border-[#FFBD69] shadow-2xl">
-                {character.images?.jpg?.image_url ? (
+                {character.images?.webp?.image_url ? (
                   <Image
-                    src={character.images.jpg.image_url}
+                    src={character.images.webp.image_url}
                     alt={character.name || "Character image"}
                     fill
                     sizes="(max-width: 1024px) 100vw, 320px"
                     className="object-cover"
-                    priority
+                    priority={true}
                   />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center bg-[#543864] text-white/40">

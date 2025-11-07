@@ -77,14 +77,14 @@ export default function AnimeInfoTab({
             <div className="flex-shrink-0 w-full lg:w-80 space-y-6">
               {/* Main Image */}
               <div className="relative w-full h-96 lg:h-[420px] rounded-xl overflow-hidden border-2 border-[#543864]">
-                {anime.images?.jpg?.large_image_url ? (
+                {anime.images?.webp?.large_image_url ? (
                   <Image
-                    src={anime.images.jpg.large_image_url}
+                    src={anime.images.webp.large_image_url}
                     alt={anime.title || "Anime image"}
                     fill
                     sizes="(max-width: 1024px) 100vw, 320px"
                     className="object-cover"
-                    priority
+                    priority={true}
                   />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center bg-[#543864]/50 text-white/40">
