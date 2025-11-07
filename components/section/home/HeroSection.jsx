@@ -1,3 +1,5 @@
+"use client";
+
 import Search from "@/components/common/Search";
 import { motion } from "framer-motion";
 
