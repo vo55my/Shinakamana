@@ -94,7 +94,7 @@ export default function AnimeInfoTab({
               </div>
 
               {/* Trailer */}
-              {anime.trailer?.embed_url && (
+              {/* {anime.trailer?.embed_url && (
                 <div className="aspect-video w-full rounded-xl overflow-hidden border border-[#543864]">
                   <iframe
                     src={anime.trailer.embed_url}
@@ -103,7 +103,7 @@ export default function AnimeInfoTab({
                     allowFullScreen
                   />
                 </div>
-              )}
+              )} */}
 
               {/* Add to Playlist Button */}
               <div className="flex justify-center mt-4">

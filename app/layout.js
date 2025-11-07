@@ -38,6 +38,7 @@ export default function RootLayout({ children }) {
     >
       <head>
         <meta name="apple-mobile-web-app-title" content="Shinakamana" />
+        <meta name="description" content={metadata.description} />
       </head>
       <body
         className={`${geologica.className} bg-[#202040] text-white antialiased`}

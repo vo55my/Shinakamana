@@ -35,8 +35,8 @@ export default function SectionHeader({ icon, title, subtitle, color }) {
       viewport={{ once: true }}
     >
       <motion.div
-        className={`w-2 h-8 sm:h-12`}
-        style={{ background: color, borderRadius: "9999px" }}
+        className={`w-2 h-8 sm:h-12 rounded-full`}
+        style={{ background: color }}
         variants={lineVariants}
       ></motion.div>
       <div>
