@@ -34,36 +34,48 @@ const deleteButtonVariants = {
   },
 };
 
-export default function PlaylistGrid({ playlist, onDeleteAnime }) {
+export default function PlaylistGrid({
+  playlist,
+  onDeleteAnime,
+  currentPage = 1,
+  itemsPerPage = 25,
+}) {
   if (playlist.length === 0) return null;
 
-  return (
-    <motion.div
-      className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6"
-      variants={containerVariants}
-      initial="hidden"
-      animate="visible"
-      layout
-    >
-      <AnimatePresence mode="popLayout">
-        {playlist.map((anime) => (
-          <div className="relative group">
-            <AnimeCard key={anime.mal_id} anime={anime} />
+  // Calculate paginated data
+  const startIndex = (currentPage - 1) * itemsPerPage;
+  const endIndex = startIndex + itemsPerPage;
+  const paginatedPlaylist = playlist.slice(startIndex, endIndex);
 
-            {/* Delete Button Overlay */}
-            <motion.button
-              onClick={() => onDeleteAnime(anime)}
-              className="absolute top-12 right-3 z-10 p-2 bg-[#FF6363] text-white rounded-full shadow-lg"
-              variants={deleteButtonVariants}
-              whileHover="hover"
-              whileTap={{ scale: 0.9 }}
-              aria-label={`Remove ${anime.title} from playlist`}
-            >
-              <FiTrash2 className="text-sm" />
-            </motion.button>
-          </div>
-        ))}
-      </AnimatePresence>
-    </motion.div>
+  return (
+    <>
+      <motion.div
+        className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6"
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
+        layout
+      >
+        <AnimatePresence mode="popLayout">
+          {paginatedPlaylist.map((anime) => (
+            <div key={anime.mal_id} className="relative group">
+              <AnimeCard anime={anime} />
+
+              {/* Delete Button Overlay */}
+              <motion.button
+                onClick={() => onDeleteAnime(anime)}
+                className="absolute top-12 right-3 z-10 p-2 bg-[#FF6363] text-white rounded-full shadow-lg"
+                variants={deleteButtonVariants}
+                whileHover="hover"
+                whileTap={{ scale: 0.9 }}
+                aria-label={`Remove ${anime.title} from playlist`}
+              >
+                <FiTrash2 className="text-sm" />
+              </motion.button>
+            </div>
+          ))}
+        </AnimatePresence>
+      </motion.div>
+    </>
   );
 }

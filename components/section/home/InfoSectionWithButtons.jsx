@@ -1,5 +1,3 @@
-"use client";
-
 import InfoSection from "@/components/info/InfoSection";
 import { FiInfo } from "react-icons/fi";
 import { motion } from "framer-motion";

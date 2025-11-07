@@ -52,7 +52,7 @@ export default function PlaylistHeader({ playlist, onClearAll }) {
       animate="visible"
     >
       <div>
-        <h2 className="text-2xl font-black text-white mb-2">
+        <h2 className="text-2xl font-black text-white">
           Your Anime Collection
         </h2>
         <p className="text-white/60">

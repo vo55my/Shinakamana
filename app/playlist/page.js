@@ -8,6 +8,7 @@ import PageHeader from "@/components/common/PageHeader";
 import InfoSection from "@/components/info/InfoSection";
 import ScrollToTopButton from "@/components/buttons/ScrollToTopButton";
 import SSRLoadingFallback from "@/components/common/SSRLoadingFallback";
+import Pagination from "@/components/common/Pagination";
 import DeleteConfirmationModal from "@/components/modals/DeleteConfirmationModal";
 import ClearAllConfirmationModal from "@/components/modals/ClearAllConfirmationModal";
 import PlaylistEmptyState from "@/components/state/PlaylistEmptyState";
@@ -25,6 +26,10 @@ export default function PlaylistPage() {
   const [showClearAllModal, setShowClearAllModal] = useState(false);
   const [showScroll, setShowScroll] = useState(false);
 
+  // Pagination state
+  const [currentPage, setCurrentPage] = useState(1);
+  const [itemsPerPage] = useState(25);
+
   // Load playlist dari composite storage
   useEffect(() => {
     const loadPlaylist = async () => {
@@ -41,6 +46,14 @@ export default function PlaylistPage() {
 
     loadPlaylist();
   }, []);
+
+  // Reset to page 1 when playlist changes significantly
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [playlist.length]);
+
+  // Calculate total pages
+  const totalPages = Math.ceil(playlist.length / itemsPerPage);
 
   // Hapus anime dari playlist
   const removeFromPlaylist = async (malId) => {
@@ -87,6 +100,13 @@ export default function PlaylistPage() {
       return;
     }
     setShowClearAllModal(true);
+  };
+
+  // Handle page change
+  const handlePageChange = (page) => {
+    setCurrentPage(page);
+    // Scroll to top when page changes
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   // Scroll button
@@ -146,7 +166,24 @@ export default function PlaylistPage() {
             {playlist.length === 0 ? (
               <PlaylistEmptyState />
             ) : (
-              <PlaylistGrid playlist={playlist} onDeleteAnime={confirmDelete} />
+              <>
+                <PlaylistGrid
+                  playlist={playlist}
+                  onDeleteAnime={confirmDelete}
+                  currentPage={currentPage}
+                  itemsPerPage={itemsPerPage}
+                />
+
+                {/* Pagination */}
+                {totalPages > 1 && (
+                  <Pagination
+                    currentPage={currentPage}
+                    totalPages={totalPages}
+                    onPageChange={handlePageChange}
+                    loading={loading}
+                  />
+                )}
+              </>
             )}
           </div>
         </section>
