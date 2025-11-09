@@ -2,7 +2,7 @@
 
 import Dropdown from "@/components/common/Dropdown";
 import ResultInfo from "@/components/info/ResultInfo";
-import { FiPlay, FiFilter } from "react-icons/fi";
+import { FiPlay, FiFilter, FiStar } from "react-icons/fi";
 import { motion } from "framer-motion";
 
 const containerVariants = {
@@ -31,10 +31,12 @@ const itemVariants = {
 export default function PopularControls({
   activeTab = "tv",
   activeFilter = "bypopularity",
+  activeRating = "all",
   activePage = 1,
   totalItems = 0,
   onTabChange,
   onFilterChange,
+  onRatingChange,
 }) {
   // Hitung info jumlah data
   const perPage = 25;
@@ -94,7 +96,7 @@ export default function PopularControls({
               <Dropdown
                 label="FILTER"
                 options={[
-                  { value: "all", label: "All" },
+                  { value: "all", label: "All Filter" },
                   { value: "bypopularity", label: "Most Popular" },
                   { value: "airing", label: "Currently Airing" },
                   { value: "upcoming", label: "Upcoming" },
@@ -102,6 +104,29 @@ export default function PopularControls({
                 ]}
                 value={activeFilter}
                 onChange={onFilterChange}
+              />
+            </motion.div>
+
+            {/* Tambahkan Dropdown Rating */}
+            <motion.div
+              className="flex items-center space-x-3"
+              variants={itemVariants}
+              transition={{ delay: 0.2 }}
+            >
+              <FiStar className="text-[#6366F1] text-lg" />
+              <Dropdown
+                label="RATING"
+                options={[
+                  { value: "all", label: "All Ratings" },
+                  { value: "g", label: "G - All Ages" },
+                  { value: "pg", label: "PG - Children" },
+                  { value: "pg13", label: "PG-13 - Teens 13 or older" },
+                  { value: "r17", label: "R - 17+" },
+                  { value: "r", label: "R+ - Mild Nudity" },
+                  { value: "rx", label: "Rx - Hentai" },
+                ]}
+                value={activeRating}
+                onChange={onRatingChange}
               />
             </motion.div>
           </div>

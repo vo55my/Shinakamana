@@ -86,6 +86,21 @@ export default function CharacterInfoSection({ character }) {
               <h2 className="text-3xl md:text-4xl font-black text-white mb-2">
                 {character.name}
               </h2>
+
+              {/* Nickname Section */}
+              {character.nicknames && character.nicknames.length > 0 && (
+                <div className="mb-2">
+                  <p className="text-lg text-[#FFBD69] font-medium">
+                    Also known as:{" "}
+                    <span className="text-white/80">
+                      {Array.isArray(character.nicknames)
+                        ? character.nicknames.join(", ")
+                        : character.nicknames}
+                    </span>
+                  </p>
+                </div>
+              )}
+
               {character.name_kanji && (
                 <p className="text-lg text-white/60 mb-6 font-japanese">
                   {character.name_kanji}

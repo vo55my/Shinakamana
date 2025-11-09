@@ -14,7 +14,7 @@ import InfoSection from "@/components/info/InfoSection";
 import SeasonResultControls from "./SeasonResultControls";
 import SeasonResultStates from "./SeasonResultStates";
 import { FiCalendar } from "react-icons/fi";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 
 const pageVariants = {
   initial: { opacity: 0 },

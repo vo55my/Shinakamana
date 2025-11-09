@@ -15,6 +15,7 @@ import { FiTrendingUp } from "react-icons/fi";
 export default function PopularPage() {
   const [activeTab, setActiveTab] = useState("tv");
   const [activeFilter, setActiveFilter] = useState("all");
+  const [activeRating, setActiveRating] = useState("all");
   const [activePage, setActivePage] = useState(1);
   const [data, setData] = useState([]);
   const [pagination, setPagination] = useState(null);
@@ -28,7 +29,7 @@ export default function PopularPage() {
     setIsClient(true);
   }, []);
 
-  // Ambil data setiap kali filter/tab/page berubah
+  // Ambil data setiap kali filter/tab/rating/page berubah
   useEffect(() => {
     if (!isClient) return;
 
@@ -43,6 +44,11 @@ export default function PopularPage() {
         // Hanya tambahkan filter jika bukan "all"
         if (activeFilter !== "all") {
           queryString += `&filter=${activeFilter}`;
+        }
+
+        // Hanya tambahkan rating jika bukan "all"
+        if (activeRating !== "all") {
+          queryString += `&rating=${activeRating}`;
         }
 
         const res = await getTopAnime(queryString);
@@ -66,7 +72,7 @@ export default function PopularPage() {
     return () => {
       cancelled = true;
     };
-  }, [isClient, activeTab, activeFilter, activePage]);
+  }, [isClient, activeTab, activeFilter, activeRating, activePage]);
 
   // Scroll button
   useEffect(() => {
@@ -101,10 +107,17 @@ export default function PopularPage() {
     setActivePage(1);
   };
 
+  // Handler untuk perubahan rating
+  const handleRatingChange = (val) => {
+    setActiveRating(val);
+    setActivePage(1);
+  };
+
   // Handler untuk reset filter
   const handleResetFilters = () => {
     setActiveTab("tv");
     setActiveFilter("all");
+    setActiveRating("all");
     setActivePage(1);
   };
 
@@ -130,10 +143,12 @@ export default function PopularPage() {
         <PopularControls
           activeTab={activeTab}
           activeFilter={activeFilter}
+          activeRating={activeRating}
           activePage={activePage}
           totalItems={pagination?.items?.total ?? 0}
           onTabChange={handleTabChange}
           onFilterChange={handleFilterChange}
+          onRatingChange={handleRatingChange}
           onPageReset={() => setActivePage(1)}
         />
 

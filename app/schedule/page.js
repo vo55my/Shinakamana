@@ -53,7 +53,7 @@ export default function SchedulePage() {
         setError(null);
 
         const result = await getSchedules(
-          `unapproved&filter=${day}&page=${pageNumber}&limit=25&sfw=true`
+          `filter=${day}&page=${pageNumber}&limit=25&sfw=true`
         );
 
         if (cancelled) return;

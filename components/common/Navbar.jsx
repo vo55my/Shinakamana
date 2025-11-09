@@ -201,12 +201,9 @@ export default function Navbar() {
                   >
                     <item.icon className="text-[#FFBD69] text-sm group-hover:text-[#FF6363] transition-colors duration-300" />
                   </motion.div>
-                  <motion.span
-                    className="font-medium text-sm tracking-wide"
-                    whileHover={{ scale: 1.1 }}
-                  >
+                  <span className="font-medium text-sm tracking-wide">
                     {item.label}
-                  </motion.span>
+                  </span>
                 </Link>
               </motion.div>
             ))}
@@ -228,16 +225,10 @@ export default function Navbar() {
                 prefetch={false}
                 className="group relative"
               >
-                <motion.div
-                  className="bg-[#FF6363] hover:bg-[#FF6363]/90 text-white px-4 py-2 rounded-lg font-semibold transition-all duration-300 border-2 border-[#FFBD69] shadow-lg hover:shadow-[#FF6363]/25 flex items-center space-x-2"
-                  whileHover={{
-                    scale: 1.05,
-                    transition: { type: "spring", stiffness: 400 },
-                  }}
-                >
+                <div className="bg-[#FF6363] hover:bg-[#FF6363]/90 text-white px-4 py-2 rounded-lg font-semibold transition-all duration-300 border-2 border-[#FFBD69] shadow-lg hover:shadow-[#FF6363]/25 flex items-center space-x-2">
                   <FiPlay className="text-xs" />
                   <span className="text-sm tracking-wide">MY PLAYLIST</span>
-                </motion.div>
+                </div>
               </Link>
             </motion.div>
           </motion.div>
