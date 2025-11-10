@@ -30,6 +30,8 @@ export default function SearchResultContent() {
     genres_exclude: "",
     start_date: "",
     end_date: "",
+    order_by: "",
+    sort: "",
   });
   const [data, setData] = useState([]);
   const [pagination, setPagination] = useState(null);
@@ -56,6 +58,8 @@ export default function SearchResultContent() {
       genres_exclude: params.get("genres_exclude") || "",
       start_date: params.get("start_date") || "",
       end_date: params.get("end_date") || "",
+      order_by: params.get("order_by") || "",
+      sort: params.get("sort") || "",
     });
   }, [isClient, searchParams]);
 
@@ -73,6 +77,8 @@ export default function SearchResultContent() {
         genres_exclude,
         start_date,
         end_date,
+        order_by,
+        sort,
       } = searchQuery;
 
       // Jangan fetch jika semua kosong
@@ -84,7 +90,9 @@ export default function SearchResultContent() {
         !genres &&
         !genres_exclude &&
         !start_date &&
-        !end_date
+        !end_date &&
+        !order_by &&
+        !sort
       ) {
         setData([]);
         setPagination(null);
@@ -105,6 +113,8 @@ export default function SearchResultContent() {
         if (genres_exclude) params.append("genres_exclude", genres_exclude);
         if (start_date) params.append("start_date", start_date);
         if (end_date) params.append("end_date", end_date);
+        if (order_by) params.append("order_by", order_by);
+        if (sort) params.append("sort", sort);
         params.append("page", page.toString());
 
         const result = await getAnimeSearch(params.toString());

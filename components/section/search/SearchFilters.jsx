@@ -3,7 +3,10 @@
 import { useState, useEffect } from "react";
 import { getAnimeGenres } from "@/lib/api";
 import Dropdown from "@/components/common/Dropdown";
+import MultiSelectDropdown from "@/components/common/MultiSelectDropdown";
 import { FiFilter, FiPlay, FiCalendar, FiStar, FiTag } from "react-icons/fi";
+import { FaSortAlphaDown } from "react-icons/fa";
+import { TbSortAscending2Filled } from "react-icons/tb";
 
 export default function SearchFilters({
   type,
@@ -13,6 +16,8 @@ export default function SearchFilters({
   endDate,
   genreInclude,
   genreExclude,
+  orderBy,
+  sort,
   onTypeChange,
   onStatusChange,
   onRatingChange,
@@ -20,6 +25,8 @@ export default function SearchFilters({
   onEndDateChange,
   onGenreIncludeChange,
   onGenreExcludeChange,
+  onOrderByChange,
+  onSortChange,
 }) {
   const [genres, setGenres] = useState([]);
   const [isClient, setIsClient] = useState(false);
@@ -101,7 +108,7 @@ export default function SearchFilters({
                 </div>
 
                 <div className="flex items-center space-x-3">
-                  <FiCalendar className="text-[#FF6363] text-lg" />
+                  <FiCalendar className="text-[#FFBD69] text-lg" />
                   <Dropdown
                     label="STATUS"
                     options={[
@@ -138,37 +145,75 @@ export default function SearchFilters({
                 />
               </div>
 
+              {/* Sorting Row */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="flex items-center space-x-3">
+                  <TbSortAscending2Filled className="text-[#FFBD69] text-lg" />
+                  <Dropdown
+                    label="ORDER BY"
+                    options={[
+                      { value: "", label: "Default" },
+                      ,
+                      { value: "title", label: "Title" },
+                      { value: "start_date", label: "Start Date" },
+                      { value: "end_date", label: "End Date" },
+                      { value: "episodes", label: "Episodes" },
+                      { value: "score", label: "Score" },
+                      { value: "rank", label: "Rank" },
+                      { value: "popularity", label: "Popularity" },
+                      { value: "favorites", label: "Favorites" },
+                    ]}
+                    value={orderBy}
+                    onChange={onOrderByChange}
+                  />
+                </div>
+
+                <div className="flex items-center space-x-3">
+                  <FaSortAlphaDown className="text-[#FFBD69] text-lg" />
+                  <Dropdown
+                    label="SORT"
+                    options={[
+                      { value: "", label: "Default" },
+                      { value: "desc", label: "Descending" },
+                      { value: "asc", label: "Ascending" },
+                    ]}
+                    value={sort}
+                    onChange={onSortChange}
+                  />
+                </div>
+              </div>
+
               {/* Genre Filters Row */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="flex items-center space-x-3">
-                  <FiTag className="text-[#FF6363] text-lg" />
-                  <Dropdown
+                  <FiTag className="text-[#FFBD69] text-lg" />
+                  <MultiSelectDropdown
                     label="INCLUDE GENRES"
-                    options={[
-                      { value: "", label: "All Genres" },
-                      ...genres.map((g) => ({
-                        value: g.mal_id?.toString() ?? "",
-                        label: g.name ?? "Unknown",
-                      })),
-                    ]}
-                    value={genreInclude}
-                    onChange={onGenreIncludeChange}
+                    options={genres.map((g) => ({
+                      value: g.mal_id?.toString() ?? "",
+                      label: g.name ?? "Unknown",
+                    }))}
+                    selectedValues={genreInclude ? genreInclude.split(",") : []}
+                    onChange={(selected) =>
+                      onGenreIncludeChange(selected.join(","))
+                    }
+                    placeholder="Select genres..."
                   />
                 </div>
 
                 <div className="flex items-center space-x-3">
                   <FiTag className="text-[#FFBD69] text-lg" />
-                  <Dropdown
+                  <MultiSelectDropdown
                     label="EXCLUDE GENRES"
-                    options={[
-                      { value: "", label: "No Exclusions" },
-                      ...genres.map((g) => ({
-                        value: g.mal_id?.toString() ?? "",
-                        label: g.name ?? "Unknown",
-                      })),
-                    ]}
-                    value={genreExclude}
-                    onChange={onGenreExcludeChange}
+                    options={genres.map((g) => ({
+                      value: g.mal_id?.toString() ?? "",
+                      label: g.name ?? "Unknown",
+                    }))}
+                    selectedValues={genreExclude ? genreExclude.split(",") : []}
+                    onChange={(selected) =>
+                      onGenreExcludeChange(selected.join(","))
+                    }
+                    placeholder="Select genres to exclude..."
                   />
                 </div>
               </div>
@@ -202,8 +247,9 @@ export default function SearchFilters({
               {/* Info Text */}
               <div className="text-center p-4 bg-[#0f0f1f] rounded-xl border border-[#543864]">
                 <p className="text-white/70 text-sm">
-                  <strong>Tip:</strong> Click the search button above to apply
-                  your filters. You can search with keywords, filters, or both!
+                  <strong>Tip:</strong> You can select multiple genres by
+                  holding Ctrl/Cmd or clicking multiple options. Use order by
+                  and sort to organize your results.
                 </p>
               </div>
             </div>

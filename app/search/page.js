@@ -24,6 +24,8 @@ export default function SearchPage() {
   const [endDate, setEndDate] = useState("");
   const [genreInclude, setGenreInclude] = useState("");
   const [genreExclude, setGenreExclude] = useState("");
+  const [orderBy, setOrderBy] = useState("");
+  const [sort, setSort] = useState("");
   const [isClient, setIsClient] = useState(false);
   const [showScroll, setShowScroll] = useState(false);
 
@@ -47,6 +49,8 @@ export default function SearchPage() {
     setEndDate(params.get("end_date") || "");
     setGenreInclude(params.get("genres") || "");
     setGenreExclude(params.get("genres_exclude") || "");
+    setOrderBy(params.get("order_by") || "");
+    setSort(params.get("sort") || "");
   }, [isClient]);
 
   const handleSearch = (searchKeyword = searchInput) => {
@@ -54,7 +58,7 @@ export default function SearchPage() {
 
     const params = new URLSearchParams();
 
-    // SELALU masukkan searchInput ke parameter jika ada
+    // Selalu masukkan searchInput ke parameter jika ada
     if (searchKeyword && searchKeyword.trim()) {
       params.append("q", searchKeyword.trim());
     }
@@ -67,6 +71,8 @@ export default function SearchPage() {
     if (endDate) params.append("end_date", endDate);
     if (genreInclude) params.append("genres", genreInclude);
     if (genreExclude) params.append("genres_exclude", genreExclude);
+    if (orderBy) params.append("order_by", orderBy);
+    if (sort) params.append("sort", sort);
 
     // PERUBAHAN: Biarkan search tetap berjalan meskipun hanya ada filter
     // Jika ada setidaknya satu parameter (keyword atau filter), lakukan search
@@ -119,13 +125,13 @@ export default function SearchPage() {
         <section className="py-8 bg-[#0f0f1f]">
           <div className="container mx-auto px-4 sm:px-6">
             <div className="max-w-4xl mx-auto">
-              {/* Search Bar - Sekarang langsung trigger search dengan semua filter */}
+              {/* Search Bar */}
               <Search
                 initialValue={searchInput}
                 onSearch={handleSearch} // Langsung trigger search dengan semua filter
               />
 
-              {/* Filters Component - Tanpa tombol search */}
+              {/* Filters Component */}
               <SearchFilters
                 keyword={searchInput}
                 type={type}
@@ -135,6 +141,8 @@ export default function SearchPage() {
                 endDate={endDate}
                 genreInclude={genreInclude}
                 genreExclude={genreExclude}
+                orderBy={orderBy}
+                sort={sort}
                 onTypeChange={setType}
                 onStatusChange={setStatus}
                 onRatingChange={setRating}
@@ -142,7 +150,8 @@ export default function SearchPage() {
                 onEndDateChange={setEndDate}
                 onGenreIncludeChange={setGenreInclude}
                 onGenreExcludeChange={setGenreExclude}
-                // onSearch prop dihapus karena tidak ada tombol lagi
+                onOrderByChange={setOrderBy}
+                onSortChange={setSort}
               />
             </div>
           </div>

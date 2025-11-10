@@ -50,7 +50,7 @@ export default function SeasonContent() {
 
       try {
         let result;
-        const query = `continuing&filter=${activeType}&page=${page}`;
+        const query = `filter=${activeType}&page=${page}`;
 
         if (activeSeason === "now") {
           result = await getSeasonNow(query);
