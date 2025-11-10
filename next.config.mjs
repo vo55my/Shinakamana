@@ -11,6 +11,16 @@ const nextConfig = {
     ],
   },
 
+  experimental: {
+    turbo: {
+      rules: {
+        '*.js': {
+          browsers: ['> 1%', 'last 2 versions', 'not ie <= 8']
+        }
+      }
+    }
+  },
+
   async headers() {
     return [
       {
