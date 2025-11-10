@@ -10,7 +10,7 @@ const geologica = Geologica({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-geologica",
-  weight: ["100", "200", "300", "400"],
+  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
 });
 
 const bungee = Bungee({
