@@ -153,7 +153,6 @@ export default function SearchFilters({
                     label="ORDER BY"
                     options={[
                       { value: "", label: "Default" },
-                      ,
                       { value: "title", label: "Title" },
                       { value: "start_date", label: "Start Date" },
                       { value: "end_date", label: "End Date" },

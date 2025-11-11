@@ -26,7 +26,7 @@ export default function Dropdown({ label, options = [], value, onChange }) {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [mounted]);
 
-  const selectedOption = options.find((o) => o?.value === value) || null;
+  const selectedOption = options.find((o) => o.value === value);
   const displayLabel = selectedOption?.label || "Select...";
 
   // Animation variants
