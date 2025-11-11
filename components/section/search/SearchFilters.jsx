@@ -247,9 +247,10 @@ export default function SearchFilters({
               {/* Info Text */}
               <div className="text-center p-4 bg-[#0f0f1f] rounded-xl border border-[#543864]">
                 <p className="text-white/70 text-sm">
-                  <strong>Tip:</strong> You can select multiple genres by
-                  holding Ctrl/Cmd or clicking multiple options. Use order by
-                  and sort to organize your results.
+                  <strong>Tips:</strong> Click the search button above to apply
+                  your filters. You can search with keywords, filters, or both.
+                  You can select multiple genres by clicking multiple options.
+                  Use order by and sort to organize your results.
                 </p>
               </div>
             </div>
