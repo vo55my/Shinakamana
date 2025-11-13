@@ -9,14 +9,13 @@ export const dynamic = "force-dynamic";
 const geologica = Geologica({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-geologica",
   weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
 });
 
 const bungee = Bungee({
   subsets: ["latin"],
-  display: "swap",
   variable: "--font-bungee",
+  display: "swap",
   weight: "400",
 });
 
@@ -31,11 +30,7 @@ export default function RootLayout({ children }) {
   // const nonce = headers().get("x-nonce") || "";
 
   return (
-    <html
-      lang="id"
-      suppressHydrationWarning
-      className={`${geologica.variable} ${bungee.variable}`}
-    >
+    <html lang="id" suppressHydrationWarning className={bungee.variable}>
       <head>
         <meta name="apple-mobile-web-app-title" content="Shinakamana" />
         <meta name="description" content={metadata.description} />
