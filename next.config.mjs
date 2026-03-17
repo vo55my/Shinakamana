@@ -8,6 +8,14 @@ const nextConfig = {
         protocol: "https",
         hostname: "cdn.myanimelist.net",
       },
+      {
+        protocol: "https",
+        hostname: "myanimelist.net",
+      },
+      {
+        protocol: "https",
+        hostname: "*.myanimelist.net",
+      },
     ],
   },
 
