@@ -20,7 +20,7 @@ const bungee = Bungee({
 });
 
 export const metadata = {
-  title: "Shinakamana - Temukan Anime Favoritmu",
+  title: "Shinakamana",
   description:
     "Temukan anime favoritmu dan nikmati rekomendasi terbaik dari kami!",
   icon: "/favicon.ico",
