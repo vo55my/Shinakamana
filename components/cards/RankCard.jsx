@@ -4,7 +4,14 @@ import Link from "next/link";
 import Image from "next/image";
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { FiStar, FiEye, FiClock, FiPlus, FiCheck } from "react-icons/fi";
+import {
+  FiStar,
+  FiEye,
+  FiClock,
+  FiPlus,
+  FiCheck,
+  FiInfo,
+} from "react-icons/fi";
 import { playlistHelpers } from "@/lib/playlistHelpers";
 import toast from "react-hot-toast";
 
@@ -160,8 +167,17 @@ export default function RankCard({
 
   // Perhitungan rank di client agar tidak bentrok antara SSR dan CSR
   const rank = (page - 1) * perPage + (index + 1);
-  const { mal_id, images, title, type, episodes, score, genres, members } =
-    anime || {};
+  const {
+    mal_id,
+    images,
+    title,
+    type,
+    episodes,
+    score,
+    genres,
+    members,
+    rating,
+  } = anime || {};
   const imgSrc =
     !imgError && images?.webp?.image_url
       ? images.webp.image_url
@@ -256,34 +272,43 @@ export default function RankCard({
             </h3>
 
             {/* Info Stats */}
-            <div className="flex items-center space-x-4 mb-2">
-              {/* Score */}
-              {score && (
-                <div className="flex items-center space-x-1 text-white/80">
-                  <FiStar className="text-[#FFBD69] text-xs" />
-                  <span className="text-xs">{score}</span>
+            <div className="space-y-2">
+              {/* Rating */}
+              {rating && (
+                <div className="flex items-center space-x-1 text-white/60 text-xs font-medium">
+                  <FiInfo className="text-[#FFBD69] text-xs" />
+                  <span>{rating}</span>
                 </div>
               )}
+              <div className="flex items-center space-x-4">
+                {/* Score */}
+                {score && (
+                  <div className="flex items-center space-x-1 text-white/80">
+                    <FiStar className="text-[#FFBD69] text-xs" />
+                    <span className="text-xs">{score}</span>
+                  </div>
+                )}
 
-              {/* Episodes */}
-              <div className="flex items-center space-x-1 text-white/80">
-                <FiClock className="text-[#FF6363] text-xs" />
-                <span className="text-xs">{episodes ?? "?"} EP</span>
+                {/* Episodes */}
+                <div className="flex items-center space-x-1 text-white/80">
+                  <FiClock className="text-[#FF6363] text-xs" />
+                  <span className="text-xs">{episodes ?? "?"} EP</span>
+                </div>
+
+                {/* Members */}
+                {members && (
+                  <div className="flex items-center space-x-1 text-white/80">
+                    <FiEye className="text-[#543864] text-xs" />
+                    <span className="text-xs">
+                      {(members / 1000).toFixed(0)}K
+                    </span>
+                  </div>
+                )}
               </div>
-
-              {/* Members */}
-              {members && (
-                <div className="flex items-center space-x-1 text-white/80">
-                  <FiEye className="text-[#543864] text-xs" />
-                  <span className="text-xs">
-                    {(members / 1000).toFixed(0)}K
-                  </span>
-                </div>
-              )}
             </div>
 
             {/* Type & Genres */}
-            <div className="flex items-center space-x-2">
+            <div className="flex items-center space-x-2 mt-2">
               {/* Type Badge */}
               {type && (
                 <span className="px-2 py-1 bg-[#543864] border border-[#543864] rounded text-white/70 text-xs">

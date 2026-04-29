@@ -1,6 +1,11 @@
 {
   "name": "Shinakamana",
   "short_name": "Shinakamana",
+  "description": "Temukan anime favoritmu dan nikmati rekomendasi terbaik dari kami!",
+  "start_url": "/",
+  "theme_color": "#202040",
+  "background_color": "#202040",
+  "display": "standalone",
   "icons": [
     {
       "src": "/web-app-manifest-192x192.png",
@@ -14,8 +19,5 @@
       "type": "image/png",
       "purpose": "maskable"
     }
-  ],
-  "theme_color": "#202040",
-  "background_color": "#202040",
-  "display": "standalone"
+  ]
 }

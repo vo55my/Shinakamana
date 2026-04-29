@@ -4,7 +4,14 @@ import Link from "next/link";
 import Image from "next/image";
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { FiStar, FiEye, FiClock, FiPlus, FiCheck } from "react-icons/fi";
+import {
+  FiStar,
+  FiEye,
+  FiClock,
+  FiPlus,
+  FiCheck,
+  FiInfo,
+} from "react-icons/fi";
 import { playlistHelpers } from "@/lib/playlistHelpers";
 import toast from "react-hot-toast";
 
@@ -159,6 +166,7 @@ export default function AnimeCard({ anime, loading = false }) {
     score,
     genres = [],
     members,
+    rating,
   } = anime || {};
 
   // Pastikan image aman (fallback local image)
@@ -263,22 +271,31 @@ export default function AnimeCard({ anime, loading = false }) {
             </h3>
 
             {/* Info Stats */}
-            <div className="flex items-center justify-between text-white/60 text-xs">
-              {/* Episodes */}
-              <div className="flex items-center space-x-1">
-                <FiClock className="text-[#FF6363] text-xs" />
-                <span className="text-xs">{episodes ?? "?"} EP</span>
-              </div>
-
-              {/* Members */}
-              {members && (
-                <div className="flex items-center space-x-1">
-                  <FiEye className="text-[#FFBD69] text-xs" />
-                  <span className="text-xs">
-                    {(members / 1000).toFixed(0)}K
-                  </span>
+            <div className="space-y-2">
+              {/* Rating */}
+              {rating && (
+                <div className="flex items-center space-x-1 text-white/60 text-xs font-medium">
+                  <FiInfo className="text-[#FFBD69] text-xs" />
+                  <span>{rating}</span>
                 </div>
               )}
+              <div className="flex items-center justify-between text-white/60 text-xs">
+                {/* Episodes */}
+                <div className="flex items-center space-x-1">
+                  <FiClock className="text-[#FF6363] text-xs" />
+                  <span className="text-xs">{episodes ?? "?"} EP</span>
+                </div>
+
+                {/* Members */}
+                {members && (
+                  <div className="flex items-center space-x-1">
+                    <FiEye className="text-[#FFBD69] text-xs" />
+                    <span className="text-xs">
+                      {(members / 1000).toFixed(0)}K
+                    </span>
+                  </div>
+                )}
+              </div>
             </div>
 
             {/* Genres */}

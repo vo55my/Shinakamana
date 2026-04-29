@@ -51,7 +51,7 @@ export default function MobileMenu({ isOpen, setIsOpen }) {
   // Animation variants
   const menuVariants = {
     closed: {
-      x: "-100%",
+      x: "100%",
       transition: {
         type: "spring",
         stiffness: 400,
@@ -91,7 +91,7 @@ export default function MobileMenu({ isOpen, setIsOpen }) {
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            className="fixed top-0 left-0 h-full w-64 bg-[#0f0f1f] border-r border-[#FF6363]/30 z-60 md:hidden"
+            className="fixed top-0 right-0 h-full w-64 bg-[#0f0f1f] border-l border-[#FF6363]/30 z-60 md:hidden"
             variants={menuVariants}
             initial="closed"
             animate="open"
