@@ -77,6 +77,11 @@ export default function Pagination({
     },
   };
 
+  const handlePageChange = (page) => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    onPageChange(page);
+  };
+
   if (!isClient) {
     return (
       <nav className="mt-8 flex justify-center">
@@ -163,7 +168,9 @@ export default function Pagination({
           {/* Previous Button */}
           <motion.li variants={itemVariants}>
             <motion.button
-              onClick={() => currentPage > 1 && onPageChange(currentPage - 1)}
+              onClick={() =>
+                currentPage > 1 && handlePageChange(currentPage - 1)
+              }
               className={`flex items-center justify-center w-10 h-10 rounded-lg border transition-all duration-300 ${
                 currentPage === 1
                   ? "cursor-not-allowed border-[#543864] text-white/30 bg-[#1a1a2f]"
@@ -193,7 +200,7 @@ export default function Pagination({
             ) : (
               <motion.li key={pageNum} variants={itemVariants}>
                 <motion.button
-                  onClick={() => onPageChange(pageNum)}
+                  onClick={() => handlePageChange(pageNum)}
                   className={`flex items-center justify-center w-10 h-10 rounded-lg border font-medium transition-all duration-300 ${
                     pageNum === currentPage
                       ? "bg-gradient-to-br from-[#FF6363] to-[#FFBD69] border-transparent text-white shadow-lg shadow-[#FF6363]/25"
@@ -213,14 +220,14 @@ export default function Pagination({
                   {pageNum}
                 </motion.button>
               </motion.li>
-            )
+            ),
           )}
 
           {/* Next Button */}
           <motion.li variants={itemVariants}>
             <motion.button
               onClick={() =>
-                currentPage < totalPages && onPageChange(currentPage + 1)
+                currentPage < totalPages && handlePageChange(currentPage + 1)
               }
               className={`flex items-center justify-center w-10 h-10 rounded-lg border transition-all duration-300 ${
                 currentPage === totalPages
