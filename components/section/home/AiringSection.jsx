@@ -85,7 +85,7 @@ export default function AiringSection({
 
         {/* Anime cards grid */}
         <motion.div
-          className="flex space-x-4 sm:space-x-6 overflow-x-auto pb-4 sm:pb-6 md:grid md:grid-cols-5 md:gap-4 sm:gap-6 md:overflow-visible md:space-x-0 scrollbar-hide"
+          className="flex space-x-4 sm:space-x-4 overflow-x-auto pb-4 sm:pb-6 md:grid md:grid-cols-5 sm:gap-4 md:overflow-visible md:space-x-0 scrollbar-hide"
           variants={containerVariants}
         >
           {airingLoading ? (
@@ -115,6 +115,7 @@ export default function AiringSection({
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true }}
+                className="min-w-[200px] sm:min-w-[220px] md:min-w-0"
               >
                 <AnimeCard anime={anime} />
               </motion.div>
