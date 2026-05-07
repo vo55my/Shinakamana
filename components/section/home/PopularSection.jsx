@@ -63,7 +63,7 @@ export default function PopularSection({
 
         {/* Anime cards grid */}
         <motion.div
-          className="flex space-x-4 sm:space-x-4 overflow-x-auto pb-4 sm:pb-6 md:grid md:grid-cols-5 sm:gap-4 md:overflow-visible md:space-x-0 scrollbar-hide"
+          className="flex space-x-2 overflow-x-auto pb-4 sm:pb-6 md:grid md:grid-cols-5 sm:gap-4 md:overflow-visible md:space-x-0 scrollbar-hide"
           variants={containerVariants}
         >
           {popularLoading ? (
