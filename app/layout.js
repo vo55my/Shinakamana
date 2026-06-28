@@ -1,13 +1,14 @@
 // import { headers } from "next/headers";
 // import Script from "next/script";
 import { Geologica, Bungee } from "next/font/google";
-import "@/styles/globals.css";
+import "./globals.css";
 import ToastProvider from "@/components/common/ToastProvider";
 
 export const dynamic = "force-dynamic";
 
 const geologica = Geologica({
   subsets: ["latin"],
+  variable: "--font-geologica",
   display: "swap",
   weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
 });

@@ -130,7 +130,7 @@ export default function Navbar() {
       <nav className="bg-[#0f0f1f] fixed top-0 left-0 w-full z-50 py-3 border-b border-[#543864]">
         <div className="h-0.5 bg-gradient-to-r from-[#FF6363] via-[#FFBD69] to-[#543864] opacity-0"></div>
         <div className="w-full px-4 md:px-6 lg:px-8 py-3 flex items-center justify-between">
-          <div className="bungee-font text-xl font-bold text-white opacity-0">
+          <div className="font-bungee text-xl font-bold text-white opacity-0">
             SHINAKAMANA
           </div>
           <div className="hidden md:flex space-x-1 absolute left-1/2 transform -translate-x-1/2 opacity-0">
@@ -170,7 +170,7 @@ export default function Navbar() {
           <motion.div variants={logoVariants}>
             <Link href="/" className="group flex items-center space-x-2">
               <motion.span
-                className="bungee-font text-xl font-bold text-white tracking-wide group-hover:text-[#FFBD69] transition-colors duration-300"
+                className="font-bungee text-xl font-bold text-white tracking-wide group-hover:text-[#FFBD69] transition-colors duration-300"
                 whileHover={{ scale: 1.05 }}
                 transition={{ type: "spring", stiffness: 400 }}
               >

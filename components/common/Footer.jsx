@@ -81,7 +81,7 @@ export default function Footer() {
                     loading="lazy"
                   />
                 </div>
-                <span className="bungee-font text-xl font-bold text-white tracking-wide group-hover:text-[#FFBD69] transition-colors duration-300">
+                <span className="font-bungee text-xl font-bold text-white tracking-wide group-hover:text-[#FFBD69] transition-colors duration-300">
                   SHINAKAMANA
                 </span>
               </Link>
@@ -140,7 +140,7 @@ export default function Footer() {
               © {year || "...."}{" "}
               <Link
                 href="/"
-                className="bungee-font text-[#FFBD69] hover:text-[#FF6363] font-semibold transition-colors duration-300"
+                className="font-bungee text-[#FFBD69] hover:text-[#FF6363] font-semibold transition-colors duration-300"
               >
                 Shinakamana
               </Link>

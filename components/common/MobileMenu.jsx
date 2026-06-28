@@ -104,7 +104,7 @@ export default function MobileMenu({ isOpen, setIsOpen }) {
                 onClick={handleLinkClick}
                 className="flex items-center space-x-2"
               >
-                <span className="bungee-font text-lg font-bold text-white tracking-wide">
+                <span className="font-bungee text-lg font-bold text-white tracking-wide">
                   SHINAKAMANA
                 </span>
               </Link>
