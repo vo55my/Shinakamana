@@ -12,7 +12,7 @@ export function middleware(request) {
     script-src 'self' 'nonce-${nonce}';
     style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
     font-src 'self' https://fonts.gstatic.com;
-    connect-src 'self' https://api.jikan.moe;
+    connect-src 'self' https://api.tenrai.org;
     object-src 'none';
     frame-ancestors 'none';
     base-uri 'self';
