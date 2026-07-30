@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { IoIosWarning } from "react-icons/io";
 
-export default function ErrorState({ error }) {
+export default function ErrorState() {
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -54,26 +54,12 @@ export default function ErrorState({ error }) {
             className="text-[#FF6363] text-lg font-semibold mb-2"
             variants={itemVariants}
           >
-            {error}
+            Failed to load anime data.
           </motion.div>
 
           <motion.p className="text-white/60" variants={itemVariants}>
             Please try refreshing the page
           </motion.p>
-
-          <motion.div className="mt-6" variants={itemVariants}>
-            <motion.button
-              onClick={() => window.location.reload()}
-              className="px-6 py-2 bg-[#543864] text-white rounded-lg hover:bg-[#4a3157] transition-colors duration-300"
-              whileHover={{
-                scale: 1.05,
-                backgroundColor: "#FF6363",
-              }}
-              whileTap={{ scale: 0.95 }}
-            >
-              Refresh Page
-            </motion.button>
-          </motion.div>
         </motion.div>
       </div>
     </motion.section>

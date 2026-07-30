@@ -123,7 +123,7 @@ export default function SearchResultContent() {
         setPagination(result?.pagination ?? null);
       } catch (err) {
         // console.error("Failed to load search results:", err);
-        setError(err.message || "Failed to load data");
+        setError(err.message || "Failed to load search results");
       } finally {
         setLoading(false);
       }

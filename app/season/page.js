@@ -68,7 +68,7 @@ export default function SeasonContent() {
       } catch (err) {
         if (!cancelled) {
           // console.error("Failed to fetch season data:", err);
-          setError(err.message || "Failed to load data");
+          setError(err.message || "Failed to load season data");
         }
       } finally {
         if (!cancelled) setLoading(false);
@@ -157,7 +157,7 @@ export default function SeasonContent() {
             icon={
               <FiCalendar className="text-[#FF6363] text-4xl mx-auto mb-4" />
             }
-            title={error}
+            title="Failed to load season data"
             description="Please try refreshing the page or adjusting your filters"
           />
         </>

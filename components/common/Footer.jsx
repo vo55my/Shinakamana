@@ -48,12 +48,6 @@ export default function Footer() {
     { href: "/schedule", label: "Schedule", icon: FiCalendar },
     { href: "/genre", label: "Genre", icon: FiTag },
     { href: "/search", label: "Search", icon: FiSearch },
-    {
-      href: "https://dhaifullahhilmy.vercel.app/",
-      label: "Meet the Dev",
-      icon: FiUser,
-      target: "_blank",
-    },
   ];
 
   return (

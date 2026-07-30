@@ -5,11 +5,12 @@ import { useRouter } from "next/navigation";
 import { getAnimeGenres } from "@/lib/api";
 import Navbar from "@/components/common/Navbar";
 import Footer from "@/components/common/Footer";
-import GenreButton from "@/components/buttons/GenreButton";
+import GenreCard from "@/components/cards/GenreCard";
 import PageHeader from "@/components/common/PageHeader";
 import InfoSection from "@/components/info/InfoSection";
 import ScrollToTopButton from "@/components/buttons/ScrollToTopButton";
 import SSRLoadingFallback from "@/components/common/SSRLoadingFallback";
+import { motion } from "framer-motion";
 import { FiTag, FiGrid } from "react-icons/fi";
 
 export default function GenrePage() {
@@ -96,10 +97,21 @@ export default function GenrePage() {
         {/* Content Section */}
         <section className="py-12 bg-[#1a1a2f]">
           <div className="container mx-auto px-4 sm:px-6">
+            <motion.div
+              className="flex items-center space-x-3 mb-6"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3, delay: 0.05 }}
+            >
+              <FiGrid className="text-[#FF6363] text-xl" />
+              <h2 className="text-2xl font-black text-white">
+                ALL GENRES ({allGenres.length})
+              </h2>
+            </motion.div>
             {error && (
               <div className="text-center py-8 mb-8">
                 <div className="text-[#FF6363] text-lg font-semibold mb-2">
-                  {error}
+                  Failed to load genres.
                 </div>
                 <p className="text-white/60">
                   Failed to load genres. Please try refreshing the page.
@@ -117,25 +129,28 @@ export default function GenrePage() {
                 ))}
               </div>
             ) : (
-              <div className="bg-[#0f0f1f] border border-[#543864] rounded-2xl p-6 md:p-8">
-                <div className="flex items-center space-x-3 mb-6">
-                  <FiGrid className="text-[#FF6363] text-xl" />
-                  <h2 className="text-2xl font-black text-white">
-                    ALL GENRES ({allGenres.length})
-                  </h2>
-                </div>
-
-                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-                  {allGenres.map((g) => (
-                    <GenreButton
-                      key={g.mal_id}
+              <motion.div
+                className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4"
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.35, delay: 0.08 }}
+              >
+                {allGenres.map((g, index) => (
+                  <motion.div
+                    key={g.mal_id}
+                    className="h-full"
+                    initial={{ opacity: 0, y: 18 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.25, delay: 0.05 * index }}
+                  >
+                    <GenreCard
                       name={g.name}
                       count={g.count}
-                      onClick={() => handleGenreClick(g.mal_id, g.name)}
+                      href={`/genre/result?genres=${g.mal_id}`}
                     />
-                  ))}
-                </div>
-              </div>
+                  </motion.div>
+                ))}
+              </motion.div>
             )}
           </div>
         </section>

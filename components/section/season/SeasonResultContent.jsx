@@ -97,7 +97,7 @@ export default function SeasonResultContent() {
       } catch (err) {
         if (!cancelled) {
           // console.error("getSeason error:", err);
-          setError(err?.message || "Failed to load data");
+          setError(err?.message || "Failed to load season anime data");
           setData([]);
           setPagination(null);
         }

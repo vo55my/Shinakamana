@@ -284,7 +284,7 @@ export default function AnimeDetailPage() {
         {loading && !error && <LoadingState />}
 
         {/* Error State */}
-        {error && <ErrorState error={error} />}
+        {error && <ErrorState error="Failed to load anime details" />}
 
         {/* Content - Only show when not loading and no error */}
         {!loading && !error && anime && (

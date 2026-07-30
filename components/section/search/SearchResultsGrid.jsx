@@ -52,7 +52,7 @@ export default function SearchResultsGrid({
     return (
       <EmptyState
         icon={<FiSearch className="text-[#FF6363] text-4xl mx-auto mb-4" />}
-        title={error}
+        title="Failed to load anime search data."
         description="Please try refreshing the page or adjusting your search filters"
       />
     );

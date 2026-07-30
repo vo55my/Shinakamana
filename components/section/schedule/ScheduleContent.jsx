@@ -70,7 +70,7 @@ export default function ScheduleContent({
     return (
       <EmptyState
         icon={<FiClock className="text-[#FF6363] text-4xl mx-auto mb-4" />}
-        title={error}
+        title="Failed to load anime schedule."
         description="Please try refreshing the page or select a different day"
       />
     );

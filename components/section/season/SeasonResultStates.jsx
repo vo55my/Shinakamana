@@ -28,7 +28,7 @@ export default function SeasonResultStates({
     return (
       <EmptyState
         icon={<FiCalendar className="text-[#FF6363] text-4xl mx-auto mb-4" />}
-        title={error}
+        title="Failed to load season anime data."
         description="Please try refreshing the page or adjusting your filters"
       />
     );

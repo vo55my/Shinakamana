@@ -51,7 +51,7 @@ export default function PopularContent({
     return (
       <EmptyState
         icon={<FiTrendingUp className="text-[#FF6363] text-4xl mx-auto mb-4" />}
-        title={error}
+        title="Failed to load popular anime data."
         description="Please try refreshing the page"
       />
     );

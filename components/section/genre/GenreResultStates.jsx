@@ -49,7 +49,7 @@ export default function GenreResultStates({
       <>
         <div className="text-center py-12">
           <div className="text-[#FF6363] text-lg font-semibold mb-2">
-            {error}
+            Failed to load genre results
           </div>
           <p className="text-white/60">
             Please try refreshing the page or selecting a different genre

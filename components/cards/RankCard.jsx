@@ -83,7 +83,7 @@ export default function RankCard({
           const inPlaylist = await playlistHelpers.isInPlaylist(anime.mal_id);
           setIsInPlaylist(inPlaylist);
         } catch (error) {
-          toast.error("Gagal memeriksa status playlist");
+          toast.error("Failed to check playlist status");
         }
       }
     };

@@ -109,7 +109,7 @@ export default function CharacterDetailPage() {
         {loading && !error && <LoadingState />}
 
         {/* Error State */}
-        {error && <ErrorState error={error} />}
+        {error && <ErrorState error="Failed to load character data" />}
 
         {/* Content */}
         {!loading && !error && character && (

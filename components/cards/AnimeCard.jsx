@@ -71,7 +71,7 @@ export default function AnimeCard({ anime, loading = false }) {
           const inPlaylist = await playlistHelpers.isInPlaylist(anime.mal_id);
           setIsInPlaylist(inPlaylist);
         } catch (error) {
-          toast.error("Gagal memeriksa status playlist");
+          toast.error("Failed to check playlist status");
         }
       }
     };

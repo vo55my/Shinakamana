@@ -108,7 +108,7 @@ export default function GenreResultContent() {
         }
       } catch (err) {
         // console.error("Failed to load genre results:", err);
-        setError(err.message || "Failed to load data");
+        setError(err.message || "Failed to load genre results");
       } finally {
         setLoading(false);
       }
