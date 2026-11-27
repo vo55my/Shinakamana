@@ -82,7 +82,8 @@ export default function SeasonContent() {
   }, [isClient, activeSeason, activeType, page]);
 
   // Hitung info jumlah data
-  const filteredData = uniqueByMalId(filterByBroadcast(data, activeType));
+  // const filteredData = uniqueByMalId(filterByBroadcast(data, activeType));
+  const filteredData = uniqueByMalId(data, activeType);
   const perPage = pagination?.items?.per_page ?? 20;
   const startIndex = (page - 1) * perPage + 1;
   const endIndex = startIndex + filteredData.length - 1;

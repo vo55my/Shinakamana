@@ -1,77 +1,90 @@
 # 🎌 Shinakamana
 
-[![Next.js](https://img.shields.io/badge/Next.js-13-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
-[![React](https://img.shields.io/badge/React-18-blue?style=for-the-badge&logo=react)](https://reactjs.org/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.0-38B2AC?style=for-the-badge&logo=tailwind-css)](https://tailwindcss.com/)
-[![Vercel](https://img.shields.io/badge/Deployed_on-Vercel-black?style=for-the-badge&logo=vercel)](https://vercel.com/)
-[![Jikan API](https://img.shields.io/badge/API-Jikan_v4-FF6F61?style=for-the-badge)](https://jikan.moe/)
+[![Next.js](https://img.shields.io/badge/Next.js-15.5-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19-blue?style=for-the-badge&logo=react)](https://react.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38B2AC?style=for-the-badge&logo=tailwind-css)](https://tailwindcss.com/)
 
-## 📖 Tentang Shinakamana
+Shinakamana adalah aplikasi web untuk mencari dan menjelajahi informasi anime. Aplikasi ini menyediakan katalog anime, filter pencarian, jadwal tayang, detail judul dan karakter, serta playlist yang disimpan di browser.
 
-Shinakamana adalah platform web modern untuk mengeksplorasi dunia anime. Dengan antarmuka yang intuitif dan performa tinggi, pengguna dapat menemukan informasi lengkap tentang berbagai judul anime favorit mereka.
+## ✨ Fitur
 
-## ✨ Fitur Utama
+- **Beranda** — menampilkan anime yang sedang tayang dan anime populer.
+- **Pencarian** — cari anime berdasarkan kata kunci dan persempit hasil dengan tipe, status, rating, rentang tanggal, genre, dan pengurutan.
+- **Season** — jelajahi anime season saat ini, mendatang, atau season berdasarkan tahun.
+- **Popular** — telusuri anime populer dengan filter tipe, kategori, dan rating.
+- **Jadwal** — lihat anime berdasarkan hari penayangan.
+- **Genre** — pilih genre dan lihat daftar anime terkait.
+- **Detail anime** — baca sinopsis dan informasi, jelajahi karakter, episode, rekomendasi, serta relasi judul.
+- **Detail karakter** — lihat informasi karakter, anime yang menampilkan karakter tersebut, dan pengisi suara.
+- **Playlist** — simpan anime untuk dilihat kembali. Data disimpan di browser menggunakan IndexedDB dengan localStorage sebagai penyimpanan alternatif; playlist dibatasi hingga 200 item.
+- **Antarmuka responsif** — navigasi dan grid menyesuaikan ukuran layar, dengan animasi dan notifikasi toast.
+- **Manifest PWA** — aplikasi menyediakan web app manifest untuk metadata instalasi.
 
-- 🎬 **Pencarian Anime** - Temukan judul favorit dengan sistem pencarian yang cepat
-- 📱 **Responsive Design** - Akses optimal di semua perangkat (desktop, tablet, mobile)
-- 🎨 **Modern UI/UX** - Antarmuka yang clean dan user-friendly dengan Tailwind CSS
-- ⚡ **High Performance** - Dibangun dengan Next.js untuk kecepatan loading optimal
-- 🔍 **Detail Lengkap** - Informasi komprehensif tentang setiap anime
+## 🧭 Halaman
 
-## 🚀 Demo Live
+| Rute              | Kegunaan                            |
+| ----------------- | ----------------------------------- |
+| `/`               | Beranda                             |
+| `/search`         | Form pencarian anime                |
+| `/search/result`  | Hasil pencarian dan filter          |
+| `/season`         | Anime season saat ini dan mendatang |
+| `/season/result`  | Hasil season yang dipilih           |
+| `/popular`        | Daftar anime populer                |
+| `/schedule`       | Jadwal anime berdasarkan hari       |
+| `/genre`          | Daftar genre                        |
+| `/genre/result`   | Anime berdasarkan genre             |
+| `/anime/[id]`     | Detail anime                        |
+| `/character/[id]` | Detail karakter                     |
+| `/playlist`       | Anime yang disimpan di browser      |
 
-**🔗 Akses Aplikasi:** [https://shinakamana.vercel.app/](https://shinakamana.vercel.app/)
+## 🛠️ Teknologi
 
-## 🎯 Yang Bisa Anda Lakukan di Shinakamana
+- **Next.js 15.5** dengan App Router dan **React 19.1**.
+- **Tailwind CSS 4** melalui `@tailwindcss/postcss` untuk styling.
+- **Motion** (`motion`, dengan `framer-motion` yang digunakan oleh komponen) untuk animasi antarmuka.
+- **React Icons** untuk ikon dan **React Hot Toast** untuk notifikasi.
+- **Geologica** dan **Bungee** melalui `next/font/google`.
+- **Tenrai API v1** (`https://api.tenrai.org/v1`) sebagai sumber data anime dan karakter. Request API memiliki mekanisme retry; aplikasi tidak memerlukan API key atau file `.env` berdasarkan konfigurasi saat ini.
+- **IndexedDB** dan **localStorage** untuk menyimpan playlist di perangkat pengguna.
 
-### 🔍 **Eksplorasi Konten**
-- **Browse Anime Trending** - Lihat anime yang sedang populer saat ini
-- **Search Real-time** - Cari anime dengan suggestions yang muncul langsung
-- **Filter Berdasarkan Status** - Temukan anime berdasarkan status tayang (Airing, Completed, Upcoming)
+## 🚀 Menjalankan Secara Lokal
 
-### 📊 **Detail Informasi Lengkap**
-- **Sinopsis & Deskripsi** - Baca ringkasan cerita setiap anime
-- **Informasi Rating** - Lihat score dan peringkat dari komunitas
-- **Detail Teknis** - Episode, durasi, studio, dan tanggal rilis
-- **Genre & Kategori** - Filter berdasarkan genre favorit Anda
+### Persyaratan
 
-### 🎨 **Pengalaman Pengguna**
-- **Responsive Grid Layout** - Tampilan yang adaptif di semua layar
-- **Clean Navigation** - Navigasi yang intuitif dan mudah digunakan
-- **Optimized Images** - Gambar yang load cepat dengan kualitas optimal
+- Node.js 18.18 atau lebih baru (Node.js 20 LTS disarankan).
+- npm.
+- Koneksi internet untuk mengambil data dari API dan memuat font Google.
 
-## 🛠️ Tech Stack
+### Instalasi
 
-**Frontend:**
-- [Next.js 13](https://nextjs.org/) - React framework dengan App Router
-- [React 18](https://reactjs.org/) - Library UI modern
-- [Tailwind CSS](https://tailwindcss.com/) - Utility-first CSS framework
+1. Clone repository dan masuk ke direktori project.
+2. Instal dependensi:
 
-**API & Data:**
-- [Jikan API v4](https://jikan.moe/) - REST API untuk data anime dan manga
+   ```bash
+   npm ci
+   ```
 
-**Deployment:**
-- [Vercel](https://vercel.com/) - Platform deployment teroptimasi untuk Next.js
+3. Jalankan development server:
 
-## 📱 Cara Penggunaan
+   ```bash
+   npm run dev
+   ```
 
-1. **Beranda** - Jelajahi anime trending
-2. **Pencarian** - Gunakan fitur search untuk menemukan judul spesifik
-3. **Detail** - Klik pada item untuk melihat informasi lengkap
-4. **Responsive** - Akses dari perangkat mobile untuk pengalaman optimal
+4. Buka [http://localhost:3000](http://localhost:3000).
 
-## 📄 Lisensi
+Tidak ada variabel environment wajib yang dikonfigurasi di project saat ini.
 
-Distributed under the MIT License. Lihat `LICENSE` untuk detail lebih lanjut.
+## 📜 Perintah
 
-## 🙏 Acknowledgments
+| Perintah        | Keterangan                                              |
+| --------------- | ------------------------------------------------------- |
+| `npm run dev`   | Menjalankan development server Next.js dengan Turbopack |
+| `npm run lint`  | Menjalankan ESLint                                      |
+| `npm run build` | Membuat production build dengan Turbopack               |
+| `npm start`     | Menjalankan production server setelah build berhasil    |
 
-- [Jikan API](https://jikan.moe/) untuk menyediakan data anime dan manga yang komprehensif
-- [Next.js](https://nextjs.org/) team untuk framework yang powerful
-- [Vercel](https://vercel.com/) untuk platform deployment yang luar biasa
+## 📝 Catatan
 
----
-
-**🎬 Jelajahi dunia anime dengan pengalaman terbaik di Shinakamana!**
-
----
+- Data katalog dan detail memerlukan koneksi ke Tenrai API; ketersediaan serta kelengkapan data bergantung pada layanan tersebut.
+- Playlist tersimpan di browser/perangkat pengguna, bukan akun cloud, sehingga tidak otomatis tersinkron antarperangkat.
+- Project ini berfokus pada anime dan karakter; tidak ada fitur katalog manga yang diimplementasikan.
