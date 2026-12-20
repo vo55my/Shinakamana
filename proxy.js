@@ -1,15 +1,19 @@
 import { NextResponse } from "next/server";
 
-export function middleware(request) {
+export function proxy(request) {
   const nonce = Array.from(crypto.getRandomValues(new Uint8Array(16)))
     .map((b) => b.toString(16).padStart(2, "0"))
     .join("");
+  const scriptSrc =
+    process.env.NODE_ENV === "development"
+      ? `'self' 'unsafe-eval' 'nonce-${nonce}'`
+      : `'self' 'nonce-${nonce}'`;
 
   const cspHeader = `
     default-src 'self';
-    frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com;
+    frame-src 'self';
     img-src 'self' data: https://cdn.myanimelist.net;
-    script-src 'self' 'nonce-${nonce}';
+    script-src ${scriptSrc};
     style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
     font-src 'self' https://fonts.gstatic.com;
     connect-src 'self' https://api.tenrai.org;

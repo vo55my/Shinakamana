@@ -1,6 +1,7 @@
 import React from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FiX, FiAlertTriangle } from "react-icons/fi";
+import { useModalAccessibility } from "./useModalAccessibility";
 
 export default function DeleteConfirmationModal({
   open,
@@ -8,6 +9,8 @@ export default function DeleteConfirmationModal({
   onConfirm,
   onCancel,
 }) {
+  const dialogRef = useModalAccessibility(open && Boolean(anime), onCancel);
+
   // Animation variants untuk backdrop
   const backdropVariants = {
     hidden: { opacity: 0 },
@@ -69,20 +72,31 @@ export default function DeleteConfirmationModal({
       {open && anime && (
         <motion.div
           className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4"
+          onClick={(event) => {
+            if (event.target === event.currentTarget) onCancel();
+          }}
           variants={backdropVariants}
           initial="hidden"
           animate="visible"
           exit="hidden"
         >
           <motion.div
+            ref={dialogRef}
             className="bg-[#1a1a2f] border border-[#543864] rounded-xl max-w-md w-full p-6"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="remove-playlist-dialog-title"
+            tabIndex={-1}
             variants={modalVariants}
             initial="hidden"
             animate="visible"
             exit="exit"
           >
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-xl font-bold text-white flex items-center gap-2">
+              <h3
+                id="remove-playlist-dialog-title"
+                className="text-xl font-bold text-white flex items-center gap-2"
+              >
                 <motion.div
                   animate={{ rotate: [0, -5, 0] }}
                   transition={{ duration: 0.5, delay: 0.3 }}
@@ -92,8 +106,10 @@ export default function DeleteConfirmationModal({
                 Remove from Playlist
               </h3>
               <motion.button
+                type="button"
                 onClick={onCancel}
-                className="text-white/60 hover:text-white transition-colors"
+                className="min-h-11 min-w-11 grid place-items-center rounded-lg text-white/60 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
+                aria-label="Close dialog"
                 whileHover={{ scale: 1.1, rotate: 90 }}
                 whileTap={{ scale: 0.9 }}
                 transition={{ type: "spring", stiffness: 400 }}
@@ -110,8 +126,9 @@ export default function DeleteConfirmationModal({
 
             <div className="flex space-x-3">
               <motion.button
+                type="button"
                 onClick={() => onConfirm(anime.mal_id)}
-                className="flex-1 py-2 bg-[#FF6363] text-white rounded-lg hover:bg-[#ff5252] transition-colors duration-300"
+                className="flex-1 min-h-11 py-2 bg-[#FF6363] text-[#0f0f1f] rounded-lg hover:bg-[#ff5252] transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2 focus-visible:ring-offset-[#1a1a2f]"
                 variants={buttonVariants}
                 whileHover="hover"
                 whileTap="tap"
@@ -119,8 +136,9 @@ export default function DeleteConfirmationModal({
                 Remove
               </motion.button>
               <motion.button
+                type="button"
                 onClick={onCancel}
-                className="flex-1 py-2 bg-[#543864] text-white rounded-lg hover:bg-[#4a3157] transition-colors duration-300"
+                className="flex-1 min-h-11 py-2 bg-[#543864] text-white rounded-lg hover:bg-[#4a3157] transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2 focus-visible:ring-offset-[#1a1a2f]"
                 variants={buttonVariants}
                 whileHover="hover"
                 whileTap="tap"

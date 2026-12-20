@@ -52,10 +52,14 @@ export default function SeasonResultControls({
             <div className="flex items-center space-x-3">
               <FiPlay className="text-[#FFBD69] text-lg" />
               <Dropdown
-                label="TYPE"
+                label="Type"
                 options={[
                   { value: "tv", label: "TV Series" },
                   { value: "movie", label: "Movies" },
+                  { value: "ova", label: "OVA" },
+                  { value: "ona", label: "ONA" },
+                  { value: "special", label: "Specials" },
+                  { value: "tv_special", label: "TV Specials" },
                 ]}
                 value={filter}
                 onChange={onFilterChange || (() => {})}
@@ -68,7 +72,7 @@ export default function SeasonResultControls({
             startIndex={startIndex}
             endIndex={endIndex}
             totalItems={totalItems}
-            extra={`${season} ${year} • ${filter} Series`}
+            extra={`${season} ${year} • ${filter.toUpperCase().replace('_', ' ')} Series`}
           />
         </motion.div>
       </div>

@@ -61,7 +61,7 @@ export default function AnimeEpisodesTab({
           className="bg-[#1a1a2f] border border-[#543864] rounded-2xl p-6 md:p-8"
           variants={containerVariants}
         >
-          <h3 className="text-2xl font-black text-white mb-6">EPISODES</h3>
+          <h3 className="text-2xl font-black text-white mb-6">Episodes</h3>
 
           {episodesLoading ? (
             <motion.div

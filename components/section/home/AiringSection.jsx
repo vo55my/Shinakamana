@@ -4,6 +4,7 @@ import AnimeCard from "@/components/cards/AnimeCard";
 import EmptyState from "@/components/state/EmptyState";
 import SectionHeader from "@/components/section/home/SectionHeader";
 import LoadingSkeleton from "@/components/section/home/LoadingSkeleton";
+import PrimaryButton from "@/components/buttons/PrimaryButton";
 import { FiCalendar, FiArrowRight } from "react-icons/fi";
 import { motion } from "framer-motion";
 
@@ -42,17 +43,16 @@ const buttonVariants = {
 
 export function ButtonSection({ onClick }) {
   return (
-    <motion.button
-      onClick={onClick}
-      className="group flex items-center space-x-2 px-4 sm:px-6 py-2 sm:py-3 bg-[#1a1a2f] border border-[#543864] hover:border-[#FF6363] text-white font-semibold rounded-lg sm:rounded-xl transition-all duration-300 hover:bg-[#FF6363] hover:scale-105 text-sm sm:text-base"
+    <motion.div
       variants={buttonVariants}
       initial="initial"
       whileHover="hover"
       whileTap="tap"
     >
-      <span>VIEW ALL</span>
-      <FiArrowRight className="group-hover:translate-x-1 transition-transform duration-300" />
-    </motion.button>
+      <PrimaryButton onClick={onClick} icon={FiArrowRight}>
+        View all
+      </PrimaryButton>
+    </motion.div>
   );
 }
 

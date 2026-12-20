@@ -34,10 +34,9 @@ export default function CharacterCard({ character, role, va }) {
                   fill
                   className="object-cover"
                   sizes="64px"
-                  priority={true}
                 />
               ) : (
-                <div className="w-full h-full flex items-center justify-center bg-[#543864] text-white/40 text-xs">
+                <div className="w-full h-full flex items-center justify-center bg-[#543864] text-white/60 text-xs">
                   No Image
                 </div>
               )}

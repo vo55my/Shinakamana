@@ -2,23 +2,33 @@
 
 import { useState, useEffect } from "react";
 import { getAnimeGenres } from "@/lib/api";
-import { FiFilter } from "react-icons/fi";
+import { FiFilter, FiX } from "react-icons/fi";
 
-export default function ActiveFilters({ searchQuery }) {
+function FilterChip({ filterKey, label, className, onRemove }) {
+  return (
+    <button
+      type="button"
+      onClick={() => onRemove(filterKey)}
+      aria-label={`Remove ${label} filter`}
+      className={`${className} inline-flex items-center gap-2 rounded-full px-3 py-1 text-sm font-medium`}
+    >
+      <span>{label}</span>
+      <FiX aria-hidden="true" className="shrink-0" />
+    </button>
+  );
+}
+
+export default function ActiveFilters({ searchQuery, onRemoveFilter }) {
   const [genres, setGenres] = useState([]);
-  const [loading, setLoading] = useState(false);
 
   // Fetch genre data menggunakan API
   useEffect(() => {
     const fetchGenres = async () => {
-      setLoading(true);
       try {
         const response = await getAnimeGenres();
         setGenres(response.data || []);
       } catch (error) {
         console.error("Failed to fetch genres:", error);
-      } finally {
-        setLoading(false);
       }
     };
 
@@ -61,61 +71,89 @@ export default function ActiveFilters({ searchQuery }) {
       <div className="flex items-center space-x-3">
         <FiFilter className="text-[#FF6363] text-lg" />
         <div className="bg-[#1a1a2f] border border-[#543864] rounded-xl p-4 lg:max-w-4xl">
-          <div className="text-xs text-white/60 uppercase font-bold mb-2">
-            ACTIVE FILTERS
+          <div className="text-xs text-white/60 font-bold mb-2">
+            Active filters
           </div>
-          <div className="flex flex-wrap gap-2 uppercase">
+          <div className="flex flex-wrap gap-2">
             {searchQuery.q && (
-              <span className="px-3 py-1 bg-[#FF6363] text-white text-sm rounded-full font-medium">
-                Keyword: {searchQuery.q}
-              </span>
+              <FilterChip
+                filterKey="q"
+                label={`Keyword: ${searchQuery.q}`}
+                className="bg-[#FF6363] text-white"
+                onRemove={onRemoveFilter}
+              />
             )}
             {searchQuery.type && (
-              <span className="px-3 py-1 bg-[#FFBD69] text-[#0f0f1f] text-sm rounded-full font-medium">
-                Type: {searchQuery.type}
-              </span>
+              <FilterChip
+                filterKey="type"
+                label={`Type: ${searchQuery.type}`}
+                className="bg-[#FFBD69] text-white"
+                onRemove={onRemoveFilter}
+              />
             )}
             {searchQuery.status && (
-              <span className="px-3 py-1 bg-[#543864] text-white text-sm rounded-full font-medium">
-                Status: {searchQuery.status}
-              </span>
+              <FilterChip
+                filterKey="status"
+                label={`Status: ${searchQuery.status}`}
+                className="bg-[#543864] text-white"
+                onRemove={onRemoveFilter}
+              />
             )}
             {searchQuery.rating && (
-              <span className="px-3 py-1 bg-[#FF6363] text-white text-sm rounded-full font-medium">
-                Rating: {searchQuery.rating}
-              </span>
+              <FilterChip
+                filterKey="rating"
+                label={`Rating: ${searchQuery.rating}`}
+                className="bg-[#FF6363] text-white"
+                onRemove={onRemoveFilter}
+              />
             )}
             {searchQuery.order_by && (
-              <span className="px-3 py-1 bg-[#6366F1] text-white text-sm rounded-full font-medium">
-                Order by: {searchQuery.order_by}
-              </span>
+              <FilterChip
+                filterKey="order_by"
+                label={`Order by: ${searchQuery.order_by}`}
+                className="bg-[#6366F1] text-white"
+                onRemove={onRemoveFilter}
+              />
             )}
             {searchQuery.sort && (
-              <span className="px-3 py-1 bg-[#6366F1] text-white text-sm rounded-full font-medium">
-                Sort: {searchQuery.sort}
-              </span>
+              <FilterChip
+                filterKey="sort"
+                label={`Sort: ${searchQuery.sort}`}
+                className="bg-[#6366F1] text-white"
+                onRemove={onRemoveFilter}
+              />
             )}
             {genreNames.length > 0 && (
-              <div className="flex flex-wrap gap-2">
-                <span className="px-3 py-1 bg-[#10B981] text-white text-sm rounded-full font-medium">
-                  Genres: {genreNames.join(", ")}
-                </span>
-              </div>
+              <FilterChip
+                filterKey="genres"
+                label={`Genres: ${genreNames.join(", ")}`}
+                className="bg-[#10B981] text-white"
+                onRemove={onRemoveFilter}
+              />
             )}
             {excludedGenreNames.length > 0 && (
-              <span className="px-3 py-1 bg-[#EF4444] text-white text-sm rounded-full font-medium">
-                Exclude: {excludedGenreNames.join(", ")}
-              </span>
+              <FilterChip
+                filterKey="genres_exclude"
+                label={`Exclude: ${excludedGenreNames.join(", ")}`}
+                className="bg-[#EF4444] text-white"
+                onRemove={onRemoveFilter}
+              />
             )}
             {searchQuery.start_date && (
-              <span className="px-3 py-1 bg-[#543864] text-white text-sm rounded-full font-medium">
-                Start Date: {searchQuery.start_date}
-              </span>
+              <FilterChip
+                filterKey="start_date"
+                label={`Start Date: ${searchQuery.start_date}`}
+                className="bg-[#543864] text-white"
+                onRemove={onRemoveFilter}
+              />
             )}
             {searchQuery.end_date && (
-              <span className="px-3 py-1 bg-[#543864] text-white text-sm rounded-full font-medium">
-                End Date: {searchQuery.end_date}
-              </span>
+              <FilterChip
+                filterKey="end_date"
+                label={`End Date: ${searchQuery.end_date}`}
+                className="bg-[#543864] text-white"
+                onRemove={onRemoveFilter}
+              />
             )}
           </div>
         </div>

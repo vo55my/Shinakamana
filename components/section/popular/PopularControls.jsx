@@ -70,31 +70,32 @@ export default function PopularControls({
           variants={itemVariants}
         >
           {/* Dropdown Filters */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+          <div className="grid w-full min-w-0 grid-cols-3 gap-4">
             <motion.div
-              className="flex items-center space-x-3"
+              className="flex min-w-0 items-center gap-3"
               variants={itemVariants}
             >
               <FiPlay className="text-[#FFBD69] text-lg" />
               <Dropdown
-                label="TYPE"
+                label="Type"
                 options={[
                   { value: "tv", label: "TV Series" },
                   { value: "movie", label: "Movies" },
                 ]}
                 value={activeTab}
                 onChange={onTabChange}
+                widthClassName="min-w-0 flex-1"
               />
             </motion.div>
 
             <motion.div
-              className="flex items-center space-x-3"
+              className="flex min-w-0 items-center gap-3"
               variants={itemVariants}
               transition={{ delay: 0.1 }}
             >
               <FiFilter className="text-[#FF6363] text-lg" />
               <Dropdown
-                label="FILTER"
+                label="Filter"
                 options={[
                   { value: "all", label: "All Filter" },
                   { value: "bypopularity", label: "Most Popular" },
@@ -104,18 +105,19 @@ export default function PopularControls({
                 ]}
                 value={activeFilter}
                 onChange={onFilterChange}
+                widthClassName="w-full min-w-0"
               />
             </motion.div>
 
             {/* Tambahkan Dropdown Rating */}
             <motion.div
-              className="flex items-center space-x-3"
+              className="flex min-w-0 items-center justify-end gap-2"
               variants={itemVariants}
               transition={{ delay: 0.2 }}
             >
               <FiStar className="text-[#6366F1] text-lg" />
               <Dropdown
-                label="RATING"
+                label="Rating"
                 options={[
                   { value: "all", label: "All Ratings" },
                   { value: "g", label: "G - All Ages" },
@@ -127,12 +129,14 @@ export default function PopularControls({
                 ]}
                 value={activeRating}
                 onChange={onRatingChange}
+                widthClassName="w-full min-w-0"
               />
             </motion.div>
           </div>
 
           {/* Results Info */}
           <ResultInfo
+            className="shrink-0"
             startIndex={startIndex}
             endIndex={endIndex}
             totalItems={totalItems}

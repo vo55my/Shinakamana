@@ -2,10 +2,17 @@
 
 :root {
   --background: #202040;
-  --foreground: #ff6363;
+  --foreground: #ffffff;
 }
 
 @theme inline {
+  --color-night: #0f0f1f;
+  --color-midnight: #1a1a2f;
+  --color-plum: #543864;
+  --color-coral: #ff6363;
+  --color-amber: #ffbd69;
+  --color-base: #202040;
+
   --font-geologica: var(--font-geologica);
   --font-bungee: var(--font-bungee);
 }

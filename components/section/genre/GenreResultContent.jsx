@@ -4,14 +4,16 @@ import { useState, useEffect, useCallback } from "react";
 import { useSearchParams } from "next/navigation";
 import { getAnimeSearch, getAnimeGenres } from "@/lib/api";
 import { uniqueByMalId } from "@/lib/uniqueHelpers";
+import EmptyState from "@/components/state/EmptyState";
+import AnimeCard from "@/components/cards/AnimeCard";
 import Navbar from "@/components/common/Navbar";
 import Footer from "@/components/common/Footer";
 import PageHeader from "@/components/common/PageHeader";
-import SSRLoadingFallback from "@/components/common/SSRLoadingFallback";
+import Loading from "@/components/common/Loading";
 import ScrollToTopButton from "@/components/buttons/ScrollToTopButton";
 import InfoSection from "@/components/info/InfoSection";
 import GenreResultControls from "./GenreResultControls";
-import GenreResultStates from "./GenreResultStates";
+import GenreResultGrid from "./GenreResultGrid";
 import { FiTag } from "react-icons/fi";
 
 export default function GenreResultContent() {
@@ -46,22 +48,26 @@ export default function GenreResultContent() {
 
     const genreParam = searchParams.get("genres") || "";
     setGenreId(genreParam);
+    setPage(1);
   }, [isClient, searchParams]);
 
   // Fetch semua genres untuk dropdown
   useEffect(() => {
     if (!isClient) return;
 
+    let cancelled = false;
+
     async function fetchAllGenres() {
       try {
         const result = await getAnimeGenres();
         const data = result?.data ?? [];
+        if (cancelled) return;
         setAllGenres(data);
 
         // Set genre name berdasarkan ID
         if (genreId) {
           const foundGenre = data.find((g) => g.mal_id.toString() === genreId);
-          if (foundGenre) {
+          if (foundGenre && !cancelled) {
             setGenreName(foundGenre.name);
           }
         }
@@ -71,11 +77,17 @@ export default function GenreResultContent() {
     }
 
     fetchAllGenres();
+
+    return () => {
+      cancelled = true;
+    };
   }, [isClient, genreId]);
 
   // Fetch data anime berdasarkan genre
   useEffect(() => {
     if (!isClient || !genreId) return;
+
+    let cancelled = false;
 
     const fetchData = async () => {
       setLoading(true);
@@ -90,6 +102,8 @@ export default function GenreResultContent() {
         params.append("sort", "desc");
 
         const result = await getAnimeSearch(params.toString());
+        if (cancelled) return;
+
         const safeData = Array.isArray(result?.data) ? result.data : [];
         setData(safeData);
         setPagination(result?.pagination ?? null);
@@ -107,14 +121,20 @@ export default function GenreResultContent() {
           }
         }
       } catch (err) {
-        // console.error("Failed to load genre results:", err);
-        setError(err.message || "Failed to load genre results");
+        if (!cancelled) {
+          // console.error("Failed to load genre results:", err);
+          setError(err.message || "Failed to load genre results");
+        }
       } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
     };
 
     fetchData();
+
+    return () => {
+      cancelled = true;
+    };
   }, [isClient, genreId, page, genreName]);
 
   // Handle genre change dari dropdown
@@ -163,7 +183,7 @@ export default function GenreResultContent() {
 
   // Loading SSR fallback
   if (!isClient) {
-    return <SSRLoadingFallback />;
+    return <Loading />;
   }
 
   return (
@@ -196,16 +216,39 @@ export default function GenreResultContent() {
         {/* Content Section */}
         <section className="py-8 bg-[#1a1a2f]">
           <div className="container mx-auto px-4 sm:px-6">
-            <GenreResultStates
-              genreId={genreId}
-              loading={loading}
-              error={error}
-              uniqueData={uniqueData}
-              genreName={genreName}
-              pagination={pagination}
-              page={page}
-              onPageChange={setPage}
-            />
+            {!genreId ? (
+              <EmptyState
+                icon={<FiTag className="text-[#FFBD69] text-4xl mx-auto mb-4" />}
+                title="Please select a genre to browse anime."
+                description="Use the genre dropdown above to explore anime by genre."
+              />
+            ) : loading ? (
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6 animate-pulse">
+                {Array.from({ length: 10 }).map((_, index) => (
+                  <AnimeCard key={index} loading />
+                ))}
+              </div>
+            ) : error ? (
+              <EmptyState
+                icon={<FiTag className="text-[#FF6363] text-4xl mx-auto mb-4" />}
+                title="Failed to load genre results."
+                description="Please try refreshing the page or selecting a different genre."
+              />
+            ) : uniqueData.length === 0 ? (
+              <EmptyState
+                icon={<FiTag className="text-[#FFBD69] text-4xl mx-auto mb-4" />}
+                title={`No anime found in ${genreName || "the selected"} genre.`}
+                description="Try selecting a different genre or check back later for new additions."
+              />
+            ) : (
+              <GenreResultGrid
+                uniqueData={uniqueData}
+                pagination={pagination}
+                page={page}
+                onPageChange={setPage}
+                loading={loading}
+              />
+            )}
           </div>
         </section>
 
@@ -213,7 +256,7 @@ export default function GenreResultContent() {
           icon={<FiTag className="text-[#FFBD69] text-3xl mx-auto mb-4" />}
           title="GENRE BROWSING"
           description="Explore anime organized by specific genres. From action-packed adventures to heartwarming romances, discover new series that match your preferences and find your next favorite anime."
-          note="Genre data provided by Jikan API • Updated regularly"
+          note="Genre data provided by Tenrai API • Updated regularly"
         />
       </main>
 

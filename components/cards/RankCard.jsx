@@ -136,7 +136,7 @@ export default function RankCard({
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
       >
-        <div className="w-16 h-full bg-[#543864]/50 flex items-center justify-center text-white/40"></div>
+        <div className="w-16 h-full bg-[#543864]/50 flex items-center justify-center text-white/60"></div>
         <div className="w-20 sm:w-24 h-full bg-[#543864]/50" />
         <div className="p-4 flex-1 space-y-2">
           <div className="h-5 bg-[#543864]/50 rounded w-3/4"></div>
@@ -154,7 +154,7 @@ export default function RankCard({
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
       >
-        <div className="w-16 h-full bg-[#543864]/50 flex items-center justify-center text-white/40"></div>
+        <div className="w-16 h-full bg-[#543864]/50 flex items-center justify-center text-white/60"></div>
         <div className="w-20 sm:w-24 h-full bg-[#543864]/50" />
         <div className="p-4 flex-1 space-y-2">
           <div className="h-5 bg-[#543864]/50 rounded w-3/4"></div>
@@ -217,7 +217,6 @@ export default function RankCard({
               sizes="96px"
               className="object-cover"
               onError={() => setImgError(true)}
-              priority={true}
             />
 
             {/* Gradient Overlay */}
@@ -229,8 +228,8 @@ export default function RankCard({
               disabled={isPlaylistLoading}
               className={`absolute top-2 left-2 p-1.5 rounded-full backdrop-blur-sm border transition-all duration-300 ${
                 isInPlaylist
-                  ? "bg-[#FF6363] border-[#FF6363] text-white"
-                  : "bg-[#1a1a2f]/80 border-[#543864] text-[#FFBD69] hover:bg-[#FF6363] hover:border-[#FF6363] hover:text-white"
+                  ? "bg-[#FF6363] border-[#FF6363] text-[#0f0f1f]"
+                  : "bg-[#1a1a2f]/80 border-[#543864] text-[#FFBD69] hover:bg-[#FF6363] hover:border-[#FF6363] hover:text-[#0f0f1f]"
               } ${isPlaylistLoading ? "opacity-50 cursor-not-allowed" : ""}`}
               aria-label={
                 isInPlaylist ? "Remove from playlist" : "Add to playlist"
@@ -256,7 +255,7 @@ export default function RankCard({
                 animate={{ scale: 1 }}
                 transition={{ type: "spring", stiffness: 400 }}
               >
-                <div className="bg-[#FF6363] text-white text-xs px-1.5 py-0.5 rounded-full">
+                <div className="bg-[#FF6363] text-[#0f0f1f] text-xs px-1.5 py-0.5 rounded-full">
                   <FiCheck className="inline mr-1" />
                   <span className="text-xs">Saved</span>
                 </div>
@@ -267,7 +266,7 @@ export default function RankCard({
           {/* Content */}
           <div className="flex-1 p-3 sm:p-4 overflow-hidden">
             {/* Title */}
-            <h3 className="text-white font-bold text-sm sm:text-base mb-1 line-clamp-1 group-hover:text-[#FFBD69] transition-colors duration-300">
+            <h3 className="text-white/70 font-bold text-sm mb-1 line-clamp-1 group-hover:text-[#FFBD69] transition-colors duration-300">
               {title}
             </h3>
 

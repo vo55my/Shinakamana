@@ -123,21 +123,21 @@ export default function AnimeCard({ anime, loading = false }) {
   if (loading) {
     return (
       <motion.div
-        className="group bg-[#1a1a2f] border border-[#543864] rounded-xl overflow-hidden animate-pulse"
+        className="group bg-midnight border border-plum rounded-xl overflow-hidden animate-pulse"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
       >
-        <div className="aspect-[3/4] bg-[#543864]/50 relative">
-          <div className="absolute bottom-3 left-3 w-16 h-6 bg-[#543864]/70 rounded-full"></div>
-          <div className="absolute top-3 right-3 w-12 h-6 bg-[#543864]/70 rounded-full"></div>
-          <div className="absolute top-3 left-3 w-8 h-8 bg-[#543864]/70 rounded-full"></div>
+          <div className="aspect-[3/4] bg-plum/50 relative">
+          <div className="absolute bottom-3 left-3 w-16 h-6 bg-plum/70 rounded-full"></div>
+          <div className="absolute top-3 right-3 w-12 h-6 bg-plum/70 rounded-full"></div>
+          <div className="absolute top-3 left-3 w-8 h-8 bg-plum/70 rounded-full"></div>
         </div>
         <div className="p-4 space-y-3">
-          <div className="h-5 bg-[#543864]/50 rounded w-4/5"></div>
-          <div className="h-4 bg-[#543864]/50 rounded w-1/2"></div>
+          <div className="h-5 bg-plum/50 rounded w-4/5"></div>
+          <div className="h-4 bg-plum/50 rounded w-1/2"></div>
           <div className="flex justify-between">
-            <div className="h-4 bg-[#543864]/50 rounded w-12"></div>
-            <div className="h-4 bg-[#543864]/50 rounded w-12"></div>
+            <div className="h-4 bg-plum/50 rounded w-1/2"></div>
+            <div className="h-4 bg-plum/50 rounded w-12"></div>
           </div>
         </div>
       </motion.div>
@@ -148,7 +148,7 @@ export default function AnimeCard({ anime, loading = false }) {
   if (!anime) {
     return (
       <motion.div
-        className="bg-[#1a1a2f] border border-[#543864] rounded-xl p-6 text-center text-white/60 text-sm"
+        className="bg-midnight border border-plum rounded-xl p-6 text-center text-white/60 text-sm"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
       >
@@ -188,7 +188,7 @@ export default function AnimeCard({ anime, loading = false }) {
         prefetch={false}
         className="block group"
       >
-        <div className="bg-[#1a1a2f] border border-[#543864] rounded-xl overflow-hidden hover:border-[#FF6363] transition-all duration-500 hover:shadow-2xl hover:shadow-[#FF6363]/20 relative">
+        <div className="bg-midnight border border-plum rounded-xl overflow-hidden hover:border-coral transition-all duration-500 hover:shadow-2xl hover:shadow-coral/20 relative">
           {/* Image Container */}
           <div className="relative aspect-[3/4] overflow-hidden">
             <div className="relative w-full h-full">
@@ -199,23 +199,22 @@ export default function AnimeCard({ anime, loading = false }) {
                 sizes="(max-width: 768px) 160px, 240px"
                 className="object-cover"
                 onError={() => setImgError(true)}
-                priority={true}
               />
             </div>
 
             {/* Gradient Overlay */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0f0f1f] via-transparent to-transparent opacity-70"></div>
+            <div className="absolute inset-0 bg-gradient-to-t from-night via-transparent to-transparent opacity-70"></div>
 
             {/* Score Badge - Responsive positioning */}
             {score && (
-              <div className="absolute top-2 right-2 md:top-3 md:right-3 bg-[#FF6363] text-white text-xs font-bold px-2 py-1 rounded-full flex items-center space-x-1">
-                <FiStar className="text-[#FFBD69] text-xs md:text-sm" />
+              <div className="absolute top-2 right-2 md:top-3 md:right-3 bg-coral text-night text-xs font-bold px-2 py-1 rounded-full flex items-center space-x-1">
+                <FiStar className="text-amber text-xs md:text-sm" />
                 <span className="text-xs">{score}</span>
               </div>
             )}
 
             {/* Type Badge */}
-            <div className="absolute bottom-2 left-2 md:bottom-3 md:left-3 bg-[#543864]/90 backdrop-blur-sm text-white text-xs font-medium px-2 py-1 rounded">
+            <div className="absolute bottom-2 left-2 md:bottom-3 md:left-3 bg-plum/90 backdrop-blur-sm text-white text-xs font-medium px-2 py-1 rounded">
               {type}
             </div>
 
@@ -225,8 +224,8 @@ export default function AnimeCard({ anime, loading = false }) {
               disabled={isPlaylistLoading}
               className={`absolute top-2 left-2 md:top-3 md:left-3 p-1.5 md:p-2 rounded-full backdrop-blur-sm border transition-all duration-300 ${
                 isInPlaylist
-                  ? "bg-[#FF6363] border-[#FF6363] text-white"
-                  : "bg-[#1a1a2f]/80 border-[#543864] text-[#FFBD69] hover:bg-[#FF6363] hover:border-[#FF6363] hover:text-white"
+                  ? "bg-coral border-coral text-night"
+                  : "bg-midnight/80 border-plum text-amber hover:bg-coral hover:border-coral hover:text-night"
               } ${isPlaylistLoading ? "opacity-50 cursor-not-allowed" : ""}`}
               aria-label={
                 isInPlaylist ? "Remove from playlist" : "Add to playlist"
@@ -252,7 +251,7 @@ export default function AnimeCard({ anime, loading = false }) {
                 animate={{ scale: 1 }}
                 transition={{ type: "spring", stiffness: 400 }}
               >
-                <div className="bg-[#FF6363] text-white text-xs px-2 py-1 rounded-full flex items-center space-x-1">
+                <div className="bg-coral text-night text-xs px-2 py-1 rounded-full flex items-center space-x-1">
                   <FiCheck className="text-xs" />
                   <span className="text-xs">In Playlist</span>
                 </div>
@@ -264,7 +263,7 @@ export default function AnimeCard({ anime, loading = false }) {
           <div className="p-3 md:p-4">
             {/* Title */}
             <h3
-              className="text-white font-bold text-sm mb-2 md:mb-3 line-clamp-2 group-hover:text-[#FFBD69] transition-colors duration-300 leading-tight"
+              className="text-white font-bold text-sm mb-2 md:mb-3 line-clamp-2 group-hover:text-amber transition-colors duration-300 leading-tight"
               title={title}
             >
               {title}
@@ -275,21 +274,21 @@ export default function AnimeCard({ anime, loading = false }) {
               {/* Rating */}
               {rating && (
                 <div className="flex items-center space-x-1 text-white/60 text-xs font-medium">
-                  <FiInfo className="text-[#FFBD69] text-xs" />
+                  <FiInfo className="text-amber text-xs" />
                   <span>{rating}</span>
                 </div>
               )}
               <div className="flex items-center justify-between text-white/60 text-xs">
                 {/* Episodes */}
                 <div className="flex items-center space-x-1">
-                  <FiClock className="text-[#FF6363] text-xs" />
+                  <FiClock className="text-coral text-xs" />
                   <span className="text-xs">{episodes ?? "?"} EP</span>
                 </div>
 
                 {/* Members */}
                 {members && (
                   <div className="flex items-center space-x-1">
-                    <FiEye className="text-[#FFBD69] text-xs" />
+                    <FiEye className="text-amber text-xs" />
                     <span className="text-xs">
                       {(members / 1000).toFixed(0)}K
                     </span>
@@ -304,13 +303,13 @@ export default function AnimeCard({ anime, loading = false }) {
                 {genres.slice(0, 2).map((genre) => (
                   <span
                     key={genre.mal_id}
-                    className="px-1.5 py-0.5 md:px-2 md:py-1 bg-[#543864]/50 border border-[#543864] rounded text-white/70 text-xs"
+                    className="px-1.5 py-0.5 md:px-2 md:py-1 bg-plum/50 border border-plum rounded text-white/70 text-xs"
                   >
                     {genre.name}
                   </span>
                 ))}
                 {genres.length > 2 && (
-                  <span className="px-1.5 py-0.5 md:px-2 md:py-1 bg-[#543864]/30 border border-[#543864] rounded text-white/50 text-xs">
+                  <span className="px-1.5 py-0.5 md:px-2 md:py-1 bg-plum/30 border border-plum rounded text-white/60 text-xs">
                     +{genres.length - 2}
                   </span>
                 )}
@@ -319,9 +318,9 @@ export default function AnimeCard({ anime, loading = false }) {
           </div>
 
           {/* Progress Bar (Optional - for ongoing series) */}
-          <div className="absolute bottom-0 left-0 w-full h-0.5 md:h-1 bg-[#543864]">
+          <div className="absolute bottom-0 left-0 w-full h-0.5 md:h-1 bg-plum">
             <motion.div
-              className="h-full bg-gradient-to-r from-[#FF6363] to-[#FFBD69]"
+              className="h-full bg-gradient-to-r from-coral to-amber"
               initial={{ width: 0 }}
               animate={{ width: episodes ? "100%" : "0%" }}
               transition={{ duration: 0.8, ease: "easeOut" }}

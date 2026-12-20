@@ -35,7 +35,7 @@ export default function InfoSection({ icon, title, description, note }) {
 
           <p className="text-white/70 mb-6">{description}</p>
 
-          {note && <div className="text-white/40 text-sm">{note}</div>}
+          {note && <div className="text-white/60 text-sm">{note}</div>}
         </div>
       </div>
     </motion.section>

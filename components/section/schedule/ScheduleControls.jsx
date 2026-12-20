@@ -69,7 +69,7 @@ export default function ScheduleControls({
             <div className="flex items-center space-x-3">
               <FiTv className="text-[#FF6363] text-lg" />
               <Dropdown
-                label="SELECT DAY"
+                label="Select Day"
                 options={[
                   { value: "monday", label: "Monday" },
                   { value: "tuesday", label: "Tuesday" },

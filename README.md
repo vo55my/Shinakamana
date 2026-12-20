@@ -14,9 +14,9 @@ Shinakamana adalah aplikasi web untuk mencari dan menjelajahi informasi anime. A
 - **Popular** — telusuri anime populer dengan filter tipe, kategori, dan rating.
 - **Jadwal** — lihat anime berdasarkan hari penayangan.
 - **Genre** — pilih genre dan lihat daftar anime terkait.
-- **Detail anime** — baca sinopsis dan informasi, jelajahi karakter, episode, rekomendasi, serta relasi judul.
+- **Detail anime** — baca sinopsis dan informasi, tonton trailer yang tersedia, serta jelajahi karakter, episode, dan relasi judul.
 - **Detail karakter** — lihat informasi karakter, anime yang menampilkan karakter tersebut, dan pengisi suara.
-- **Playlist** — simpan anime untuk dilihat kembali. Data disimpan di browser menggunakan IndexedDB dengan localStorage sebagai penyimpanan alternatif; playlist dibatasi hingga 200 item.
+- **Playlist** — simpan anime untuk dilihat kembali. Data disimpan di browser menggunakan IndexedDB dengan localStorage sebagai penyimpanan cadangan; playlist dibatasi hingga 200 item dan urutan ditentukan oleh waktu penambahan.
 - **Antarmuka responsif** — navigasi dan grid menyesuaikan ukuran layar, dengan animasi dan notifikasi toast.
 - **Manifest PWA** — aplikasi menyediakan web app manifest untuk metadata instalasi.
 
@@ -86,5 +86,5 @@ Tidak ada variabel environment wajib yang dikonfigurasi di project saat ini.
 ## 📝 Catatan
 
 - Data katalog dan detail memerlukan koneksi ke Tenrai API; ketersediaan serta kelengkapan data bergantung pada layanan tersebut.
-- Playlist tersimpan di browser/perangkat pengguna, bukan akun cloud, sehingga tidak otomatis tersinkron antarperangkat.
-- Project ini berfokus pada anime dan karakter; tidak ada fitur katalog manga yang diimplementasikan.
+- Playlist tersimpan di browser/perangkat pengguna, bukan akun cloud, sehingga tidak otomatis tersinkron antarperangkat atau antar-tab.
+- Project ini berfokus pada anime dan karakter; tidak ada fitur katalog manga yang diimplementasikan. Endpoint rekomendasi tersedia tetapi belum ditampilkan di UI. Tautan trailer YouTube ditampilkan bila respons API menyediakan ID trailer publik yang valid.

@@ -9,7 +9,7 @@ import Navbar from "@/components/common/Navbar";
 import Footer from "@/components/common/Footer";
 import PageHeader from "@/components/common/PageHeader";
 import ScrollToTopButton from "@/components/buttons/ScrollToTopButton";
-import SSRLoadingFallback from "@/components/common/SSRLoadingFallback";
+import Loading from "@/components/common/Loading";
 import InfoSection from "@/components/info/InfoSection";
 import SeasonResultControls from "./SeasonResultControls";
 import SeasonResultStates from "./SeasonResultStates";
@@ -150,7 +150,7 @@ export default function SeasonResultContent() {
 
   // SSR fallback (hindari hydration mismatch)
   if (!isClient) {
-    return <SSRLoadingFallback />;
+    return <Loading />;
   }
 
   if (!params.year || !params.season) {
@@ -232,7 +232,7 @@ export default function SeasonResultContent() {
           icon={<FiCalendar className="text-[#FFBD69] text-3xl mx-auto mb-4" />}
           title="SEASONAL ANIME"
           description="Anime seasons are typically divided into four quarters: Winter (January-March), Spring (April-June), Summer (July-September), and Fall (October-December). Stay updated with the latest seasonal releases."
-          note="Seasonal data provided by Jikan API • Updated regularly"
+          note="Seasonal data provided by Tenrai API • Updated regularly"
         />
       </main>
 

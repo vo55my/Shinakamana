@@ -1,22 +1,40 @@
-"use client";
+import SeasonResultPage from "@/components/pages/SeasonResultPage";
 
-import { Suspense } from "react";
-import ResultLoading from "@/components/common/ResultLoading";
-import SeasonResultContent from "@/components/section/season/SeasonResultContent";
-import { FiPlay } from "react-icons/fi";
+const fallbackTitle = "Season Results - Shinakamana";
+const fallbackDescription = "Explore anime from a selected season and year.";
 
-// Komponen utama dengan Suspense boundary
-export default function SeasonResultPage() {
-  return (
-    <Suspense
-      fallback={
-        <ResultLoading
-          title="SEASON RESULTS"
-          icon={<FiPlay className="text-[#FF6363] text-3xl sm:text-4xl md:text-5xl" />}
-        />
-      }
-    >
-      <SeasonResultContent />
-    </Suspense>
+export async function generateMetadata({ searchParams }) {
+  const params = await searchParams;
+  const season = typeof params.season === "string" ? params.season : "";
+  const year = typeof params.year === "string" ? params.year : "";
+  const isValidSeason = ["winter", "spring", "summer", "fall"].includes(
+    season.toLowerCase(),
   );
+  const isValidYear = /^\d{4}$/.test(year);
+  const seasonLabel = season
+    ? `${season.charAt(0).toUpperCase()}${season.slice(1).toLowerCase()}`
+    : "";
+  const title =
+    isValidSeason && isValidYear
+      ? `${seasonLabel} ${year} Anime - Shinakamana`
+      : fallbackTitle;
+  const description =
+    isValidSeason && isValidYear
+      ? `Browse anime from the ${seasonLabel} ${year} season.`
+      : fallbackDescription;
+
+  return {
+    title,
+    description,
+    openGraph: {
+      title,
+      description,
+      type: "website",
+      locale: "en_US",
+    },
+  };
+}
+
+export default function SeasonResultRoute() {
+  return <SeasonResultPage />;
 }

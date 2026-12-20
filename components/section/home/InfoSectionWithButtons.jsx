@@ -17,7 +17,7 @@ export function InfoButtons({ onClick, description }) {
   return (
     <motion.button
       onClick={onClick}
-      className="bg-[#FF6363] hover:bg-[#FF6363]/90 text-white font-bold px-6 sm:px-8 py-3 sm:py-4 rounded-lg sm:rounded-xl transition-all duration-300 hover:scale-105 border-2 border-[#FFBD69] shadow-lg hover:shadow-[#FF6363]/25 text-sm sm:text-base"
+      className="bg-[#FF6363] hover:bg-[#FF6363]/90 text-[#0f0f1f] font-bold px-6 sm:px-8 py-3 sm:py-4 rounded-lg sm:rounded-xl transition-all duration-300 hover:scale-105 border-2 border-[#FFBD69] shadow-lg hover:shadow-[#FF6363]/25 text-sm sm:text-base"
       variants={buttonVariants}
       initial="initial"
       whileHover="hover"
@@ -40,8 +40,8 @@ export default function InfoSectionWithButtons({ onSearch, onSchedule }) {
       description="Dive into the world of anime with detailed information, character profiles, episode guides, and much more."
       note={
         <div className="flex flex-row gap-3 sm:gap-4 justify-center mt-6">
-          <InfoButtons onClick={onSearch} description="SEARCH ANIME" />
-          <InfoButtons onClick={onSchedule} description="VIEW SCHEDULE" />
+          <InfoButtons onClick={onSearch} description="Search anime" />
+          <InfoButtons onClick={onSchedule} description="View schedule" />
         </div>
       }
     />

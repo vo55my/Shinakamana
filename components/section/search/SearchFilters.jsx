@@ -84,7 +84,7 @@ export default function SearchFilters({
           <div className="bg-[#1a1a2f] border border-[#543864] rounded-2xl p-6">
             <div className="flex items-center space-x-3 mb-6">
               <FiFilter className="text-[#FF6363] text-xl" />
-              <h3 className="text-white font-bold text-lg">FILTERS</h3>
+              <h3 className="text-white font-bold text-lg">Filters</h3>
             </div>
 
             <div className="space-y-6">
@@ -93,7 +93,7 @@ export default function SearchFilters({
                 <div className="flex items-center space-x-3">
                   <FiPlay className="text-[#FFBD69] text-lg" />
                   <Dropdown
-                    label="TYPE"
+                    label="Type"
                     options={[
                       { value: "", label: "All Types" },
                       { value: "tv", label: "TV Series" },
@@ -110,7 +110,7 @@ export default function SearchFilters({
                 <div className="flex items-center space-x-3">
                   <FiCalendar className="text-[#FFBD69] text-lg" />
                   <Dropdown
-                    label="STATUS"
+                    label="Status"
                     options={[
                       { value: "", label: "All Status" },
                       { value: "airing", label: "Currently Airing" },
@@ -127,7 +127,7 @@ export default function SearchFilters({
               <div className="flex items-center space-x-3">
                 <FiStar className="text-[#FFBD69] text-lg" />
                 <Dropdown
-                  label="RATING"
+                  label="Rating"
                   options={[
                     { value: "", label: "All Ratings" },
                     { value: "g", label: "G - All Ages" },
@@ -150,7 +150,7 @@ export default function SearchFilters({
                 <div className="flex items-center space-x-3">
                   <TbSortAscending2Filled className="text-[#FFBD69] text-lg" />
                   <Dropdown
-                    label="ORDER BY"
+                    label="Order by"
                     options={[
                       { value: "", label: "Default" },
                       { value: "title", label: "Title" },
@@ -170,7 +170,7 @@ export default function SearchFilters({
                 <div className="flex items-center space-x-3">
                   <FaSortAlphaDown className="text-[#FFBD69] text-lg" />
                   <Dropdown
-                    label="SORT"
+                    label="Sort"
                     options={[
                       { value: "", label: "Default" },
                       { value: "desc", label: "Descending" },
@@ -187,7 +187,7 @@ export default function SearchFilters({
                 <div className="flex items-center space-x-3">
                   <FiTag className="text-[#FFBD69] text-lg" />
                   <MultiSelectDropdown
-                    label="INCLUDE GENRES"
+                    label="Include genres"
                     options={genres.map((g) => ({
                       value: g.mal_id?.toString() ?? "",
                       label: g.name ?? "Unknown",
@@ -203,7 +203,7 @@ export default function SearchFilters({
                 <div className="flex items-center space-x-3">
                   <FiTag className="text-[#FFBD69] text-lg" />
                   <MultiSelectDropdown
-                    label="EXCLUDE GENRES"
+                    label="Exclude genres"
                     options={genres.map((g) => ({
                       value: g.mal_id?.toString() ?? "",
                       label: g.name ?? "Unknown",
@@ -220,7 +220,7 @@ export default function SearchFilters({
               {/* Date Filters Row */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="flex flex-col space-y-2">
-                  <label className="text-white/70 text-sm font-medium uppercase">
+                  <label className="text-white/70 text-sm font-medium">
                     Start Date
                   </label>
                   <input
@@ -231,7 +231,7 @@ export default function SearchFilters({
                   />
                 </div>
                 <div className="flex flex-col space-y-2">
-                  <label className="text-white/70 text-sm font-medium uppercase">
+                  <label className="text-white/70 text-sm font-medium">
                     End Date
                   </label>
                   <input

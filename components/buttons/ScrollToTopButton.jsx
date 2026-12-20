@@ -8,7 +8,7 @@ export default function ScrollToTopButton({ show, onClick }) {
       {show && (
         <motion.button
           onClick={onClick}
-          className="fixed bottom-6 right-6 bg-gradient-to-r from-[#FF6363] to-[#FFBD69] text-[#0f0f1f] p-3 rounded-xl shadow-2xl hover:scale-110 transition-all duration-300 z-50"
+          className="fixed bottom-24 right-6 z-50 rounded-xl bg-gradient-to-r from-[#FF6363] to-[#FFBD69] p-3 text-[#0f0f1f] shadow-2xl transition-all duration-300 hover:scale-110 lg:bottom-6"
           aria-label="Scroll to top"
           initial={{
             opacity: 0,

@@ -64,7 +64,7 @@ export default function PlaylistGrid({
               {/* Delete Button Overlay */}
               <motion.button
                 onClick={() => onDeleteAnime(anime)}
-                className="absolute top-12 right-3 z-10 p-2 bg-[#FF6363] text-white rounded-full shadow-lg"
+                className="absolute top-12 right-3 z-10 p-2 bg-[#FF6363] text-[#0f0f1f] rounded-full shadow-lg"
                 variants={deleteButtonVariants}
                 whileHover="hover"
                 whileTap={{ scale: 0.9 }}

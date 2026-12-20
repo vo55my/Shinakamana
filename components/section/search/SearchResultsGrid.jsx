@@ -23,7 +23,9 @@ export default function SearchResultsGrid({
     searchQuery.genres ||
     searchQuery.genres_exclude ||
     searchQuery.start_date ||
-    searchQuery.end_date;
+    searchQuery.end_date ||
+    searchQuery.order_by ||
+    searchQuery.sort;
 
   // Kondisi awal tanpa parameter
   if (!hasSearchParams) {

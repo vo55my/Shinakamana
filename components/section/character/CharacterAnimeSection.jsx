@@ -95,10 +95,9 @@ export default function CharacterAnimeSection({ animeography }) {
                             width={64}
                             height={80}
                             className="object-cover group-hover:scale-110 transition-transform duration-300"
-                            priority={true}
                           />
                         ) : (
-                          <div className="w-16 h-20 flex items-center justify-center bg-[#543864] text-white/40 text-xs">
+                          <div className="w-16 h-20 flex items-center justify-center bg-[#543864] text-white/60 text-xs">
                             No Image
                           </div>
                         )}

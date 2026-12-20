@@ -52,7 +52,7 @@ export default function SectionHeader({ icon, title, subtitle, color }) {
         </motion.h2>
         {subtitle && (
           <motion.p
-            className="text-white/70 mt-1 sm:mt-2 text-sm sm:text-base"
+            className="text-white/70 mt-1 sm:mt-2 text-sm"
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}

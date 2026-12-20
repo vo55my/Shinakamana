@@ -104,15 +104,15 @@ export default function MultiSelectDropdown({
   if (!mounted) {
     return (
       <div className="w-full">
-        <label className="block text-white/70 text-sm font-medium uppercase mb-2">
+        <label className="block text-white/70 text-sm font-medium mb-2">
           {label}
         </label>
         <button
           disabled
           className="w-full px-4 py-3 bg-[#1a1a2f] border border-[#543864] text-white rounded-xl flex items-center justify-between"
         >
-          <span className="text-white/50">{placeholder}</span>
-          <FiChevronDown className="text-white/50" size={16} />
+          <span className="text-white/60">{placeholder}</span>
+          <FiChevronDown className="text-white/60" size={16} />
         </button>
       </div>
     );
@@ -125,7 +125,7 @@ export default function MultiSelectDropdown({
       initial={false}
       animate={isOpen ? "open" : "closed"}
     >
-      <label className="block text-white/70 text-sm font-medium uppercase mb-2">
+      <label className="block text-white/70 text-sm font-medium mb-2">
         {label}
       </label>
 
@@ -183,7 +183,7 @@ export default function MultiSelectDropdown({
           <div className="flex items-center space-x-2 ml-2">
             {selectedValues.length > 0 && (
               <FiX
-                className="text-white/50 hover:text-[#FF6363] transition-colors duration-300"
+                className="text-white/60 hover:text-[#FF6363] transition-colors duration-300"
                 onClick={clearAll}
                 size={16}
               />
@@ -214,7 +214,7 @@ export default function MultiSelectDropdown({
               {/* Dropdown Header */}
               <div className="px-4 py-3 border-b border-[#543864]">
                 <div className="flex justify-between items-center">
-                  <span className="text-white font-bold text-sm tracking-wide uppercase">
+                  <span className="text-white font-bold text-sm tracking-wide">
                     {label}
                   </span>
                   {selectedValues.length > 0 && (
@@ -280,7 +280,7 @@ export default function MultiSelectDropdown({
               {/* Dropdown Footer */}
               <div className="px-4 py-2 border-t border-[#543864]">
                 <div className="text-center">
-                  <span className="text-white/40 text-xs">
+                  <span className="text-white/60 text-xs">
                     {selectedValues.length} of {options.length} selected
                   </span>
                 </div>

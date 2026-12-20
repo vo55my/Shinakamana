@@ -3,7 +3,7 @@ export default function manifest() {
     name: "Shinakamana",
     short_name: "Shinakamana",
     description:
-      "Temukan anime favoritmu dan nikmati rekomendasi terbaik dari kami!",
+      "Discover and explore anime.",
     start_url: "/",
     theme_color: "#202040",
     background_color: "#202040",

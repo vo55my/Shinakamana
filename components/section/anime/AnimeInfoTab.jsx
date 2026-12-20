@@ -52,6 +52,20 @@ const streamingButtonVariants = {
   tap: { scale: 0.95 },
 };
 
+const YOUTUBE_ID_PATTERN = /^[A-Za-z0-9_-]{11}$/;
+
+function getTrailerUrl(trailer) {
+  if (
+    typeof trailer?.youtube_id !== "string" ||
+    !YOUTUBE_ID_PATTERN.test(trailer.youtube_id) ||
+    trailer.privacy_status === "private"
+  ) {
+    return null;
+  }
+
+  return `https://www.youtube.com/watch?v=${trailer.youtube_id}`;
+}
+
 export default function AnimeInfoTab({
   anime,
   relations,
@@ -59,6 +73,8 @@ export default function AnimeInfoTab({
   isPlaylistLoading,
   onAddToPlaylist,
 }) {
+  const trailerUrl = getTrailerUrl(anime?.trailer);
+
   return (
     <motion.section
       className="py-12"
@@ -87,32 +103,35 @@ export default function AnimeInfoTab({
                     priority={true}
                   />
                 ) : (
-                  <div className="w-full h-full flex items-center justify-center bg-[#543864]/50 text-white/40">
+                  <div className="w-full h-full flex items-center justify-center bg-[#543864]/50 text-white/60">
                     No Image
                   </div>
                 )}
               </div>
 
               {/* Trailer */}
-              {/* {anime.trailer?.embed_url && (
-                <div className="aspect-video w-full rounded-xl overflow-hidden border border-[#543864]">
-                  <iframe
-                    src={anime.trailer.embed_url}
-                    title={`${anime.title} - Trailer`}
-                    className="w-full h-full"
-                    allowFullScreen
-                  />
-                </div>
-              )} */}
+              {trailerUrl && (
+                <a
+                  href={trailerUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  aria-label={`Watch ${anime.title || "anime"} trailer on YouTube`}
+                  className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-amber bg-coral px-4 py-3 font-semibold text-night transition-colors hover:bg-[#ff5252] focus:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2 focus-visible:ring-offset-night"
+                >
+                  <FiPlay aria-hidden="true" />
+                  <span>Watch trailer</span>
+                </a>
+              )}
 
               {/* Add to Playlist Button */}
               <div className="flex justify-center mt-4">
                 <button
                   onClick={onAddToPlaylist}
                   disabled={isPlaylistLoading}
-                  className={`flex items-center space-x-2 px-6 py-3 rounded-xl font-bold transition-all duration-300 ${
+                  className={`flex items-center w-full justify-center space-x-2 px-6 py-3 rounded-xl font-bold transition-all duration-300 ${
                     isInPlaylist
-                      ? "bg-[#FF6363] text-white hover:bg-[#ff5252]"
+                      ? "bg-[#FF6363] text-[#0f0f1f] hover:bg-[#ff5252]"
                       : "bg-[#543864] text-white hover:bg-[#4a3157]"
                   } ${
                     isPlaylistLoading
@@ -138,7 +157,7 @@ export default function AnimeInfoTab({
                         className="flex items-center space-x-2"
                       >
                         <FiCheck className="text-lg" />
-                        <span>In Playlist</span>
+                        <span>In playlist</span>
                       </motion.div>
                     ) : (
                       <motion.div
@@ -149,7 +168,7 @@ export default function AnimeInfoTab({
                         className="flex items-center space-x-2"
                       >
                         <FiPlus className="text-lg" />
-                        <span>Add to Playlist</span>
+                        <span>Add to playlist</span>
                       </motion.div>
                     )}
                   </AnimatePresence>
@@ -225,7 +244,7 @@ export default function AnimeInfoTab({
             >
               {/* Basic Info */}
               <div className="space-y-3">
-                <h4 className="text-[#FFBD69] font-bold text-lg">BASIC INFO</h4>
+                <h4 className="text-[#FFBD69] font-bold text-lg">Basic info</h4>
                 <InfoRow label="Type" value={anime.type} index={0} />
                 <InfoRow label="Source" value={anime.source} index={1} />
                 <InfoRow label="Status" value={anime.status} index={2} />
@@ -235,7 +254,7 @@ export default function AnimeInfoTab({
 
               {/* Broadcast Info */}
               <div className="space-y-3">
-                <h4 className="text-[#FFBD69] font-bold text-lg">BROADCAST</h4>
+                <h4 className="text-[#FFBD69] font-bold text-lg">Broadcast</h4>
                 <InfoRow label="Aired" value={anime.aired?.string} index={5} />
                 <InfoRow
                   label="Broadcast"
@@ -248,7 +267,7 @@ export default function AnimeInfoTab({
 
               {/* Production */}
               <div className="space-y-3">
-                <h4 className="text-[#FFBD69] font-bold text-lg">PRODUCTION</h4>
+                <h4 className="text-[#FFBD69] font-bold text-lg">Production</h4>
                 <InfoRow
                   label="Studios"
                   value={anime.studios?.map((s) => s.name).join(", ")}

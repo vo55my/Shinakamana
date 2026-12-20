@@ -66,7 +66,7 @@ export default function Search({ onSearch, initialValue = "" }) {
       {/* Search Button - Right */}
       <motion.button
         type="submit"
-        className="absolute right-3 flex items-center justify-center w-8 h-8 bg-gradient-to-r from-[#FF6363] to-[#FFBD69] text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-[#FF6363] focus:ring-offset-2 focus:ring-offset-[#1a1a2f]"
+        className="absolute right-3 flex items-center justify-center w-8 h-8 bg-gradient-to-r from-[#FF6363] to-[#FFBD69] text-[#0f0f1f] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#FF6363] focus:ring-offset-2 focus:ring-offset-[#1a1a2f]"
         aria-label="Search"
         variants={buttonVariants}
         whileHover="hover"

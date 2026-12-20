@@ -4,7 +4,13 @@ import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FiChevronDown, FiCheck } from "react-icons/fi";
 
-export default function Dropdown({ label, options = [], value, onChange }) {
+export default function Dropdown({
+  label,
+  options = [],
+  value,
+  onChange,
+  widthClassName = "w-full sm:w-60",
+}) {
   const [open, setOpen] = useState(false);
   const dropdownRef = useRef(null);
   const [mounted, setMounted] = useState(false);
@@ -75,7 +81,7 @@ export default function Dropdown({ label, options = [], value, onChange }) {
   // SSR-safe fallback
   if (!mounted) {
     return (
-      <div className="relative w-full sm:w-64">
+      <div className={`relative ${widthClassName}`}>
         <button
           disabled
           className="w-full flex items-center justify-between px-4 py-3 bg-[#1a1a2f] border border-[#543864] text-white/80 rounded-xl font-medium"
@@ -90,7 +96,7 @@ export default function Dropdown({ label, options = [], value, onChange }) {
   return (
     <motion.div
       ref={dropdownRef}
-      className="relative w-full sm:w-60"
+      className={`relative ${widthClassName}`}
       initial={false}
       animate={open ? "open" : "closed"}
     >
@@ -133,7 +139,7 @@ export default function Dropdown({ label, options = [], value, onChange }) {
           >
             {/* Dropdown Header */}
             <div className="px-4 py-3 border-b border-[#543864]">
-              <span className="text-white font-bold text-sm tracking-wide uppercase">
+              <span className="text-white font-bold text-sm tracking-wide">
                 {label}
               </span>
             </div>
@@ -170,7 +176,7 @@ export default function Dropdown({ label, options = [], value, onChange }) {
             {/* Dropdown Footer */}
             <div className="px-4 py-2 border-t border-[#543864]">
               <div className="text-center">
-                <span className="text-white/40 text-xs">
+                <span className="text-white/60 text-xs">
                   {options.length} options
                 </span>
               </div>

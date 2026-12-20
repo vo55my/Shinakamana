@@ -34,7 +34,7 @@ export default function CharacterDetailHeader({ character }) {
             className="flex items-center space-x-2 px-4 py-2 bg-[#1a1a2f] border border-[#543864] hover:border-[#FF6363] text-white rounded-xl transition-all duration-300"
           >
             <FiArrowLeft size={18} />
-            <span className="font-semibold">BACK</span>
+            <span className="font-semibold">Back</span>
           </button>
 
           <div className="flex-1">

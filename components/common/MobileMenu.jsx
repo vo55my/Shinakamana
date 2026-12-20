@@ -1,5 +1,8 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import { usePathname } from "next/navigation";
 import {
   FiStar,
   FiSearch,
@@ -7,174 +10,73 @@ import {
   FiTrendingUp,
   FiPlay,
   FiTag,
-  FiX,
+  FiHome,
 } from "react-icons/fi";
 
-export default function MobileMenu({ isOpen, setIsOpen }) {
-  const menuItems = [
-    {
-      href: "/season",
-      label: "SEASON",
-      icon: FiStar,
-      color: "from-[#FFBD69] to-[#FF6363]",
-    },
-    {
-      href: "/popular",
-      label: "POPULAR",
-      icon: FiTrendingUp,
-      color: "from-[#FF6363] to-[#FFBD69]",
-    },
-    {
-      href: "/schedule",
-      label: "SCHEDULE",
-      icon: FiCalendar,
-      color: "from-[#FFBD69] to-[#543864]",
-    },
-    {
-      href: "/genre",
-      label: "GENRE",
-      icon: FiTag,
-      color: "from-[#FF6363] to-[#543864]",
-    },
-    {
-      href: "/search",
-      label: "SEARCH",
-      icon: FiSearch,
-      color: "from-[#543864] to-[#FF6363]",
-    },
-  ];
+const menuItems = [
+  { href: "/", label: "Home", icon: FiHome },
+  { href: "/season", label: "Season", icon: FiStar },
+  { href: "/popular", label: "Popular", icon: FiTrendingUp },
+  { href: "/schedule", label: "Schedule", icon: FiCalendar },
+  { href: "/genre", label: "Genre", icon: FiTag },
+  { href: "/search", label: "Search", icon: FiSearch },
+  { href: "/playlist", label: "Playlist", icon: FiPlay },
+];
 
-  const handleLinkClick = () => {
-    setIsOpen(false);
-  };
+export default function MobileMenu() {
+  const pathname = usePathname();
+  const [tooltipHref, setTooltipHref] = useState(null);
+  const tooltipTimerRef = useRef(null);
 
-  // Animation variants
-  const menuVariants = {
-    closed: {
-      x: "100%",
-      transition: {
-        type: "spring",
-        stiffness: 400,
-        damping: 40,
-        duration: 0.3,
-      },
-    },
-    open: {
-      x: 0,
-      transition: {
-        type: "spring",
-        stiffness: 400,
-        damping: 40,
-        duration: 0.5,
-      },
-    },
-  };
+  useEffect(() => {
+    return () => window.clearTimeout(tooltipTimerRef.current);
+  }, []);
 
-  const overlayVariants = {
-    closed: {
-      opacity: 0,
-      transition: {
-        duration: 0.2,
-      },
-    },
-    open: {
-      opacity: 1,
-      transition: {
-        duration: 0.3,
-      },
-    },
+  const handleNavigationClick = (href) => {
+    setTooltipHref(href);
+    window.clearTimeout(tooltipTimerRef.current);
+    tooltipTimerRef.current = window.setTimeout(() => {
+      setTooltipHref(null);
+    }, 1000);
   };
 
   return (
-    <>
-      {/* Mobile Menu */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            className="fixed top-0 right-0 h-full w-64 bg-[#0f0f1f] border-l border-[#FF6363]/30 z-60 md:hidden"
-            variants={menuVariants}
-            initial="closed"
-            animate="open"
-            exit="closed"
+    <nav
+      aria-label="Mobile navigation"
+      className="fixed bottom-4 left-1/2 z-50 flex w-[calc(100vw-1rem)] max-w-[26rem] -translate-x-1/2 items-center gap-0.5 rounded-2xl border border-plum/80 bg-night/95 p-1.5 shadow-2xl shadow-black/40 backdrop-blur-xl sm:w-auto sm:gap-1 sm:p-2 lg:hidden"
+    >
+      {menuItems.map((item) => {
+        const Icon = item.icon;
+        const isActive =
+          pathname === item.href || pathname?.startsWith(`${item.href}/`);
+
+        return (
+          <Link
+            key={item.href}
+            href={item.href}
+            prefetch={false}
+            aria-label={item.label}
+            aria-current={isActive ? "page" : undefined}
+            onClick={() => handleNavigationClick(item.href)}
+            className={`group relative flex h-10 min-w-0 flex-1 items-center justify-center rounded-xl transition-colors duration-200 motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral sm:h-11 sm:w-11 sm:flex-none ${
+              isActive
+                ? "bg-coral/15 text-amber ring-1 ring-coral/50"
+                : "text-white/70 hover:bg-midnight hover:text-white"
+            }`}
           >
-            {/* Mobile Header */}
-            <div className="flex justify-between items-center px-4 py-4 border-b border-[#543864] bg-[#0f0f1f]">
-              <Link
-                href="/"
-                onClick={handleLinkClick}
-                className="flex items-center space-x-2"
-              >
-                <span className="font-bungee text-lg font-bold text-white tracking-wide">
-                  SHINAKAMANA
-                </span>
-              </Link>
-              <button
-                onClick={() => setIsOpen(false)}
-                className="p-2 rounded-lg bg-[#1a1a2f] border border-[#543864] hover:border-[#FF6363] transition-colors duration-300"
-                aria-label="Close menu"
-              >
-                <FiX className="text-[#FFBD69] hover:text-[#FF6363] transition-colors duration-300" />
-              </button>
-            </div>
-
-            {/* Mobile Menu Items */}
-            <div className="p-6 space-y-2">
-              {menuItems.map((item) => (
-                <div key={item.href}>
-                  <Link
-                    href={item.href}
-                    prefetch={false}
-                    onClick={handleLinkClick}
-                    className="group flex items-center space-x-4 p-4 rounded-xl bg-[#1a1a2f] border border-[#543864] hover:border-[#FF6363] transition-all duration-300"
-                  >
-                    <div
-                      className={`p-3 rounded-lg bg-gradient-to-r ${item.color} shadow-lg`}
-                    >
-                      <item.icon className="text-white text-lg" />
-                    </div>
-                    <div>
-                      <div className="text-white font-bold text-md tracking-wide group-hover:text-[#FFBD69] transition-colors duration-300">
-                        {item.label}
-                      </div>
-                      <div className="text-white/60 text-xs tracking-wide">
-                        Explore {item.label.toLowerCase()} anime
-                      </div>
-                    </div>
-                  </Link>
-                </div>
-              ))}
-
-              {/* Mobile Playlist Button */}
-              <div className="pt-4">
-                <Link
-                  href="/playlist"
-                  prefetch={false}
-                  onClick={handleLinkClick}
-                  className="group flex items-center justify-center space-x-2 p-3 rounded-lg bg-[#FF6363] hover:bg-[#FF6363]/90 text-white font-semibold transition-all duration-300 border-2 border-[#FFBD69]"
-                >
-                  <FiPlay className="text-sm" />
-                  <span className="text-sm">My Playlist</span>
-                </Link>
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Overlay */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            className="fixed inset-0 bg-black/50 z-55 md:hidden"
-            onClick={() => setIsOpen(false)}
-            aria-hidden="true"
-            variants={overlayVariants}
-            initial="closed"
-            animate="open"
-            exit="closed"
-          />
-        )}
-      </AnimatePresence>
-    </>
+            <Icon size={20} aria-hidden="true" />
+            <span
+              className={`pointer-events-none absolute bottom-[calc(100%+0.65rem)] left-1/2 -translate-x-1/2 whitespace-nowrap rounded-lg border border-plum bg-midnight px-3 py-1.5 text-xs font-semibold text-white shadow-lg transition-opacity duration-200 motion-reduce:transition-none ${
+                tooltipHref === item.href
+                  ? "opacity-100"
+                  : "opacity-0 group-focus-visible:opacity-100"
+              }`}
+            >
+              {item.label}
+            </span>
+          </Link>
+        );
+      })}
+    </nav>
   );
 }

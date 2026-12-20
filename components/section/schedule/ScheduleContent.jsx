@@ -1,6 +1,7 @@
 "use client";
 
 import { uniqueByMalId } from "@/lib/uniqueHelpers";
+import { filterByBroadcast } from "@/lib/broadcastHelpers";
 import AnimeCard from "@/components/cards/AnimeCard";
 import Pagination from "@/components/common/Pagination";
 import EmptyState from "@/components/state/EmptyState";
@@ -16,15 +17,6 @@ const dayMap = {
   friday: "Friday",
   saturday: "Saturday",
   sunday: "Sunday",
-};
-
-const filterByBroadcast = (animeList) => {
-  if (!Array.isArray(animeList)) return [];
-  return animeList.filter(
-    (anime) =>
-      anime.broadcast?.string &&
-      anime.broadcast.string.toLowerCase() !== "unknown"
-  );
 };
 
 // Variants untuk animasi

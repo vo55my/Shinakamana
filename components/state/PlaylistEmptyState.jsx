@@ -4,6 +4,7 @@ import Link from "next/link";
 import EmptyState from "@/components/state/EmptyState";
 import { motion } from "framer-motion";
 import { FiFolder, FiPlay, FiStar } from "react-icons/fi";
+import PrimaryButton from "@/components/buttons/PrimaryButton";
 
 export default function PlaylistEmptyState() {
   const buttonVariants = {
@@ -48,13 +49,9 @@ export default function PlaylistEmptyState() {
             whileHover="hover"
             whileTap="tap"
           >
-            <Link
-              href="/genre"
-              className="inline-flex items-center space-x-2 px-6 py-3 bg-[#FF6363] text-white rounded-lg hover:bg-[#ff5252] transition-colors duration-300"
-            >
-              <FiPlay className="text-sm" />
-              <span>Browse Genres</span>
-            </Link>
+            <PrimaryButton href="/genre" icon={FiPlay}>
+              Browse genres
+            </PrimaryButton>
           </motion.div>
 
           <motion.div
@@ -64,13 +61,16 @@ export default function PlaylistEmptyState() {
             whileHover="hover"
             whileTap="tap"
           >
-            <Link
+            <PrimaryButton href="/season" icon={FiStar}>
+              Explore anime
+            </PrimaryButton>
+            {/* <Link
               href="/season"
               className="inline-flex items-center space-x-2 px-6 py-3 bg-[#543864] text-white rounded-lg hover:bg-[#4a3157] transition-colors duration-300"
             >
               <FiStar className="text-sm" />
-              <span>Explore Anime</span>
-            </Link>
+              <span>Explore anime</span>
+            </Link> */}
           </motion.div>
         </div>
       }

@@ -51,9 +51,9 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="bg-[#0f0f1f] border-t border-[#543864]">
+    <footer className="bg-night border-t border-plum">
       {/* Top Accent Line */}
-      <div className="h-0.5 bg-gradient-to-r from-[#FF6363] via-[#FFBD69] to-[#543864]" />
+      <div className="h-0.5 bg-gradient-to-r from-coral via-amber to-plum" />
 
       <div className="w-full max-w-screen-xl mx-auto p-6 md:py-6">
         {/* Main Content */}
@@ -71,11 +71,11 @@ export default function Footer() {
                     alt="Shinakamana Logo"
                     width={40}
                     height={40}
-                    className="rounded-full border-2 border-[#FFBD69] group-hover:border-[#FF6363] transition-all duration-300"
+                    className="rounded-full border-2 border-amber group-hover:border-coral transition-all duration-300"
                     loading="lazy"
                   />
                 </div>
-                <span className="font-bungee text-xl font-bold text-white tracking-wide group-hover:text-[#FFBD69] transition-colors duration-300">
+                <span className="font-bungee text-xl font-bold text-white tracking-wide group-hover:text-amber transition-colors duration-300">
                   SHINAKAMANA
                 </span>
               </Link>
@@ -90,7 +90,7 @@ export default function Footer() {
           {/* Quick Navigation */}
           <div className="flex flex-col items-center md:items-end space-y-4">
             <motion.h3
-              className="text-white font-bold text-sm tracking-wider uppercase"
+              className="text-white font-bold text-sm tracking-wider"
               variants={itemVariants}
             >
               EXPLORE
@@ -101,14 +101,14 @@ export default function Footer() {
                   <Link
                     href={item.href}
                     target={item.target}
-                    className="flex items-center space-x-2 px-3 py-2 rounded-lg bg-[#1a1a2f] border border-[#543864] hover:border-[#FF6363] text-white/80 hover:text-white transition-all duration-300 group min-w-[100px] justify-center"
+                    className="flex items-center space-x-2 px-3 py-2 rounded-lg bg-midnight border border-plum hover:border-coral text-white/80 hover:text-white transition-all duration-300 group min-w-[100px] justify-center"
                     prefetch={false}
                   >
                     <motion.div
                       whileHover={{ rotate: 360 }}
                       transition={{ duration: 0.5 }}
                     >
-                      <item.icon className="text-[#FFBD69] group-hover:text-[#FF6363] text-sm transition-colors duration-300" />
+                      <item.icon className="text-amber group-hover:text-coral text-sm transition-colors duration-300" />
                     </motion.div>
                     <motion.span
                       className="text-sm font-medium"
@@ -124,7 +124,7 @@ export default function Footer() {
         </div>
 
         {/* Separator */}
-        <div className="my-6 h-px bg-gradient-to-r from-transparent via-[#543864] to-transparent" />
+        <div className="my-6 h-px bg-gradient-to-r from-transparent via-plum to-transparent" />
 
         {/* Bottom Section */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between space-y-4 sm:space-y-0">
@@ -134,14 +134,14 @@ export default function Footer() {
               © {year || "...."}{" "}
               <Link
                 href="/"
-                className="font-bungee text-[#FFBD69] hover:text-[#FF6363] font-semibold transition-colors duration-300"
+                className="font-bungee text-amber hover:text-coral font-semibold transition-colors duration-300"
               >
                 Shinakamana
               </Link>
               .
             </span>
             <span className="text-white/60 text-xs mt-1 block">
-              Powered by Jikan API
+              Powered by Tenrai API
             </span>
           </div>
 
@@ -155,9 +155,9 @@ export default function Footer() {
             </span>
             <div animate={isLoved ? "loved" : "unloved"}>
               {isLoved ? (
-                <FiHeart className="text-[#FF6363] fill-[#FF6363] transition-all duration-300" />
+                <FiHeart className="text-coral fill-coral transition-all duration-300" />
               ) : (
-                <FiHeart className="text-[#FF6363] group-hover:scale-110 transition-all duration-300" />
+                <FiHeart className="text-coral group-hover:scale-110 transition-all duration-300" />
               )}
             </div>
             <span className="text-sm group-hover:text-white transition-colors duration-300">
@@ -168,7 +168,7 @@ export default function Footer() {
       </div>
 
       {/* Bottom Accent Line */}
-      <div className="h-0.5 bg-gradient-to-r from-[#543864] via-[#FF6363] to-[#FFBD69] opacity-40" />
+      <div className="h-0.5 bg-gradient-to-r from-plum via-coral to-amber opacity-40" />
     </footer>
   );
 }

@@ -73,7 +73,7 @@ export default function CharacterInfoSection({ character }) {
                     priority={true}
                   />
                 ) : (
-                  <div className="w-full h-full flex items-center justify-center bg-[#543864] text-white/40">
+                  <div className="w-full h-full flex items-center justify-center bg-[#543864] text-white/60">
                     No Image
                   </div>
                 )}
@@ -121,7 +121,7 @@ export default function CharacterInfoSection({ character }) {
                           <p key={index} className="mb-4 last:mb-0">
                             {paragraph}
                           </p>
-                        )
+                        ),
                     )}
                   </div>
                 </div>

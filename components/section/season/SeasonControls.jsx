@@ -1,6 +1,6 @@
 import Dropdown from "@/components/common/Dropdown";
 import ResultInfo from "@/components/info/ResultInfo";
-import { FiPlay, FiFilter, FiCalendar, FiSearch } from "react-icons/fi";
+import { FiPlay, FiCalendar, FiSearch } from "react-icons/fi";
 import { motion } from "framer-motion";
 
 const containerVariants = {
@@ -40,9 +40,7 @@ const cardVariants = {
 
 export default function SeasonControls({
   activeType = "tv",
-  activeSeason = "now",
   onTypeChange,
-  onSeasonChange,
   startIndex = 0,
   endIndex = 0,
   totalItems = 0,
@@ -69,28 +67,20 @@ export default function SeasonControls({
             <div className="flex items-center space-x-3">
               <FiPlay className="text-[#FFBD69] text-lg" />
               <Dropdown
-                label="TYPE"
+                label="Type"
                 options={[
                   { value: "tv", label: "TV Series" },
                   { value: "movie", label: "Movies" },
+                  { value: "ova", label: "OVA" },
+                  { value: "ona", label: "ONA" },
+                  { value: "special", label: "Specials" },
+                  { value: "tv_special", label: "TV Specials" },
                 ]}
                 value={activeType}
                 onChange={onTypeChange || (() => {})}
               />
             </div>
 
-            <div className="flex items-center space-x-3">
-              <FiFilter className="text-[#FF6363] text-lg" />
-              <Dropdown
-                label="SEASON"
-                options={[
-                  { value: "now", label: "Currently Airing" },
-                  { value: "upcoming", label: "Upcoming" },
-                ]}
-                value={activeSeason}
-                onChange={onSeasonChange || (() => {})}
-              />
-            </div>
           </div>
 
           {/* Results Info */}
@@ -99,9 +89,7 @@ export default function SeasonControls({
               startIndex={startIndex}
               endIndex={endIndex}
               totalItems={totalItems}
-              extra={`${
-                activeSeason === "now" ? "Currently Airing" : "Upcoming"
-              } ${activeType.toUpperCase()} Series`}
+              extra={`Currently Airing ${activeType.toUpperCase().replace('_', ' ')} Series`}
             />
           </div>
         </motion.div>
@@ -118,14 +106,14 @@ export default function SeasonControls({
             >
               <FiCalendar className="text-[#FFBD69] text-xl" />
               <h3 className="text-white font-bold text-lg">
-                SEARCH SPECIFIC SEASON
+                Search Specific Season
               </h3>
             </motion.div>
 
             <div className="flex flex-wrap sm:flex-row gap-3">
               <div className="flex items-center space-x-3">
                 <Dropdown
-                  label="SEASON"
+                  label="Season"
                   options={[
                     { value: "winter", label: "Winter" },
                     { value: "spring", label: "Spring" },
@@ -134,6 +122,7 @@ export default function SeasonControls({
                   ]}
                   value={season}
                   onChange={onSeasonSelect || (() => {})}
+                  
                 />
               </div>
 
@@ -160,7 +149,7 @@ export default function SeasonControls({
                 className="flex items-center space-x-2 px-6 py-3 bg-gradient-to-r from-[#FF6363] to-[#FFBD69] text-[#0f0f1f] font-bold rounded-xl transition-all duration-300 hover:scale-105 border-2 border-transparent"
               >
                 <FiSearch size={18} />
-                <span>SEARCH</span>
+                <span>Search</span>
               </button>
             </div>
           </div>

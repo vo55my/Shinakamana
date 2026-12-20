@@ -1,10 +1,21 @@
-// import { headers } from "next/headers";
-// import Script from "next/script";
+import { headers } from "next/headers";
 import { Geologica, Bungee } from "next/font/google";
 import "./globals.css";
 import ToastProvider from "@/components/common/ToastProvider";
 
 export const dynamic = "force-dynamic";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Shinakamana",
+  url: "https://shinakamana.vercel.app/",
+  potentialAction: {
+    "@type": "SearchAction",
+    target: "https://shinakamana.vercel.app/search/result?q={search_term_string}",
+    "query-input": "required name=search_term_string",
+  },
+};
 
 const geologica = Geologica({
   subsets: ["latin"],
@@ -20,25 +31,22 @@ const bungee = Bungee({
   weight: "400",
 });
 
-export const metadata = {
-  title: "Shinakamana",
-  description:
-    "Temukan anime favoritmu dan nikmati rekomendasi terbaik dari kami!",
-  icon: "/favicon.ico",
-};
-
-export default function RootLayout({ children }) {
-  // const nonce = headers().get("x-nonce") || "";
+export default async function RootLayout({ children }) {
+  const nonce = (await headers()).get("x-nonce") || undefined;
+  const jsonLdContent = JSON.stringify(jsonLd).replace(/</g, "\\u003c");
 
   return (
-    <html lang="id" suppressHydrationWarning className={bungee.variable}>
+    <html lang="en" suppressHydrationWarning className={bungee.variable}>
       <head>
         <meta name="apple-mobile-web-app-title" content="Shinakamana" />
-        <meta name="description" content={metadata.description} />
+        <script
+          id="website-json-ld"
+          type="application/ld+json"
+          nonce={nonce}
+          dangerouslySetInnerHTML={{ __html: jsonLdContent }}
+        />
       </head>
-      <body
-        className={`${geologica.className} bg-[#202040] text-white antialiased`}
-      >
+      <body className={`${geologica.className} antialiased`}>
         {children}
         <ToastProvider />
         {/* <Script nonce={nonce}>{`console.log("Hello security!")`}</Script> */}

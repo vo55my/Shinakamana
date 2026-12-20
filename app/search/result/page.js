@@ -1,24 +1,30 @@
-"use client";
+import SearchResultPage from "@/components/pages/SearchResultPage";
 
-import { Suspense } from "react";
-import ResultLoading from "@/components/common/ResultLoading";
-import { FiFilter } from "react-icons/fi";
+const fallbackTitle = "Anime Search Results - Shinakamana";
+const fallbackDescription =
+  "Browse anime matching your search and selected filters.";
 
-// Import komponen yang sudah dipisah
-import SearchResultContent from "@/components/section/search/SearchResultContent";
+export async function generateMetadata({ searchParams }) {
+  const params = await searchParams;
+  const query =
+    typeof params.q === "string" ? params.q.trim().slice(0, 100) : "";
+  const title = query ? `Search: ${query} - Shinakamana` : fallbackTitle;
+  const description = query
+    ? `Anime search results for ${query}. Browse matching titles and details.`
+    : fallbackDescription;
 
-// Komponen utama dengan Suspense boundary
-export default function ResultPage() {
-  return (
-    <Suspense
-      fallback={
-        <ResultLoading
-          title="SEARCH RESULTS"
-          icon={<FiFilter className="text-[#FF6363] text-3xl sm:text-4xl md:text-5xl" />}
-        />
-      }
-    >
-      <SearchResultContent />
-    </Suspense>
-  );
+  return {
+    title,
+    description,
+    openGraph: {
+      title,
+      description,
+      type: "website",
+      locale: "en_US",
+    },
+  };
+}
+
+export default function SearchResultRoute() {
+  return <SearchResultPage />;
 }

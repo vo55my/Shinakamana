@@ -3,6 +3,7 @@
 import { FiTrash2 } from "react-icons/fi";
 import toast from "react-hot-toast";
 import { motion, AnimatePresence } from "framer-motion";
+import PrimaryButton from "@/components/buttons/PrimaryButton";
 
 // Variants untuk animasi
 const containerVariants = {
@@ -65,16 +66,19 @@ export default function PlaylistHeader({ playlist, onClearAll }) {
       <AnimatePresence>
         {playlist.length > 0 && (
           <div className="flex space-x-3">
-            <motion.button
-              onClick={handleClearAll}
-              className="flex items-center space-x-2 px-4 py-2 bg-[#FF6363] text-white rounded-lg hover:bg-[#ff5252] transition-colors duration-300"
+            <motion.div
               variants={buttonVariants}
               whileHover="hover"
               whileTap="tap"
             >
-              <FiTrash2 className="text-sm" />
-              <span>Clear All</span>
-            </motion.button>
+              <PrimaryButton
+                onClick={handleClearAll}
+                icon={FiTrash2}
+                className="px-4 py-2"
+              >
+                Clear all
+              </PrimaryButton>
+            </motion.div>
           </div>
         )}
       </AnimatePresence>

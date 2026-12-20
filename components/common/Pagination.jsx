@@ -174,7 +174,7 @@ export default function Pagination({
               className={`flex items-center justify-center w-10 h-10 rounded-lg border transition-all duration-300 ${
                 currentPage === 1
                   ? "cursor-not-allowed border-[#543864] text-white/30 bg-[#1a1a2f]"
-                  : "border-[#543864] text-[#FFBD69] hover:bg-[#FF6363] hover:border-[#FF6363] hover:text-white"
+                  : "border-[#543864] text-[#FFBD69] hover:bg-[#FF6363] hover:border-[#FF6363] hover:text-[#0f0f1f]"
               }`}
               disabled={currentPage === 1 || loading}
               aria-label="Previous Page"
@@ -203,7 +203,7 @@ export default function Pagination({
                   onClick={() => handlePageChange(pageNum)}
                   className={`flex items-center justify-center w-10 h-10 rounded-lg border font-medium transition-all duration-300 ${
                     pageNum === currentPage
-                      ? "bg-gradient-to-br from-[#FF6363] to-[#FFBD69] border-transparent text-white shadow-lg shadow-[#FF6363]/25"
+                      ? "bg-gradient-to-br from-[#FF6363] to-[#FFBD69] border-transparent text-[#0f0f1f] shadow-lg shadow-[#FF6363]/25"
                       : "border-[#543864] text-white/80 hover:bg-[#543864] hover:border-[#543864] hover:text-white"
                   }`}
                   aria-label={`Page ${pageNum}`}
@@ -232,7 +232,7 @@ export default function Pagination({
               className={`flex items-center justify-center w-10 h-10 rounded-lg border transition-all duration-300 ${
                 currentPage === totalPages
                   ? "cursor-not-allowed border-[#543864] text-white/30 bg-[#1a1a2f]"
-                  : "border-[#543864] text-[#FFBD69] hover:bg-[#FF6363] hover:border-[#FF6363] hover:text-white"
+                  : "border-[#543864] text-[#FFBD69] hover:bg-[#FF6363] hover:border-[#FF6363] hover:text-[#0f0f1f]"
               }`}
               disabled={currentPage === totalPages || loading}
               aria-label="Next Page"
@@ -253,7 +253,7 @@ export default function Pagination({
         animate={{ opacity: 1 }}
         transition={{ delay: 0.3 }}
       >
-        <span className="text-white/40 text-xs">
+        <span className="text-white/60 text-xs">
           {totalPages > 1 ? `${totalPages} pages available` : "Single page"}
         </span>
       </motion.div>

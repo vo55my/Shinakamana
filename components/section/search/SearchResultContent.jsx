@@ -1,6 +1,6 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useState, useEffect, useCallback } from "react";
 import { getAnimeSearch } from "@/lib/api";
 import { uniqueByMalId } from "@/lib/uniqueHelpers";
@@ -9,13 +9,14 @@ import Footer from "@/components/common/Footer";
 import PageHeader from "@/components/common/PageHeader";
 import InfoSection from "@/components/info/InfoSection";
 import ScrollToTopButton from "@/components/buttons/ScrollToTopButton";
-import SSRLoadingFallback from "@/components/common/SSRLoadingFallback";
+import Loading from "@/components/common/Loading";
 import ActiveFilters from "@/components/section/search/ActiveFilters";
 import SearchResultsGrid from "@/components/section/search/SearchResultsGrid";
 import ResultInfo from "@/components/info/ResultInfo";
 import { FiSearch } from "react-icons/fi";
 
 export default function SearchResultContent() {
+  const router = useRouter();
   const searchParams = useSearchParams();
   const [isClient, setIsClient] = useState(false);
   const [showScroll, setShowScroll] = useState(false);
@@ -49,6 +50,7 @@ export default function SearchResultContent() {
     if (!isClient) return;
 
     const params = new URLSearchParams(window.location.search);
+    setPage(1);
     setSearchQuery({
       q: params.get("q") || "",
       type: params.get("type") || "",
@@ -66,6 +68,8 @@ export default function SearchResultContent() {
   // Fetch data berdasarkan parameter dan halaman
   useEffect(() => {
     if (!isClient) return;
+
+    let cancelled = false;
 
     const fetchData = async () => {
       const {
@@ -94,6 +98,7 @@ export default function SearchResultContent() {
         !order_by &&
         !sort
       ) {
+        setError(null);
         setData([]);
         setPagination(null);
         setLoading(false);
@@ -118,19 +123,44 @@ export default function SearchResultContent() {
         params.append("page", page.toString());
 
         const result = await getAnimeSearch(params.toString());
+        if (cancelled) return;
+
         const safeData = Array.isArray(result?.data) ? result.data : [];
         setData(safeData);
         setPagination(result?.pagination ?? null);
       } catch (err) {
-        // console.error("Failed to load search results:", err);
-        setError(err.message || "Failed to load search results");
+        if (!cancelled) {
+          // console.error("Failed to load search results:", err);
+          setError(err.message || "Failed to load search results");
+        }
       } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
     };
 
     fetchData();
+
+    return () => {
+      cancelled = true;
+    };
   }, [isClient, searchQuery, page]);
+
+  const handleRemoveFilter = (filterKey) => {
+    const updatedQuery = { ...searchQuery, [filterKey]: "" };
+    const params = new URLSearchParams();
+
+    Object.entries(updatedQuery).forEach(([key, value]) => {
+      if (value) params.set(key, value);
+    });
+
+    setSearchQuery(updatedQuery);
+    setPage(1);
+    const queryString = params.toString();
+    router.push(
+      queryString ? `/search/result?${queryString}` : "/search/result",
+      { scroll: false },
+    );
+  };
 
   // Hitung info jumlah data
   const uniqueData = uniqueByMalId(data);
@@ -162,7 +192,7 @@ export default function SearchResultContent() {
 
   // Loading SSR fallback (untuk hindari hydration error)
   if (!isClient) {
-    return <SSRLoadingFallback />;
+    return <Loading />;
   }
 
   return (
@@ -188,7 +218,10 @@ export default function SearchResultContent() {
           <div className="container mx-auto px-4 sm:px-6">
             <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 mb-8">
               {/* Active Filters */}
-              <ActiveFilters searchQuery={searchQuery} />
+              <ActiveFilters
+                searchQuery={searchQuery}
+                onRemoveFilter={handleRemoveFilter}
+              />
 
               {/* Results Info */}
               <ResultInfo
@@ -221,7 +254,7 @@ export default function SearchResultContent() {
           icon={<FiSearch className="text-[#FFBD69] text-3xl mx-auto mb-4" />}
           title="SEARCH RESULTS"
           description="Found exactly what you're looking for? Browse through our comprehensive anime database to discover new series, movies, and hidden gems based on your specific preferences and filters."
-          note="Search powered by Jikan API • Comprehensive anime database"
+          note="Search powered by Tenrai API • Comprehensive anime database"
         />
       </main>
 

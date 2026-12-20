@@ -4,7 +4,8 @@ import { uniqueByMalId } from "@/lib/uniqueHelpers";
 import RankCard from "@/components/cards/RankCard";
 import Pagination from "@/components/common/Pagination";
 import EmptyState from "@/components/state/EmptyState";
-import { FiTrendingUp } from "react-icons/fi";
+import PrimaryButton from "@/components/buttons/PrimaryButton";
+import { FiTrendingUp, FiRotateCcw } from "react-icons/fi";
 import { motion, AnimatePresence } from "framer-motion";
 
 const containerVariants = {
@@ -64,12 +65,9 @@ export default function PopularContent({
         title="No anime found matching your criteria."
         description=""
         actions={
-          <button
-            onClick={onResetFilters}
-            className="bg-[#FF6363] hover:bg-[#FF6363]/90 text-white font-semibold px-6 py-3 rounded-xl transition-all duration-300 hover:scale-105 border-2 border-[#FFBD69]"
-          >
-            Reset Filters
-          </button>
+          <PrimaryButton onClick={onResetFilters} icon={FiRotateCcw}>
+            Reset filters
+          </PrimaryButton>
         }
       />
     );
